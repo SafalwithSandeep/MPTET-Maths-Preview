@@ -1,0 +1,299 @@
+{
+  "name": "PYQ-EXAM-TEST",
+  "description": "Safal with Sandeep — exam-wise and shift-wise HTML mock tests. Original HTML files preserved.",
+  "question_count_policy": "Do not assume every rendered item is a numbered question. Questions marked with a dash (—) are optional and must remain available, but must not be included in the main numbered-question total. The original HTML files are preserved unchanged; verify each file’s displayed question numbering before setting the official counted total.",
+  "exams": [
+    {
+      "id": "mp-asi-2026",
+      "title": "MP ASI 2026",
+      "path": "MP-ASI-2026",
+      "shifts": 3
+    },
+    {
+      "id": "group-2-sub-group-4-2026",
+      "title": "Group 2 Sub Group 4 2026",
+      "path": "Group-2-Sub-Group-4-2026",
+      "shifts": 16,
+      "ordering": "Date ascending, then shift number ascending"
+    },
+    {
+      "id": "varg-2-mains-2025-maths",
+      "title": "Varg 2 Mains 2025 — Maths",
+      "path": "Varg-2-Mains-2025/Maths",
+      "shifts": 4,
+      "ordering": "Date ascending, then shift number ascending"
+    },
+    {
+      "id": "varg-2-mains-2025-science",
+      "title": "Varg 2 Mains 2025 — Science",
+      "path": "Varg-2-Mains-2025/Science",
+      "shifts": 4,
+      "ordering": "Date ascending, then shift number ascending"
+    },
+    {
+      "id": "varg-2-pre-2023-maths",
+      "title": "Varg 2 Pre 2023 — Maths",
+      "path": "Varg-2-Pre-2023/Maths",
+      "shifts": 5,
+      "ordering": "Date ascending, then shift number ascending"
+    }
+  ],
+  "files": [
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_23Sep_Shift1_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_23Sep_Shift1_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 23 Sep 2026 Shift 1 (09:00 AM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 11946857
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_23Sep_Shift2_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_23Sep_Shift2_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 23 Sep 2026 Shift 2 (02:30 PM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 11938085
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_24Sep_Shift1_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_24Sep_Shift1_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 24 Sep 2026 Shift 1 (09:00 AM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9023653
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_24Sep_Shift2_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_24Sep_Shift2_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 24 Sep 2026 Shift 2 (02:30 PM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9563396
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_26Sep_Shift1_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_26Sep_Shift1_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 26 Sep 2026 Shift 1 (09:00 AM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9067694
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_26Sep_Shift2_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_26Sep_Shift2_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 26 Sep 2026 Shift 2 (02:30 PM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9748944
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_27Sep_Shift1_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_27Sep_Shift1_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 27 Sep 2026 Shift 1 (09:00 AM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9376887
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_27Sep_Shift2_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_27Sep_Shift2_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 27 Sep 2026 Shift 2 (02:30 PM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9599917
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_01Oct_Shift1_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_01Oct_Shift1_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 01 Oct 2026 Shift 1 (09:00 AM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9058025
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_01Oct_Shift2_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_01Oct_Shift2_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 01 Oct 2026 Shift 2 (02:30 PM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9557282
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_03Oct_Shift1_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_03Oct_Shift1_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 03 Oct 2026 Shift 1 (09:00 AM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 10130095
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_03Oct_Shift2_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_03Oct_Shift2_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 03 Oct 2026 Shift 2 (02:30 PM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9161709
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_04Oct_Shift1_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_04Oct_Shift1_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 04 Oct 2026 Shift 1 (09:00 AM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 9002638
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_04Oct_Shift2_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_04Oct_Shift2_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 04 Oct 2026 Shift 2 (02:30 PM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 8668092
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_05Oct_Shift1_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_05Oct_Shift1_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 05 Oct 2026 Shift 1 (09:00 AM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 12250767
+    },
+    {
+      "exam_folder": "Group-2-Sub-Group-4-2026",
+      "filename": "ESB_G2_SG4_2026_05Oct_Shift2_With_Solutions_CBT.html",
+      "path": "Group-2-Sub-Group-4-2026/ESB_G2_SG4_2026_05Oct_Shift2_With_Solutions_CBT.html",
+      "title": "ESB G2 SG4 2026 – 05 Oct 2026 Shift 2 (02:30 PM) | Safal with Sandeep",
+      "question_records_in_html": 200,
+      "file_size_bytes": 12441554
+    },
+    {
+      "exam_folder": "MP-ASI-2026",
+      "filename": "MP_ASI_2026_21Nov_Shift1_ESB_CBT.html",
+      "path": "MP-ASI-2026/MP_ASI_2026_21Nov_Shift1_ESB_CBT.html",
+      "title": "MP ASI (Subedar/ASI RT) 2026 · 21 Nov Shift 1 | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 599639
+    },
+    {
+      "exam_folder": "MP-ASI-2026",
+      "filename": "MP_ASI_2026_21Nov_Shift2_ESB_CBT.html",
+      "path": "MP-ASI-2026/MP_ASI_2026_21Nov_Shift2_ESB_CBT.html",
+      "title": "MP ASI (Subedar/ASI RT) 2026 · 21 Nov Shift 2 | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 512794
+    },
+    {
+      "exam_folder": "MP-ASI-2026",
+      "filename": "MP_ASI_2026_22Nov_Shift1_ESB_CBT.html",
+      "path": "MP-ASI-2026/MP_ASI_2026_22Nov_Shift1_ESB_CBT.html",
+      "title": "MP ASI (Subedar/ASI RT) 2026 · 22 Nov Shift 1 | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 533060
+    },
+    {
+      "exam_folder": "Varg-2-Mains-2025/Maths",
+      "filename": "Varg2_Mains_2025_Maths_26Apr_Shift2_ESB_CBT.html",
+      "path": "Varg-2-Mains-2025/Maths/Varg2_Mains_2025_Maths_26Apr_Shift2_ESB_CBT.html",
+      "title": "MPTET Varg 2 Mains 2025 · Maths (26 Apr Shift 2) | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 427171
+    },
+    {
+      "exam_folder": "Varg-2-Mains-2025/Maths",
+      "filename": "Varg2_Mains_2025_Maths_27Apr_Shift1_ESB_CBT.html",
+      "path": "Varg-2-Mains-2025/Maths/Varg2_Mains_2025_Maths_27Apr_Shift1_ESB_CBT.html",
+      "title": "MPTET Varg 2 Mains 2025 · Maths (27 Apr Shift 1) | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 479021
+    },
+    {
+      "exam_folder": "Varg-2-Mains-2025/Maths",
+      "filename": "Varg2_Mains_2025_Maths_27Apr_Shift2_ESB_CBT.html",
+      "path": "Varg-2-Mains-2025/Maths/Varg2_Mains_2025_Maths_27Apr_Shift2_ESB_CBT.html",
+      "title": "MPTET Varg 2 Mains 2025 · Maths (27 Apr Shift 2) | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 449080
+    },
+    {
+      "exam_folder": "Varg-2-Mains-2025/Maths",
+      "filename": "Varg2_Mains_2025_Maths_28Apr_Shift1_ESB_CBT.html",
+      "path": "Varg-2-Mains-2025/Maths/Varg2_Mains_2025_Maths_28Apr_Shift1_ESB_CBT.html",
+      "title": "MPTET Varg 2 Mains 2025 · Maths (28 Apr Shift 1) | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 460709
+    },
+    {
+      "exam_folder": "Varg-2-Mains-2025/Science",
+      "filename": "Varg2_Mains_2025_Science_24Apr_Shift2_ESB_CBT.html",
+      "path": "Varg-2-Mains-2025/Science/Varg2_Mains_2025_Science_24Apr_Shift2_ESB_CBT.html",
+      "title": "MPTET Varg 2 Mains 2025 · Science (24 Apr Shift 2) | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 463137
+    },
+    {
+      "exam_folder": "Varg-2-Mains-2025/Science",
+      "filename": "Varg2_Mains_2025_Science_25Apr_Shift1_ESB_CBT.html",
+      "path": "Varg-2-Mains-2025/Science/Varg2_Mains_2025_Science_25Apr_Shift1_ESB_CBT.html",
+      "title": "MPTET Varg 2 Mains 2025 · Science (25 Apr Shift 1) | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 450994
+    },
+    {
+      "exam_folder": "Varg-2-Mains-2025/Science",
+      "filename": "Varg2_Mains_2025_Science_25Apr_Shift2_ESB_CBT.html",
+      "path": "Varg-2-Mains-2025/Science/Varg2_Mains_2025_Science_25Apr_Shift2_ESB_CBT.html",
+      "title": "MPTET Varg 2 Mains 2025 · Science (25 Apr Shift 2) | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 519752
+    },
+    {
+      "exam_folder": "Varg-2-Mains-2025/Science",
+      "filename": "Varg2_Mains_2025_Science_26Apr_Shift1_ESB_CBT.html",
+      "path": "Varg-2-Mains-2025/Science/Varg2_Mains_2025_Science_26Apr_Shift1_ESB_CBT.html",
+      "title": "MPTET Varg 2 Mains 2025 · Science (26 Apr Shift 1) | Safal with Sandeep",
+      "question_records_in_html": 100,
+      "file_size_bytes": 464490
+    },
+    {
+      "exam_folder": "Varg-2-Pre-2023/Maths",
+      "filename": "MPTET_Varg2_2023_Maths_08May_Shift1_150Q_CBT.html",
+      "path": "Varg-2-Pre-2023/Maths/MPTET_Varg2_2023_Maths_08May_Shift1_150Q_CBT.html",
+      "title": "MPTET Varg 2 Pre (2023) · Maths (08 May 2023 — Shift 1) | Safal with Sandeep",
+      "question_records_in_html": 150,
+      "file_size_bytes": 1240289
+    },
+    {
+      "exam_folder": "Varg-2-Pre-2023/Maths",
+      "filename": "MPTET_Varg2_2023_Maths_08May_Shift2_150Q_CBT.html",
+      "path": "Varg-2-Pre-2023/Maths/MPTET_Varg2_2023_Maths_08May_Shift2_150Q_CBT.html",
+      "title": "MPTET Varg 2 Pre (2023) · Maths (08 May 2023 — Shift 2) | Safal with Sandeep",
+      "question_records_in_html": 150,
+      "file_size_bytes": 1244130
+    },
+    {
+      "exam_folder": "Varg-2-Pre-2023/Maths",
+      "filename": "MPTET_Varg2_2023_Maths_09May_Shift1_150Q_CBT.html",
+      "path": "Varg-2-Pre-2023/Maths/MPTET_Varg2_2023_Maths_09May_Shift1_150Q_CBT.html",
+      "title": "MPTET Varg 2 Pre (2023) · Maths (09 May 2023 — Shift 1) | Safal with Sandeep",
+      "question_records_in_html": 150,
+      "file_size_bytes": 1293003
+    },
+    {
+      "exam_folder": "Varg-2-Pre-2023/Maths",
+      "filename": "MPTET_Varg2_2023_Maths_09May_Shift2_150Q_CBT.html",
+      "path": "Varg-2-Pre-2023/Maths/MPTET_Varg2_2023_Maths_09May_Shift2_150Q_CBT.html",
+      "title": "MPTET Varg 2 Pre (2023) · Maths (09 May 2023 — Shift 2) | Safal with Sandeep",
+      "question_records_in_html": 150,
+      "file_size_bytes": 1169295
+    },
+    {
+      "exam_folder": "Varg-2-Pre-2023/Maths",
+      "filename": "MPTET_Varg2_2023_Maths_10May_Shift1_150Q_CBT.html",
+      "path": "Varg-2-Pre-2023/Maths/MPTET_Varg2_2023_Maths_10May_Shift1_150Q_CBT.html",
+      "title": "MPTET Varg 2 Pre (2023) · Maths (10 May 2023 — Shift 1) | Safal with Sandeep",
+      "question_records_in_html": 150,
+      "file_size_bytes": 1386598
+    }
+  ]
+}
