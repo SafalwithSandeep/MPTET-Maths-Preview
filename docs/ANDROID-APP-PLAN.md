@@ -61,5 +61,7 @@ Do not add a production-only remote WebView wrapper or claim that a basic websit
 ## Current status
 - Branch created: feature/android-pwa-playstore
 - Repository inspection completed.
-- PWA and TWA implementation has not yet been merged or deployed.
+- Initial PWA foundation added on this branch: manifest, app icon SVG, service worker registration, and an offline navigation fallback that deliberately does not cache private student data or test submissions.
+- Changes are isolated on the feature branch; they have not been merged or deployed.
+- TWA packaging, production icon assets, Digital Asset Links, Firebase push setup, privacy policy, and device testing are still pending.
 - Firebase project details, VAPID/public web-push configuration, final package ID, and final signing certificate are not yet available; these are required before completing push delivery and Digital Asset Links.
