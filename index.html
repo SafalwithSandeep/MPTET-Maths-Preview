@@ -86,7 +86,7 @@ const Qt=QUOTES[Math.floor(Math.random()*QUOTES.length)];return`<div class="hero
 </div><div class="cd"><b>🎯 टारगेट</b> ${d==null?'<span class="mu">तारीख़ सेट नहीं</span>':d>0?d+' दिन बाक़ी':'परीक्षा की तारीख़ निकल गई'}<br><input type="date" value="${P.tgt}" onchange="P.tgt=this.value;sv();render()"></div>
 <div class="g2"><div class="st"><b>${mt}/${T.length}</b>Mastered topics</div><div class="st"><b>${cv}%</b>Syllabus covered</div></div>
 <div class="cd"><b>Syllabus Tracker (Varg ${P.varg==3||P.varg==4?2:P.varg})</b>${bar(+cv)}<div class="mu">${vs.a} / ${vl.length} Qs</div>${vl.length?'':'<div class="mu">इस वर्ग के प्रश्न जल्द जोड़े जाएँगे</div>'}</div>
-<div class="cd"><b>टेस्ट हिस्ट्री</b><div class="mu">${h?E(h.n)+' · '+h.c+'/'+h.n_+' सही · '+h.d:'अभी कोई टेस्ट नहीं'}</div></div>
+<div class="cd"><b>🏆 Leaderboard</b><div class="mu">अपनी रैंक, पर्सेंटाइल और टॉप 10 विद्यार्थियों की सूची देखें।</div><button class="p w" onclick="go(&quot;lb&quot;)">लीडरबोर्ड खोलें</button></div><div class="cd"><b>टेस्ट हिस्ट्री</b><div class="mu">${h?E(h.n)+' · '+h.c+'/'+h.n_+' सही · '+h.d:'अभी कोई टेस्ट नहीं'}</div></div>
 ${NTA.length?`<div class="cd" style="--c:#f59e0b"><b>📚 नई अध्ययन सामग्री</b>${NTA.slice(0,3).map(n=>`<div class="row sp" onclick="go('nt',{id:'${n.ty}'})"><span>${E(n.title)}</span><span class="mu">›</span></div>`).join('')}</div>`:''}<div class="cd" style="border-color:var(--bad)"><b>⚠ Weakest Link</b><div class="mu">${W.length} क्षेत्र कमज़ोर</div><button class="w" onclick="go('an')">विश्लेषण देखें</button></div>
 <div class="row">${P.last&&TY[P.last]?`<button class="p" onclick="startP('${P.last}')">▶ Resume</button>`:''}<button onclick="startPL(dailySet(),'Daily Mix')">Daily Mix · 20</button></div>
 ${P.varg==4?memoHome():''}${[P.varg==4?null:(P.varg==3?3:2)].filter(v=>v).map(v=>{const l=secs().flatMap(c=>c.types.flatMap(ids)),t=stat(l);return`<div class="cd"><b>${v==3?'Varg 2 MAINS':'Varg 2'}</b> <span class="mu">${v==3?'सिलेबस · MAINS':'कक्षा 6-8'}</span><div>${t.a} / ${l.length} प्रश्न</div><div class="row"><span class="chip">Saved ${P.bm.length}</span><span class="chip">Golden ${P.gd.length}</span><span class="chip">Due ${wrong().length}</span></div><button class="w" onclick="P.varg=${v};sv();go('pr')">Open</button></div>`}).join('')}${foot()}`}
@@ -264,9 +264,9 @@ async function loadLeaderboard(){
  const box=$('#lbcontent');if(V!=='lb'||!box)return;
  if(!stIsStu()){box.innerHTML='<b>विद्यार्थी लॉगिन आवश्यक है</b><div class="mu">Leaderboard देखने के लिए Google Login और Profile पूरी करें।</div><button class="p w" onclick="go(\'pf\')">लॉगिन / प्रोफ़ाइल</button>';return}
  box.innerHTML='लीडरबोर्ड लोड हो रहा है…';
- const cat=await db.rpc('leaderboard_catalog');
+ const cat=await db.rpc('leaderboard',{p_ty:'__catalog__'});
  if(cat.error){box.innerHTML='लीडरबोर्ड सूची नहीं खुली: '+E(cat.error.message);return}
- const tests=cat.data||[];
+ const tests=(cat.data||[]).map(t=>{let a;try{a=JSON.parse(t.player)}catch(e){a=[t.player,t.player]}return {test_key:a[0],test_name:a[1]||a[0],participants:Number(t.pts||0)}});
  if(!tests.length){box.innerHTML='अभी किसी टेस्ट का पहला स्कोर दर्ज नहीं हुआ है।';return}
  const key=tests.some(t=>t.test_key===X.lbKey)?X.lbKey:tests[0].test_key;X.lbKey=key;
  const pair=await Promise.all([db.rpc('leaderboard',{p_ty:key}),db.rpc('my_rank',{p_ty:key,p_did:P.did})]);
