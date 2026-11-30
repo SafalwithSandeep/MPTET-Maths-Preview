@@ -54,7 +54,7 @@ async function googleLogin(){
  var r=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://mptet-maths-preview.varg2math.workers.dev/'}});if(r.error)throw r.error;
  }catch(e){rankMessage('Google Login नहीं हो पाया: '+esc(e.message||e))}
 }
-async function saveProfileAndRank(){
+async async function saveProfileAndRank(){
  var name=(document.getElementById('sfs-name')||{}).value.trim(),mobile=(document.getElementById('sfs-mobile')||{}).value.trim();
  if(name.length<2||name.length>40)return alert('नाम 2 से 40 अक्षर का लिखें।');
  if(!/^[6-9]\d{9}$/.test(mobile))return alert('सही 10 अंकों का मोबाइल नंबर लिखें।');
@@ -95,7 +95,8 @@ function analysis(){
  var c=0,w=0,u=0;
  st.forEach(function(a,i){if(a.a<0)u++;else if(a.a===q[i].ans)c++;else w++});
  var groups=[{name:'सही प्रश्न',test:function(a,i){return a.a===q[i].ans&&a.a>=0}},{name:'गलत प्रश्न',test:function(a,i){return a.a>=0&&a.a!==q[i].ans}},{name:'Not Attempted',test:function(a){return a.a<0}}];
- var rankEl=document.getElementById('sfs-rank-note'),rankHtml=rankEl?rankEl.innerHTML:'Rank अभी उपलब्ध नहीं';\n var html='<div style="padding:14px"><div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:12px"><b>Rank & Percentile</b><div style="margin-top:6px">'+rankHtml+'</div></div><h2>Test Analysis</h2><p><b>Marks:</b> '+(c*s.correctMark-w*s.negativeMark)+' / '+(q.length*s.correctMark)+' · <b>सही:</b> '+c+' · <b>गलत:</b> '+w+' · <b>छोड़े:</b> '+u+'</p><p style="color:#64748b">Rank और Percentile Google Login/पहली कोशिश वाले सर्वर रिकॉर्ड से जोड़े जाएँगे।</p>';
+ var rankEl=document.getElementById('sfs-rank-note'),rankHtml=rankEl?rankEl.innerHTML:'Rank अभी उपलब्ध नहीं';
+ var html='<div style="padding:14px"><div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:12px"><b>Rank & Percentile</b><div style="margin-top:6px">'+rankHtml+'</div></div><h2>Test Analysis</h2><p><b>Marks:</b> '+(c*s.correctMark-w*s.negativeMark)+' / '+(q.length*s.correctMark)+' · <b>सही:</b> '+c+' · <b>गलत:</b> '+w+' · <b>छोड़े:</b> '+u+'</p><p style="color:#64748b">Rank और Percentile Google Login/पहली कोशिश वाले सर्वर रिकॉर्ड से जोड़े जाएँगे।</p>';
  groups.forEach(function(g){var ids=[];st.forEach(function(a,i){if(g.test(a,i))ids.push(i)});html+='<details '+(g.name==='गलत प्रश्न'?'open':'')+' style="margin:10px 0;padding:10px;border:1px solid #cbd5e1;border-radius:8px"><summary style="font-weight:700;cursor:pointer">'+g.name+' ('+ids.length+')</summary>';
  ids.forEach(function(i){var a=st[i].a,qq=q[i];html+='<article style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px"><b>प्रश्न '+(i+1)+'</b><div style="margin:8px 0">'+(qq.html|| (qq.q?'<img style="max-width:100%" src="'+qq.q+'">':''))+'</div><p>आपका उत्तर: <b>'+(a<0?'Attempt नहीं किया':'ABCD'[a])+'</b> · सही उत्तर: <b>'+'ABCD'[qq.ans]+'</b></p>'+(qq.sol?'<div>'+qq.sol+'</div>':(qq.s?'<img style="max-width:100%" src="'+qq.s+'">':''))+'</article>'});
  html+='</details>'});
@@ -106,7 +107,7 @@ function showResult(){
  var s=snapshot(),q=s.questions,st=s.answers,c=0,w=0,u=0;
  st.forEach(function(a,i){if(a.a<0)u++;else if(a.a===q[i].ans)c++;else w++});
  var marks=c*s.correctMark-w*s.negativeMark,max=q.length*s.correctMark;
- try{localStorage.setItem(completeKey,JSON.stringify({version:1,savedAt:Date.now(),state:s}));localStorage.removeItem(key)}catch(e){}
+ try{localStorage.setItem(completeKey,JSON.stringify({version:1,savedAt:Date.now(),state:persistable(s)}));localStorage.removeItem(key)}catch(e){}
  var r=document.getElementById('res');
  r.innerHTML='<div style="padding:14px"><h1>Exam Submitted – Result</h1><p>'+esc(s.title)+'</p><div class="cards"><div class="card"><b>'+marks+' / '+max+'</b><span>Marks</span></div><div class="card g"><b>'+c+'</b><span>Correct</span></div><div class="card r"><b>'+w+'</b><span>Wrong</span></div><div class="card"><b>'+u+'</b><span>Not Attempted</span></div></div><p id="sfs-rank-note">Rank और Percentile लॉगिन/पहली कोशिश के रिकॉर्ड से जुड़ेंगे।</p><button id="sfs-analysis" class="b nav" style="margin:6px">Test Analysis</button><button id="sfs-reattempt" class="b nav" style="margin:6px">Reattempt</button></div>';
  r.style.display='block';
