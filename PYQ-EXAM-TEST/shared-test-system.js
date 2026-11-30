@@ -57,7 +57,7 @@ async function googleLogin(){
 async function saveProfileAndRank(){
  var name=(document.getElementById('sfs-name')||{}).value.trim(),mobile=(document.getElementById('sfs-mobile')||{}).value.trim();
  if(name.length<2||name.length>40)return alert('नाम 2 से 40 अक्षर का लिखें।');
- if(!/^[6-9]\\d{9}$/.test(mobile))return alert('सही 10 अंकों का मोबाइल नंबर लिखें।');
+ if(!/^[6-9]\d{9}$/.test(mobile))return alert('सही 10 अंकों का मोबाइल नंबर लिखें।');
  try{var db=await getDb(),ses=await db.auth.getSession(),user=ses.data&&ses.data.session&&ses.data.session.user;if(!user)return rankMessage('कृपया पहले Google Login करें।');
  var p=await db.from('profiles').upsert({id:user.id,display_name:name,mobile:mobile},{onConflict:'id'}).select().single();if(p.error)throw p.error;
  await saveFirstRank(db,user,p.data);
