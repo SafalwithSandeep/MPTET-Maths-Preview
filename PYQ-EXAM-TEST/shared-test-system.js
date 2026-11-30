@@ -6,7 +6,7 @@ var api=window.__SAFAL_CBT__;
 if(!api||api.version!==1){console.error('Safal CBT bridge missing; original test left unchanged.');return;}
 var id='sfs-'+location.pathname.replace(/[^a-z0-9]+/gi,'-').toLowerCase();
 var key=id+'-progress',completeKey=id+'-complete',lockKey=id+'-tab-lock',tabId=(Date.now().toString(36)+Math.random().toString(36).slice(2));
-var timerHandle=null,lockHandle=null,locked=false;
+var timerHandle=null,lockHandle=null,locked=false,waiting=false;
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function snapshot(){return api.snapshot()}
 function persistable(s){return{title:s.title,answers:s.answers,cur:s.cur,left:s.left,total:s.total,done:s.done,correctMark:s.correctMark,negativeMark:s.negativeMark}}
@@ -15,7 +15,7 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now(),state:persistable(s)}));}catch(e){console.warn('Progress save unavailable',e)}
 }
 function stop(){if(timerHandle){clearInterval(timerHandle);timerHandle=null;}api.stopTimer();}
-function start(){if(!locked||document.hidden||snapshot().done)return;api.startTimer();}
+function start(){if(!locked||waiting||document.hidden||snapshot().done)return;api.startTimer();}
 function takeLock(){
  var old=read(lockKey),now=Date.now();
  if(old&&old.id!==tabId&&now-old.at<15000){locked=false;return false;}
@@ -71,7 +71,7 @@ if(completed&&completed.version===1&&completed.state&&completed.state.done){api.
 else {
 var saved=read(key);
 if(saved&&saved.version===1&&saved.state&&!saved.state.done){
- overlay('आपका टेस्ट सेव है','आपका पिछला progress और बचा हुआ समय सुरक्षित है। Resume करने पर timer वहीं से चलेगा।',[{label:'Resume Test',primary:true,run:function(){api.restore(saved.state);updateTimer();start();save()}},{label:'Start New Test',run:function(){try{localStorage.removeItem(key)}catch(e){}api.reset();updateTimer();start();save()}}]);
+ waiting=true;overlay('आपका टेस्ट सेव है','आपका पिछला progress और बचा हुआ समय सुरक्षित है। Resume करने पर timer वहीं से चलेगा।',[{label:'Resume Test',primary:true,run:function(){waiting=false;api.restore(saved.state);updateTimer();start();save()}},{label:'Start New Test',run:function(){waiting=false;try{localStorage.removeItem(key)}catch(e){}api.reset();updateTimer();start();save()}}]);
 }else{start();}
 }
 document.addEventListener('visibilitychange',function(){if(document.hidden){stop();save()}else{start();}});
