@@ -19,7 +19,7 @@ function start(){if(!locked||waiting||document.hidden||snapshot().done)return;ap
 function takeLock(){
  var old=read(lockKey),now=Date.now();
  if(old&&old.id!==tabId&&now-old.at<15000){locked=false;return false;}
- try{localStorage.setItem(lockKey,JSON.stringify({id:tabId,at:now}));}catch(e){}
+ try{localStorage.setItem(lockKey,JSON.stringify({id:tabId,at:now}));var verify=read(lockKey);if(!verify||verify.id!==tabId){locked=false;return false}}catch(e){locked=false;return false}
  locked=true;
  lockHandle=setInterval(function(){if(!locked)return;try{localStorage.setItem(lockKey,JSON.stringify({id:tabId,at:Date.now()}))}catch(e){}},5000);
  return true;
