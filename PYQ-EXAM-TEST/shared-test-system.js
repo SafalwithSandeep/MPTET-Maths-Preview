@@ -1,5 +1,5 @@
 /* Safal with Sandeep — shared CBT resume + analysis layer.
-   Uses browser LocalStorage only for in-progress answers. Rank/Google auth adapter is a separate phase. */
+   Uses browser LocalStorage for progress and Supabase first-attempt rank records. */
 (function(){
 'use strict';
 var api=window.__SAFAL_CBT__;
@@ -37,6 +37,59 @@ function overlay(title,body,buttons){
 function fmt(n){n=Math.max(0,Number(n)||0);var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60,p=function(x){return(x<10?'0':'')+x};return p(h)+':'+p(m)+':'+p(s)}
 function updateTimer(){var s=snapshot(),e=document.getElementById('timer'),f=document.getElementById('tfl');if(e)e.textContent=fmt(s.left);if(f&&s.total>0)f.style.width=(s.left/s.total*100)+'%'}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])})}
+
+var SB_URL='https://bhlipwxfqwpcfcwcfpjz.supabase.co';
+var SB_KEY='sb_publishable_UHJ4O3P9_5gjsUgZ_u3HGg_n9XDA54n';
+var sbClient=null,rankBusy=false;
+function getDb(){
+ if(sbClient)return Promise.resolve(sbClient);
+ if(window.supabase&&window.supabase.createClient){sbClient=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return Promise.resolve(sbClient)}
+ return new Promise(function(resolve,reject){var tag=document.querySelector('script[data-sfs-supabase]');if(tag){tag.addEventListener('load',function(){try{sbClient=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});resolve(sbClient)}catch(e){reject(e)}});tag.addEventListener('error',reject);return}tag=document.createElement('script');tag.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';tag.dataset.sfsSupabase='1';tag.onload=function(){try{sbClient=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});resolve(sbClient)}catch(e){reject(e)}};tag.onerror=function(){reject(new Error('Supabase library load नहीं हुई'))};document.head.appendChild(tag)});
+}
+function rankKey(){return 'pyq-'+location.pathname.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}
+function deviceId(){try{var p=JSON.parse(localStorage.getItem('mp5')||'{}');if(p.did)return p.did;var d=localStorage.getItem('sfs_pyq_did');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());localStorage.setItem('sfs_pyq_did',d)}return d}catch(e){return 'pyq-'+Date.now()}}
+function rankMessage(msg){var n=document.getElementById('sfs-rank-note');if(n)n.innerHTML=msg}
+async function googleLogin(){
+ try{var db=await getDb();sessionStorage.setItem('sfs_test_return',location.pathname+location.search+location.hash);
+ var r=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://mptet-maths-preview.varg2math.workers.dev/'}});if(r.error)throw r.error;
+ }catch(e){rankMessage('Google Login नहीं हो पाया: '+esc(e.message||e))}
+}
+async function saveProfileAndRank(){
+ var name=(document.getElementById('sfs-name')||{}).value.trim(),mobile=(document.getElementById('sfs-mobile')||{}).value.trim();
+ if(name.length<2||name.length>40)return alert('नाम 2 से 40 अक्षर का लिखें।');
+ if(!/^[6-9]\\d{9}$/.test(mobile))return alert('सही 10 अंकों का मोबाइल नंबर लिखें।');
+ try{var db=await getDb(),ses=await db.auth.getSession(),user=ses.data&&ses.data.session&&ses.data.session.user;if(!user)return rankMessage('कृपया पहले Google Login करें।');
+ var p=await db.from('profiles').upsert({id:user.id,display_name:name,mobile:mobile},{onConflict:'id'}).select().single();if(p.error)throw p.error;
+ await saveFirstRank(db,user,p.data);
+ }catch(e){rankMessage('Profile/Rank सेव नहीं हुआ: '+esc(e.message||e))}
+}
+async function saveFirstRank(db,user,profile){
+ var s=snapshot(),q=s.questions,ans=s.answers,c=0,w=0;
+ ans.forEach(function(a,i){if(a.a>=0){if(a.a===q[i].ans)c++;else w++}});
+ var n=q.length,pct=n?Math.round(c*1000/n)/10:0,key=rankKey(),who=profile.display_name||user.user_metadata&&user.user_metadata.name||'विद्यार्थी';
+ var ins=await db.from('test_attempts').insert({user_id:user.id,did:deviceId(),who:who,ty:key,test_name:String(s.title||key),score:c,correct:c,wrong:w,total:n,percent:pct,secs:Math.max(0,(s.total||0)-(s.left||0))});
+ if(ins.error&&ins.error.code!=='23505')throw ins.error;
+ var already=!!ins.error;
+ var res=await db.rpc('my_rank',{p_ty:key,p_did:deviceId()});if(res.error)throw res.error;
+ var m=(res.data||[])[0];if(!m||!m.rnk){rankMessage('आपका पहला Attempt दर्ज हुआ है। Rank अपडेट होने में थोड़ा समय लग सकता है।');return}
+ var total=Number(m.total||0),rnk=Number(m.rnk||0),best=Number(m.best||0),percentile=total>1?Math.round((total-rnk)*100/(total-1)):100;
+ rankMessage('<b>आपकी Rank: '+rnk+' / '+total+'</b><br>स्कोर: '+best+'% · Percentile: '+percentile+'%'+(already?'<br><span style="color:#64748b">यह इस टेस्ट की पहली कोशिश का स्थायी Rank है। Reattempt से Rank नहीं बदलेगी।</span>':'<br><span style="color:#64748b">पहली कोशिश का Rank सेव हो गया।</span>'));
+}
+async function renderRankStatus(){
+ if(rankBusy)return;rankBusy=true;
+ try{
+  rankMessage('<span style="color:#64748b">Google Login और Rank जाँचा जा रहा है…</span>');
+  var db=await getDb(),ses=await db.auth.getSession(),user=ses.data&&ses.data.session&&ses.data.session.user;
+  if(!user){rankMessage('<button id="sfs-login" class="b nav">Google Login करके Rank देखें</button>');document.getElementById('sfs-login').onclick=googleLogin;return}
+  var pr=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(pr.error)throw pr.error;
+  if(!pr.data){
+   rankMessage('<div style="text-align:left"><b>पहली बार Profile पूरी करें</b><p>अपना नाम और मोबाइल नंबर भरें।</p><label>पूरा नाम</label><input id="sfs-name" maxlength="40" style="width:100%;padding:9px;margin:4px 0"><label>मोबाइल नंबर</label><input id="sfs-mobile" type="tel" inputmode="numeric" maxlength="10" style="width:100%;padding:9px;margin:4px 0"><button id="sfs-profile-save" class="b nav">Profile सेव करें और Rank देखें</button></div>');
+   document.getElementById('sfs-profile-save').onclick=saveProfileAndRank;return;
+  }
+  await saveFirstRank(db,user,pr.data);
+ }catch(e){rankMessage('Rank नहीं मिल सकी: '+esc(e.message||e))}
+ finally{rankBusy=false}
+}
 function analysis(){
  stop();var s=snapshot(),q=s.questions,st=s.answers;
  var c=0,w=0,u=0;
@@ -57,6 +110,7 @@ function showResult(){
  var r=document.getElementById('res');
  r.innerHTML='<div style="padding:14px"><h1>Exam Submitted – Result</h1><p>'+esc(s.title)+'</p><div class="cards"><div class="card"><b>'+marks+' / '+max+'</b><span>Marks</span></div><div class="card g"><b>'+c+'</b><span>Correct</span></div><div class="card r"><b>'+w+'</b><span>Wrong</span></div><div class="card"><b>'+u+'</b><span>Not Attempted</span></div></div><p id="sfs-rank-note">Rank और Percentile लॉगिन/पहली कोशिश के रिकॉर्ड से जुड़ेंगे।</p><button id="sfs-analysis" class="b nav" style="margin:6px">Test Analysis</button><button id="sfs-reattempt" class="b nav" style="margin:6px">Reattempt</button></div>';
  r.style.display='block';
+ renderRankStatus();
  document.getElementById('sfs-analysis').onclick=analysis;
  document.getElementById('sfs-reattempt').onclick=function(){try{localStorage.removeItem(key);localStorage.removeItem(completeKey)}catch(e){}release();location.reload()};
 }
