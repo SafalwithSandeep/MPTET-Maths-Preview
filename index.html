@@ -62,10 +62,10 @@ function secStats(){return secs().map(c=>({c,...stat(c.types.flatMap(ids))})).fi
 function rec(id,c){P.att[id]={c:c?1:0,ts:Date.now()};const t=new Date().toDateString();if(P.st[1]!=t){const y=new Date(Date.now()-864e5).toDateString();P.st=[P.st[1]==y?P.st[0]+1:1,t]}sv()}
 function tg(k,id){const a=P[k],i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);sv();render()}
 function go(v,x){V=v;X=x||{};try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}render()}
-function render(){document.documentElement.dataset.theme=P.theme;try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}if(!P.varg)P.varg=2;
+function render(){document.documentElement.dataset.theme=P.theme;if(S&&S.m==='ts')saveTestProgress();try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}if(!P.varg)P.varg=2;
 $('#top').innerHTML=`<img class="logo" src="logo.jpg" alt="logo"><b>MPTET Maths</b><select style="width:auto" onchange="P.varg=+this.value;sv();go(V);if(P.varg==4)memoPop()"><option value="2" ${P.varg!=3?'selected':''}>Varg 2 · PRE</option><option value="3" ${P.varg==3?'selected':''}>Varg 2 · MAINS</option><option value="4" ${P.varg==4?'selected':''}>MƎMO</option></select><button onclick="P.lang=hi()?'en':'hi';sv();render()">${hi()?'A':'अ'}</button><button onclick="P.theme=P.theme=='dark'?'light':'dark';sv();render()">${P.theme=='dark'?'☀':'☾'}</button>`;
 $('#nv').innerHTML=[['home','🏠','होम'],['te','📝','टेस्ट'],['pyqtests','📚','PYQ EXAM TEST'],['lb','🏆','लीडरबोर्ड'],['rv','🔁','रिवीज़न'],['pf','👤','प्रोफ़ाइल']].map(t=>`<a class="${V==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</a>`).join('');
-document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();scrollTo(0,0);mth();if(V=='lb')loadLeaderboard()}
+document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();if(V!=='tt'&&V!=='rs'&&V!=='ta'){const rp=readTestProgress();if(rp&&rp.state&&rp.state.m==='ts')$('#m').insertAdjacentHTML('afterbegin','<div class="cd" style="--c:#10b981"><b>⏸ आपका एक टेस्ट अधूरा है</b><div class="mu">'+E(rp.state.ti||'टेस्ट')+' · प्रश्न '+(Number(rp.state.i||0)+1)+'/'+rp.state.L.length+'</div><button class="g w" onclick="resumeSavedTest()">Resume Test जारी रखें</button><button class="w" onclick="if(confirm(\'अधूरा टेस्ट हटाकर नया शुरू करें?\')){clearTestProgress();render()}">पुरानी प्रोग्रेस हटाएँ</button></div>')}scrollTo(0,0);mth();if(V=='lb')loadLeaderboard()}
 const imgs2=(q,full)=>((full?[q.img]:[q.imgTest||q.img]).filter(Boolean)).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 const imgs=q=>((S&&S.m=='ts'&&q.imgTest)?[q.imgTest]:(q.imgs||(q.img?[q.img]:[]))).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 function zm(src){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#000e;z-index:99;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px';d.innerHTML='<img src="'+src+'" style="max-width:100%;background:#fff;border-radius:8px"><span style="position:fixed;top:10px;right:14px;color:#fff;font-size:28px">✕</span>';d.onclick=()=>d.remove();document.body.appendChild(d)}
@@ -107,7 +107,12 @@ db.from('exam_questions').insert(a.map(q=>({exam:ex,topic:tp,data:q}))).then(({e
 function startMock(id){const m=MK.find(x=>x.id==id);if(!m)return;const L=m.qids.map(i=>QI[i]).filter(Boolean);if(L.length<10)return alert('मॉक में प्रश्न कम हैं');startTest(shuffleQ(L),m.name,'mock-'+m.id)}
 function tl(m){return`<h1>टेस्ट</h1><div class="row" style="margin:8px 0"><button class="${m=='pr'?'p':''}" onclick="go('pr')">📖 Practice</button><button class="${m=='te'?'p':''}" onclick="go('te')">📝 Test</button></div>${m=='te'?LV.map(t=>`<div class="cd" style="--c:#ef4444"><b>🔴 LIVE: ${E(t.name)}</b><div class="mu">${t.qs.length} प्रश्न · ${t.mins} मिनट · रैंक बनेगी</div><button class="p w" onclick="startLive(${t.id})">शुरू करें</button></div>`).join('')+HTMLT.filter(t=>t.category=='mock').map(htmlTestCard).join('')+`<div class="row"><button class="p" onclick="startTest(dailySet(),'Daily Mix',0)">Daily Mix टेस्ट · 20</button></div>`:''}<input placeholder="खोजें…" value="${E(X.f||'')}" oninput="X.f=this.value;$('#ls').innerHTML=ls('${m}')"><div id="ls">${ls(m)}</div>`}
 function pyqFileSortKey(f){const m=String(f.filename||f.path||'').match(/_(\d{1,2})(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i);const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};const d=m?(months[m[2].toLowerCase()]*100+Number(m[1])):999999;const sh=Number((String(f.filename||'').match(/Shift(\d+)/i)||[])[1]||0);return d*10+sh}
-function openIndexedHTMLTest(path,title){const url=new URL(path,location.href).href;const tab=window.open(url,'_blank');if(tab){try{tab.opener=null}catch(e){}}else{alert('टेस्ट नई Tab में नहीं खुल पाया। Chrome में Pop-ups की अनुमति दें और फिर दोबारा प्रयास करें।')}}
+function resumeBridgeScript(key){return '<script>(function(){var K='+JSON.stringify(key)+';function save(){try{if(done)return;parent.postMessage({type:"memo-resume-save",key:K,state:{st:st,cur:cur,left:left}},"*")}catch(e){}}var R=render;render=function(){R.apply(this,arguments);save()};var G=go;go=function(){G.apply(this,arguments);save()};var T=tick;tick=function(){T.apply(this,arguments);save()};var U=submit;submit=function(){try{parent.postMessage({type:"memo-resume-clear",key:K},"*")}catch(e){}return U.apply(this,arguments)};window.addEventListener("beforeunload",save);window.addEventListener("message",function(e){if(e.source!==parent||!e.data||e.data.type!=="memo-resume-data"||e.data.key!==K||!e.data.state)return;if(confirm("आपका पिछला टेस्ट अधूरा है। वहीं से Resume करना चाहते हैं?")){try{st=e.data.state.st;cur=e.data.state.cur;left=e.data.state.left;done=false;render()}catch(x){}}else{parent.postMessage({type:"memo-resume-clear",key:K},"*")}});parent.postMessage({type:"memo-resume-ready",key:K},"*")})();<\/script>'}
+function injectResumeBridge(html,key){const bridge=resumeBridgeScript(key);return /<\/body\s*>/i.test(html)?html.replace(/<\/body\s*>/i,bridge+'</body>'):html+bridge}
+function openIndexedHTMLTest(path,title){
+ const url=new URL('resume.html',location.href);url.searchParams.set('file',path);url.searchParams.set('title',title||'PYQ Test');
+ const tab=window.open(url.href,'_blank');if(tab){try{tab.opener=null}catch(e){}}else alert('टेस्ट नई Tab में नहीं खुल पाया। Chrome में Pop-ups की अनुमति दें और फिर दोबारा प्रयास करें।')
+}
 function indexedPyqCard(f){const p=JSON.stringify('PYQ-EXAM-TEST/'+f.path),t=JSON.stringify(f.title||f.filename);return '<div class="cd" style="--c:#0ea5e9"><b>'+E(f.title||f.filename)+'</b><div class="mu">Original HTML Interface · '+E(f.filename)+'</div><button class="p w" onclick=\'openIndexedHTMLTest('+p+','+t+')\'>टेस्ट शुरू करें</button></div>'}
 function pyqtests(){const exams=PYQ_INDEX?.exams||[],files=PYQ_INDEX?.files||[];const indexed=exams.map((e,i)=>{const fs=files.filter(f=>String(f.path||'').startsWith(e.path+'/')).sort((a,b)=>pyqFileSortKey(a)-pyqFileSortKey(b));return '<details class="cd" style="--c:'+PAL[i%8]+';padding:0"><summary style="cursor:pointer;list-style:none;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px"><b>'+E(e.title)+'</b><span class="mu">'+fs.length+' शिफ्ट　⌄</span></summary><div style="padding:0 12px 12px">'+fs.map(indexedPyqCard).join('')+'</div></details>'}).join('');const list=HTMLT.filter(t=>t.category=='pyq');return '<h1>📚 PYQ EXAM TEST</h1><div class="mu">परीक्षा चुनें, फिर अपनी शिफ्ट चुनें · Original HTML Interface</div>'+indexed+list.map(htmlTestCard).join('')+(!indexed&&!list.length?'<div class="cd mu">अभी कोई PYQ HTML Test नहीं जोड़ा गया है।</div>':'')+(allPyqCard()||'')+(EX.length?'<button class="w" onclick="go(\'pyqall\')">पुराने Topic-wise PYQ खोलें</button>':'')}
 
@@ -185,15 +190,29 @@ return`<div class="row sp"><button onclick="go('pr')">←</button><b>${S.i+1}/${
 <div class="cd"><div class="mu">${E(q.src)}</div><p class="qt">${E(qt(q))}</p>${imgs2(q,false)}${q.o.map((_,j)=>`<button class="op ${d==null?'':j==q.a?'ok':j==d?'no':''}" onclick="pick(${j})">${'ABCD'[j]}. ${E(ot(q,j))}</button>`).join('')}${d!=null?ex(q):''}</div>
 <div class="bar2"><button onclick="S.i=Math.max(0,S.i-1);render()">‹</button><button onclick="tg('bm','${q.id}')">${P.bm.includes(q.id)?'🔖':'📑'}</button><button onclick="tg('gd','${q.id}')">${P.gd.includes(q.id)?'⭐':'☆'}</button>${adm()?`<button onclick="go('ed',{id:'${q.id}'})">✏</button>`:''}<button class="p" onclick="S.i<S.L.length-1?(S.i++,render()):go('an')">›</button></div>`}
 function pick(j){const q=S.L[S.i];if(S.sel[S.i]!=null)return;S.sel[S.i]=j;rec(q.id,j==q.a);render()}
-function startTest(L,ti,tid,live){if(!L.length)return;S={m:'ts',L,ty:tid,live,ti,i:0,ans:{},mk:{},vs:{},qt:{},left:L.length*60,pal:0};clearInterval(tk);
-tk=setInterval(()=>{S.left--;S.qt[S.i]=(S.qt[S.i]||0)+1;const e=$('#tm');if(e)e.textContent=fm(Math.max(S.left,0));if(S.left<=0)submit()},1000);go('tt')}
+const TEST_PROGRESS_KEY='mp5_incomplete_test';
+function testProgressId(s){return [s.ti||'',s.ty||'',s.live||'',s.L?.length||0,s.L?.[0]?.id||'',s.L?.[s.L.length-1]?.id||''].join('|')}
+function readTestProgress(){try{const x=JSON.parse(localStorage.getItem(TEST_PROGRESS_KEY)||'null');return x&&x.state&&x.id?x:null}catch(e){return null}}
+function saveTestProgress(){if(!S||S.m!=='ts'||!S.L?.length)return;try{localStorage.setItem(TEST_PROGRESS_KEY,JSON.stringify({id:testProgressId(S),state:S,savedAt:Date.now()}))}catch(e){}}
+function clearTestProgress(){try{localStorage.removeItem(TEST_PROGRESS_KEY)}catch(e){}}
+function runTestClock(){clearInterval(tk);tk=setInterval(()=>{if(!S||S.m!=='ts')return;S.left--;S.qt[S.i]=(S.qt[S.i]||0)+1;const e=$('#tm');if(e)e.textContent=fm(Math.max(S.left,0));saveTestProgress();if(S.left<=0)submit()},1000)}
+function resumeSavedTest(){const p=readTestProgress();if(!p)return;S=p.state;S.m='ts';runTestClock();go('tt')}
+function startTest(L,ti,tid,live){
+ if(!L.length)return;
+ const fresh={m:'ts',L,ty:tid,live,ti,i:0,ans:{},mk:{},vs:{},qt:{},left:L.length*60,pal:0};
+ const p=readTestProgress();
+ if(p&&p.id===testProgressId(fresh)&&confirm('आपका पिछला टेस्ट अधूरा है। वहीं से Resume करना चाहते हैं?')){
+  S=p.state;S.m='ts';
+ }else{clearTestProgress();S=fresh}
+ runTestClock();saveTestProgress();go('tt')
+}
 function tt(){const q=S.L[S.i];S.vs[S.i]=1;
 return`<div class="row sp"><button onclick="if(confirm('टेस्ट छोड़ें?')){clearInterval(tk);go('te')}">✕</button><b id="tm" class="mono">${fm(S.left)}</b><button onclick="S.pal=!S.pal;render()">☰</button></div>
 ${S.pal?`<div class="cd"><div class="pal">${S.L.map((_,j)=>`<i class="${S.mk[j]?'mk':S.ans[j]!=null?'ok':S.vs[j]?'no':''}" onclick="S.i=${j};S.pal=0;render()">${j+1}</i>`).join('')}</div><p class="mu">हरा=उत्तर दिया · लाल=नहीं · पीला=Review</p><button class="p w" onclick="if(confirm('सबमिट करें?'))submit()">सबमिट करें</button></div>`:''}
 <div class="cd"><div class="mu">QUESTION ${S.i+1}/${S.L.length}</div><p class="qt">${E(qt(q))}</p>${imgs(q)}${q.o.map((_,j)=>`<button class="op ${S.ans[S.i]==j?'sel':''}" onclick="S.ans[S.i]=${j};render()">${'ABCD'[j]}. ${E(ot(q,j))}</button>`).join('')}</div>
 <div class="bar2"><button onclick="S.i=Math.max(0,S.i-1);render()">‹</button><button onclick="delete S.ans[S.i];render()">Clear</button><button onclick="S.mk[S.i]=1;nx()" style="border-color:var(--wn)">Review</button><button class="p" onclick="nx()">Save & Next</button></div>`}
 function nx(){if(S.i<S.L.length-1)S.i++;else S.pal=1;render()}
-async function submit(){clearInterval(tk);const s=S;let c=0,w=0;s.L.forEach((q,j)=>{if(s.ans[j]==null)return;const ok=s.ans[j]==q.a;ok?c++:w++;rec(q.id,ok)});const n=s.L.length;
+async function submit(){clearInterval(tk);clearTestProgress();const s=S;let c=0,w=0;s.L.forEach((q,j)=>{if(s.ans[j]==null)return;const ok=s.ans[j]==q.a;ok?c++:w++;rec(q.id,ok)});const n=s.L.length;
 if(s.ty)P.ts[s.ty]=Math.round(c*100/n);P.hist.unshift({n:s.ti,d:new Date().toLocaleDateString('hi-IN'),c,w,n_:n});P.hist=P.hist.slice(0,30);sv();
 let rk=null;
 if(s.live){
@@ -383,7 +402,7 @@ async function startHTMLTest(id){
  const t=HTMLT.find(x=>x.id==id);if(!t)return alert('टेस्ट उपलब्ध नहीं है।');
  const url=db.storage.from('html-tests').getPublicUrl(t.storage_path).data.publicUrl;
  const res=await fetch(url);if(!res.ok)return alert('HTML फाइल लोड नहीं हुई।');
- const html=await res.text();
+ const html=injectResumeBridge(await res.text(),'pyq-hosted:'+t.id);
  const layer=document.createElement('div');layer.id='htmlExamLayer';
  layer.style.cssText='position:fixed;inset:0;z-index:1000;background:#080b12;padding:8px;display:flex;flex-direction:column';
  const head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;align-items:center;color:#fff;padding:4px 6px;font:600 14px system-ui';
@@ -411,8 +430,15 @@ async function showHTMLLeaderboard(id){
  const rows=r.data||[];panel.innerHTML='<b>Supabase Leaderboard · Top 20</b>'+(rows.length?rows.map((x,i)=>'<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ddd"><span>'+(i+1)+'. '+E(x.player)+'</span><b>'+E(x.pts)+'%</b></div>').join(''):'<p>अभी कोई Result नहीं</p>');layer.insertBefore(panel,layer.children[1]);
 }
 window.addEventListener('message',function(ev){
- if(!HTML_FRAME||ev.source!==HTML_FRAME.contentWindow||!ev.data||ev.data.type!=='memo-test-result')return;
- receiveHTMLResult(ev.data);
+ if(!HTML_FRAME||ev.source!==HTML_FRAME.contentWindow||!ev.data)return;
+ const d=ev.data;
+ if(d.type==='memo-resume-ready'&&typeof d.key==='string'){
+  let state=null;try{state=JSON.parse(localStorage.getItem('mp5_html_resume:'+d.key)||'null')}catch(e){}
+  HTML_FRAME.contentWindow.postMessage({type:'memo-resume-data',key:d.key,state},'*');return;
+ }
+ if(d.type==='memo-resume-save'&&typeof d.key==='string'&&d.state){try{localStorage.setItem('mp5_html_resume:'+d.key,JSON.stringify(d.state))}catch(e){}return}
+ if(d.type==='memo-resume-clear'&&typeof d.key==='string'){try{localStorage.removeItem('mp5_html_resume:'+d.key)}catch(e){}return}
+ if(d.type==='memo-test-result')receiveHTMLResult(d);
 });
 function tsv(t){t=t.trim();if(t[0]=='['||t[0]=='{'){let j=JSON.parse(t);if(!Array.isArray(j))j=j.questions||[j];return j.map(nq)}return t.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{const c=l.split('\t');if(c.length<6)throw'लाइन '+(i+1)+': कम से कम 6 कॉलम चाहिए (प्रश्न, A, B, C, D, सही, हल)';return nq({q:c[0],o:c.slice(1,5),a:c[5],e:c[6]},i)})}
 async function fl2(inp,id){const f=inp.files[0];if(!f)return;let t;if(/\.xlsx?$/i.test(f.name)){const wb=XLSX.read(await f.arrayBuffer());t=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}).map(r=>r.join('\t')).join('\n')}else{t=await f.text();if(/\.csv$/i.test(f.name))t=t.split('\n').map(l=>l.replace(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/g,'\t').replace(/"/g,'')).join('\n')}$('#'+id).value=t}
