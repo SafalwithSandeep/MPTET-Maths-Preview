@@ -258,6 +258,26 @@ async function stSave(s,c,w,n,forceKey){
  const top=(tp.data||[]).slice(0,10).map((t,i)=>({display_name:t.player,best_percent:Number(t.pts),percentile:total>1?Math.round((total-(i+1))*100/(total-1)):100,is_me:!!t.is_me}));
  return {alreadyAttempted,rnk:m?.rnk,total,pct:total>1?Math.round((total-(Number(m?.rnk)||total))*100/(total-1)):100,best,top};
 }
+
+function lb(){return '<h1>🏆 Leaderboard</h1><div class="mu">टेस्ट चुनें और अपनी Rank, Percentile तथा Top 10 विद्यार्थियों की सूची देखें। Rank पहली बार Submit किए गए स्कोर से तय होगी।</div><div id="lbcontent" class="cd mu">लोड हो रहा है…</div>'}
+async function loadLeaderboard(){
+ const box=$('#lbcontent');if(V!=='lb'||!box)return;
+ if(!stIsStu()){box.innerHTML='<b>विद्यार्थी लॉगिन आवश्यक है</b><div class="mu">Leaderboard देखने के लिए Google Login और Profile पूरी करें।</div><button class="p w" onclick="go(\'pf\')">लॉगिन / प्रोफ़ाइल</button>';return}
+ box.innerHTML='लीडरबोर्ड लोड हो रहा है…';
+ const cat=await db.rpc('leaderboard_catalog');
+ if(cat.error){box.innerHTML='लीडरबोर्ड सूची नहीं खुली: '+E(cat.error.message);return}
+ const tests=cat.data||[];
+ if(!tests.length){box.innerHTML='अभी किसी टेस्ट का पहला स्कोर दर्ज नहीं हुआ है।';return}
+ const key=tests.some(t=>t.test_key===X.lbKey)?X.lbKey:tests[0].test_key;X.lbKey=key;
+ const pair=await Promise.all([db.rpc('leaderboard',{p_ty:key}),db.rpc('my_rank',{p_ty:key,p_did:P.did})]);
+ const board=pair[0],me=pair[1];
+ if(board.error||me.error){box.innerHTML='डेटा लोड नहीं हुआ: '+E((board.error||me.error).message);return}
+ const rows=board.data||[],m=me.data&&me.data[0],total=Number(m&&m.total||tests.find(t=>t.test_key===key).participants||0),rank=Number(m&&m.rnk||0);
+ const pct=total>1&&rank?Math.round((total-rank)*100/(total-1)):rank?100:0;
+ const opts=tests.map(t=>'<option value="'+E(t.test_key)+'" '+(t.test_key===key?'selected':'')+'>'+E(t.test_name||t.test_key)+' · '+Number(t.participants||0)+' विद्यार्थी</option>').join('');
+ const top=rows.slice(0,10).map((t,i)=>{const rp=total>1?Math.round((total-(i+1))*100/(total-1)):100;return '<tr><td style="padding:9px 5px">'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1)+'</td><td style="padding:9px 5px">'+E(t.player)+(t.is_me?' <b>(आप)</b>':'')+'</td><td style="padding:9px 5px;text-align:right">'+Number(t.pts).toFixed(1)+'%</td><td style="padding:9px 5px;text-align:right">'+rp+'%</td></tr>'}).join('');
+ box.innerHTML='<label class="mu">टेस्ट चुनें</label><select class="w" onchange="X.lbKey=this.value;loadLeaderboard()">'+opts+'</select><div class="g2" style="margin-top:12px"><div class="st"><b>'+total+'</b>कुल विद्यार्थी</div><div class="st"><b>'+(rank?rank+'/'+total:'—')+'</b>आपकी Rank</div><div class="st"><b>'+(rank?pct+'%':'—')+'</b>आपका Percentile</div><div class="st"><b>'+(rank?(rank<=Math.ceil(total*.1)?'Top 10%':'Top 10% से बाहर'):'—')+'</b>आपकी स्थिति</div></div><div class="cd" style="margin-top:12px"><b>'+E(tests.find(t=>t.test_key===key).test_name||key)+' · Top 10</b><div style="overflow-x:auto"><table style="width:100%;font-size:14px;border-collapse:collapse"><thead><tr><th style="text-align:left">Rank</th><th style="text-align:left">विद्यार्थी</th><th style="text-align:right">Marks %</th><th style="text-align:right">Percentile</th></tr></thead><tbody>'+(top||'<tr><td colspan="4">अभी कोई रिकॉर्ड नहीं</td></tr>')+'</tbody></table></div></div>'+(rank?'':'<div class="mu">आपने इस टेस्ट का स्कोर अभी Submit नहीं किया है।</div>');
+}
 function stRankHTML(rk){
  if(!stIsStu()) return `<div class="cd ctr"><div class="mu">रैंक देखने के लिए Google से लॉगिन करें और प्रोफ़ाइल पूरी करें।</div></div>`;
  if(!rk||!rk.rnk) return `<div class="cd ctr"><div class="mu">रैंक अभी नहीं बना।</div></div>`;
