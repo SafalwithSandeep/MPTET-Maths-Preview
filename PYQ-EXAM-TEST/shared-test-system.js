@@ -61,7 +61,7 @@ function showResult(){
  document.getElementById('sfs-reattempt').onclick=function(){try{localStorage.removeItem(key);localStorage.removeItem(completeKey)}catch(e){}release();location.reload()};
 }
 window.__SAFAL_CBT_UI__={back:function(){showResult()}};
-api.wrapRender(save);api.wrapTick(save);api.wrapShowResult(showResult);
+api.wrapRender(save);api.wrapTick(save);api.wrapShowResult(showResult);api.wrapSubmit();
 if(!takeLock()){
  stop();overlay('यह टेस्ट दूसरे टैब में खुला है','एक ही टेस्ट को एक समय में केवल एक टैब में खोलें। दूसरे टैब को बंद करके यहाँ दोबारा प्रयास करें।',[{label:'ठीक है',primary:true,run:function(){}}]);return;
 }
