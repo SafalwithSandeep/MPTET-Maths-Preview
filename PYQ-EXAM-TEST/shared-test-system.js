@@ -127,7 +127,7 @@ else {
 var saved=read(key);
 if(saved&&saved.version===1&&saved.state&&!saved.state.done){
  waiting=true;overlay('आपका टेस्ट सेव है','आपका पिछला progress और बचा हुआ समय सुरक्षित है। Resume करने पर timer वहीं से चलेगा।',[{label:'Resume Test',primary:true,run:function(){waiting=false;api.restore(saved.state);updateTimer();start();save()}},{label:'Start New Test',run:function(){waiting=false;try{localStorage.removeItem(key)}catch(e){}api.reset();updateTimer();start();save()}}]);
-}else{start();}
+}else{start();save();}
 }
 document.addEventListener('visibilitychange',function(){if(document.hidden){stop();save()}else{start();}});
 window.addEventListener('pagehide',function(){stop();save();release()});
