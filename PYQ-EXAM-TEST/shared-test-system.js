@@ -80,11 +80,11 @@ async function renderRankStatus(){
  try{
   rankMessage('<span style="color:#64748b">Google Login और Rank जाँचा जा रहा है…</span>');
   var db=await getDb(),ses=await db.auth.getSession(),user=ses.data&&ses.data.session&&ses.data.session.user;
-  if(!user){rankMessage('<button id="sfs-login" class="b nav">Google Login करके Rank देखें</button>');document.getElementById('sfs-login').onclick=googleLogin;return}
+  if(!user){rankMessage('<a href="#" id="sfs-login">Google Login करके Rank देखें</a>');document.getElementById('sfs-login').onclick=function(e){e.preventDefault();googleLogin()};return}
   var pr=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(pr.error)throw pr.error;
   if(!pr.data){
    rankMessage('<div style="text-align:left"><b>पहली बार Profile पूरी करें</b><p>अपना नाम और मोबाइल नंबर भरें।</p><label>पूरा नाम</label><input id="sfs-name" maxlength="40" style="width:100%;padding:9px;margin:4px 0"><label>मोबाइल नंबर</label><input id="sfs-mobile" type="tel" inputmode="numeric" maxlength="10" style="width:100%;padding:9px;margin:4px 0"><button id="sfs-profile-save" class="b nav">Profile सेव करें और Rank देखें</button></div>');
-   document.getElementById('sfs-profile-save').onclick=saveProfileAndRank;return;
+   document.getElementById('sfs-profile-save').onclick=function(e){e.preventDefault();saveProfileAndRank()};return;
   }
   await saveFirstRank(db,user,pr.data);
  }catch(e){rankMessage('Rank नहीं मिल सकी: '+esc(e.message||e))}
@@ -95,7 +95,7 @@ function analysis(){
  var c=0,w=0,u=0;
  st.forEach(function(a,i){if(a.a<0)u++;else if(a.a===q[i].ans)c++;else w++});
  var groups=[{name:'सही प्रश्न',test:function(a,i){return a.a===q[i].ans&&a.a>=0}},{name:'गलत प्रश्न',test:function(a,i){return a.a>=0&&a.a!==q[i].ans}},{name:'Not Attempted',test:function(a){return a.a<0}}];
- var html='<div style="padding:14px"><h2>Test Analysis</h2><p><b>Marks:</b> '+(c*s.correctMark-w*s.negativeMark)+' / '+(q.length*s.correctMark)+' · <b>सही:</b> '+c+' · <b>गलत:</b> '+w+' · <b>छोड़े:</b> '+u+'</p><p style="color:#64748b">Rank और Percentile Google Login/पहली कोशिश वाले सर्वर रिकॉर्ड से जोड़े जाएँगे।</p>';
+ var rankEl=document.getElementById('sfs-rank-note'),rankHtml=rankEl?rankEl.innerHTML:'Rank अभी उपलब्ध नहीं';\n var html='<div style="padding:14px"><div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:12px"><b>Rank & Percentile</b><div style="margin-top:6px">'+rankHtml+'</div></div><h2>Test Analysis</h2><p><b>Marks:</b> '+(c*s.correctMark-w*s.negativeMark)+' / '+(q.length*s.correctMark)+' · <b>सही:</b> '+c+' · <b>गलत:</b> '+w+' · <b>छोड़े:</b> '+u+'</p><p style="color:#64748b">Rank और Percentile Google Login/पहली कोशिश वाले सर्वर रिकॉर्ड से जोड़े जाएँगे।</p>';
  groups.forEach(function(g){var ids=[];st.forEach(function(a,i){if(g.test(a,i))ids.push(i)});html+='<details '+(g.name==='गलत प्रश्न'?'open':'')+' style="margin:10px 0;padding:10px;border:1px solid #cbd5e1;border-radius:8px"><summary style="font-weight:700;cursor:pointer">'+g.name+' ('+ids.length+')</summary>';
  ids.forEach(function(i){var a=st[i].a,qq=q[i];html+='<article style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px"><b>प्रश्न '+(i+1)+'</b><div style="margin:8px 0">'+(qq.html|| (qq.q?'<img style="max-width:100%" src="'+qq.q+'">':''))+'</div><p>आपका उत्तर: <b>'+(a<0?'Attempt नहीं किया':'ABCD'[a])+'</b> · सही उत्तर: <b>'+'ABCD'[qq.ans]+'</b></p>'+(qq.sol?'<div>'+qq.sol+'</div>':(qq.s?'<img style="max-width:100%" src="'+qq.s+'">':''))+'</article>'});
  html+='</details>'});
