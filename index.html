@@ -64,8 +64,8 @@ function tg(k,id){const a=P[k],i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);sv()
 function go(v,x){V=v;X=x||{};try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}render()}
 function render(){document.documentElement.dataset.theme=P.theme;try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}if(!P.varg)P.varg=2;
 $('#top').innerHTML=`<img class="logo" src="logo.jpg" alt="logo"><b>MPTET Maths</b><select style="width:auto" onchange="P.varg=+this.value;sv();go(V);if(P.varg==4)memoPop()"><option value="2" ${P.varg!=3?'selected':''}>Varg 2 · PRE</option><option value="3" ${P.varg==3?'selected':''}>Varg 2 · MAINS</option><option value="4" ${P.varg==4?'selected':''}>MƎMO</option></select><button onclick="P.lang=hi()?'en':'hi';sv();render()">${hi()?'A':'अ'}</button><button onclick="P.theme=P.theme=='dark'?'light':'dark';sv();render()">${P.theme=='dark'?'☀':'☾'}</button>`;
-$('#nv').innerHTML=[['home','🏠','होम'],['te','📝','टेस्ट'],['pyqtests','📚','PYQ EXAM TEST'],['rv','🔁','रिवीज़न'],['pf','👤','प्रोफ़ाइल']].map(t=>`<a class="${V==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</a>`).join('');
-document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();scrollTo(0,0);mth()}
+$('#nv').innerHTML=[['home','🏠','होम'],['te','📝','टेस्ट'],['pyqtests','📚','PYQ EXAM TEST'],['lb','🏆','लीडरबोर्ड'],['rv','🔁','रिवीज़न'],['pf','👤','प्रोफ़ाइल']].map(t=>`<a class="${V==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</a>`).join('');
+document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();scrollTo(0,0);mth();if(V=='lb')loadLeaderboard()}
 const imgs2=(q,full)=>((full?[q.img]:[q.imgTest||q.img]).filter(Boolean)).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 const imgs=q=>((S&&S.m=='ts'&&q.imgTest)?[q.imgTest]:(q.imgs||(q.img?[q.img]:[]))).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 function zm(src){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#000e;z-index:99;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px';d.innerHTML='<img src="'+src+'" style="max-width:100%;background:#fff;border-radius:8px"><span style="position:fixed;top:10px;right:14px;color:#fff;font-size:28px">✕</span>';d.onclick=()=>d.remove();document.body.appendChild(d)}
@@ -255,7 +255,7 @@ async function stSave(s,c,w,n,forceKey){
  if(me.error){alert('आपकी Rank नहीं मिल सकी: '+me.error.message);return null}
  if(tp.error){alert('Leaderboard नहीं खुला: '+tp.error.message);return null}
  const m=me.data?.[0],total=Number(m?.total||0),best=Number(m?.best||0);
- const top=(tp.data||[]).slice(0,10).map(t=>({display_name:t.player,best_percent:Number(t.pts),percentile:total>1?Math.round((total-1)*100/total):100,is_me:!!t.is_me}));
+ const top=(tp.data||[]).slice(0,10).map((t,i)=>({display_name:t.player,best_percent:Number(t.pts),percentile:total>1?Math.round((total-(i+1))*100/(total-1)):100,is_me:!!t.is_me}));
  return {alreadyAttempted,rnk:m?.rnk,total,pct:total>1?Math.round((total-(Number(m?.rnk)||total))*100/(total-1)):100,best,top};
 }
 function stRankHTML(rk){
@@ -269,7 +269,7 @@ function pfBase(){return`<h1>प्रोफ़ाइल</h1>${stBox()}<div clas
 <button class="w" onclick="go('an')">📊 विश्लेषण</button>
 ${U&&U.email==ADMIN?`<button class="w" style="margin-top:8px" onclick="db.auth.signOut()">Admin लॉगआउट</button>`:`<details class="cd"><summary class="mu">Admin लॉगिन</summary><input id="ae" placeholder="Admin email"><input id="ap" type="password" placeholder="पासवर्ड"><button class="p w" onclick="adL()">लॉगिन</button></details>`}
 <button class="w" style="margin-top:8px;border-color:var(--bad);color:var(--bad)" onclick="if(confirm('सारा डेटा हटाएँ?')){localStorage.removeItem('mp5');location.reload()}">Reset Progress</button>${foot()}`}
-const VW={pyqtests,login:()=>`<h1>MPTET Maths</h1><div class="mu">Varg 1 और Varg 2 · मॉक टेस्ट और रैंक</div><div class="cd"><p>रैंक, प्रोग्रेस और लीडरबोर्ड के लिए Google से लॉगिन करें।</p><button class="p w" onclick="gl()">Google से लॉगिन करें</button></div>`,home,pr:()=>tl('pr'),te:()=>tl('te'),rv,pf,pl,tt,rs,an,sp,nt,ad,wl,ed,fl,st,pyqall,pyqex};
+const VW={pyqtests,lb,login:()=>`<h1>MPTET Maths</h1><div class="mu">Varg 1 और Varg 2 · मॉक टेस्ट और रैंक</div><div class="cd"><p>रैंक, प्रोग्रेस और लीडरबोर्ड के लिए Google से लॉगिन करें।</p><button class="p w" onclick="gl()">Google से लॉगिन करें</button></div>`,home,pr:()=>tl('pr'),te:()=>tl('te'),rv,pf,pl,tt,rs,an,sp,nt,ad,wl,ed,fl,st,pyqall,pyqex};
 async function boot(){if(!P.did){P.did=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();sv()}try{const saved=JSON.parse(sessionStorage.getItem('mp5_route')||'null');if(saved&&saved.V){V=saved.V;X=saved.X||{};S=saved.S||null}}catch(e){}const{data}=await db.auth.getSession();U=data.session?.user||null;
 db.auth.onAuthStateChange((e,ses)=>{const u=ses?.user||null;if((u?.id||null)!=(U?.id||null)){U=u;loadAll()}});
 loadAll()}
