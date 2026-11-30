@@ -83,7 +83,7 @@ async function renderRankStatus(){
   if(!user){rankMessage('<a href="#" id="sfs-login">Google Login करके Rank देखें</a>');document.getElementById('sfs-login').onclick=function(e){e.preventDefault();googleLogin()};return}
   var pr=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(pr.error)throw pr.error;
   if(!pr.data){
-   rankMessage('<div style="text-align:left"><b>पहली बार Profile पूरी करें</b><p>अपना नाम और मोबाइल नंबर भरें।</p><label>पूरा नाम</label><input id="sfs-name" maxlength="40" style="width:100%;padding:9px;margin:4px 0"><label>मोबाइल नंबर</label><input id="sfs-mobile" type="tel" inputmode="numeric" maxlength="10" style="width:100%;padding:9px;margin:4px 0"><button id="sfs-profile-save" class="b nav">Profile सेव करें और Rank देखें</button></div>');
+   rankMessage('<div style="text-align:left"><b>पहली बार Profile पूरी करें</b><p>अपना नाम और मोबाइल नंबर भरें।</p><label>पूरा नाम</label><input id="sfs-name" maxlength="40" style="width:100%;padding:9px;margin:4px 0"><label>मोबाइल नंबर</label><input id="sfs-mobile" type="tel" inputmode="numeric" maxlength="10" style="width:100%;padding:9px;margin:4px 0"><a href="#" id="sfs-profile-save">Profile सेव करें और Rank देखें</a></div>');
    document.getElementById('sfs-profile-save').onclick=function(e){e.preventDefault();saveProfileAndRank()};return;
   }
   await saveFirstRank(db,user,pr.data);
