@@ -5,7 +5,7 @@
 var api=window.__SAFAL_CBT__;
 if(!api||api.version!==1){console.error('Safal CBT bridge missing; original test left unchanged.');return;}
 var id='sfs-'+location.pathname.replace(/[^a-z0-9]+/gi,'-').toLowerCase();
-var key=id+'-progress',lockKey=id+'-tab-lock',tabId=(Date.now().toString(36)+Math.random().toString(36).slice(2));
+var key=id+'-progress',completeKey=id+'-complete',lockKey=id+'-tab-lock',tabId=(Date.now().toString(36)+Math.random().toString(36).slice(2));
 var timerHandle=null,lockHandle=null,locked=false;
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function snapshot(){return api.snapshot()}
@@ -52,11 +52,12 @@ function showResult(){
  var s=snapshot(),q=s.questions,st=s.answers,c=0,w=0,u=0;
  st.forEach(function(a,i){if(a.a<0)u++;else if(a.a===q[i].ans)c++;else w++});
  var marks=c*s.correctMark-w*s.negativeMark,max=q.length*s.correctMark;
+ try{localStorage.setItem(completeKey,JSON.stringify({version:1,savedAt:Date.now(),state:s}));localStorage.removeItem(key)}catch(e){}
  var r=document.getElementById('res');
  r.innerHTML='<div style="padding:14px"><h1>Exam Submitted – Result</h1><p>'+esc(s.title)+'</p><div class="cards"><div class="card"><b>'+marks+' / '+max+'</b><span>Marks</span></div><div class="card g"><b>'+c+'</b><span>Correct</span></div><div class="card r"><b>'+w+'</b><span>Wrong</span></div><div class="card"><b>'+u+'</b><span>Not Attempted</span></div></div><p id="sfs-rank-note">Rank और Percentile लॉगिन/पहली कोशिश के रिकॉर्ड से जुड़ेंगे।</p><button id="sfs-analysis" class="b nav" style="margin:6px">Test Analysis</button><button id="sfs-reattempt" class="b nav" style="margin:6px">Reattempt</button></div>';
  r.style.display='block';
  document.getElementById('sfs-analysis').onclick=analysis;
- document.getElementById('sfs-reattempt').onclick=function(){try{localStorage.removeItem(key)}catch(e){}release();location.reload()};
+ document.getElementById('sfs-reattempt').onclick=function(){try{localStorage.removeItem(key);localStorage.removeItem(completeKey)}catch(e){}release();location.reload()};
 }
 window.__SAFAL_CBT_UI__={back:function(){showResult()}};
 api.wrapRender(save);api.wrapTick(save);api.wrapShowResult(showResult);
@@ -64,10 +65,14 @@ if(!takeLock()){
  stop();overlay('यह टेस्ट दूसरे टैब में खुला है','एक ही टेस्ट को एक समय में केवल एक टैब में खोलें। दूसरे टैब को बंद करके यहाँ दोबारा प्रयास करें।',[{label:'ठीक है',primary:true,run:function(){}}]);return;
 }
 stop();
+var completed=read(completeKey);
+if(completed&&completed.version===1&&completed.state&&completed.state.done){api.restore(completed.state);api.showResult();stop();}
+else {
 var saved=read(key);
 if(saved&&saved.version===1&&saved.state&&!saved.state.done){
  overlay('आपका टेस्ट सेव है','आपका पिछला progress और बचा हुआ समय सुरक्षित है। Resume करने पर timer वहीं से चलेगा।',[{label:'Resume Test',primary:true,run:function(){api.restore(saved.state);updateTimer();start();save()}},{label:'Start New Test',run:function(){try{localStorage.removeItem(key)}catch(e){}api.reset();updateTimer();start();save()}}]);
 }else{start();}
+}
 document.addEventListener('visibilitychange',function(){if(document.hidden){stop();save()}else{start();}});
 window.addEventListener('pagehide',function(){stop();save();release()});
 window.addEventListener('beforeunload',function(){stop();save();release()});
