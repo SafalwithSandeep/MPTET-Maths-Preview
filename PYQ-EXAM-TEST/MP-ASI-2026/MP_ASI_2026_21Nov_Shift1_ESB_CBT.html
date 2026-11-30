@@ -240,11 +240,11 @@ window.__SAFAL_CBT__={
  reset:function(){if(tm)clearInterval(tm);st=QUESTIONS.map(function(){return{v:false,a:-1,f:false}});cur=0;left=TOTAL_SEC;review=false;done=false;render()},
  showResult:function(){showResult()},
  stopTimer:function(){if(tm)clearInterval(tm)},
- startTimer:function(){if(tm)clearInterval(tm);if(!done)tm=setInterval(tick,1000)},
+ startTimer:function(){if(tm)clearInterval(tm);if(!done&&TOTAL_SEC>0)tm=setInterval(tick,1000)},
  wrapRender:function(fn){var old=render;render=function(){old();fn()}},
- wrapTick:function(fn){var old=tick;tick=function(){old();fn()}},
+ wrapTick:function(fn){var old=tick;tick=function(){window.__SAFAL_AUTO_SUBMIT__=true;try{old()}finally{window.__SAFAL_AUTO_SUBMIT__=false}fn()}},
  wrapShowResult:function(fn){var old=showResult;showResult=function(){old();fn()}},
- wrapSubmit:function(){var old=submit;submit=function(){if(!done&&left>0&&!confirm('क्या आप टेस्ट Submit करना चाहते हैं? Submit के बाद उत्तर नहीं बदल सकेंगे।'))return;old()}}
+ wrapSubmit:function(){var old=submit;submit=function(){if(!done&&!window.__SAFAL_AUTO_SUBMIT__&&!confirm('क्या आप टेस्ट Submit करना चाहते हैं? Submit के बाद उत्तर नहीं बदल सकेंगे।'))return;old()}}
 };
 </script><script src="../shared-test-system.js"></script>
 </body></html>
