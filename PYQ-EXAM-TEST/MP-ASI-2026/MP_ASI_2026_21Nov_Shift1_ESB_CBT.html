@@ -236,8 +236,9 @@ render();
 window.__SAFAL_CBT__={
  version:1,
  snapshot:function(){return{title:CFG.title,questions:QUESTIONS,answers:st.map(function(x){return{v:!!x.v,a:Number(x.a),f:!!x.f}}),cur:cur,left:left,total:TOTAL_SEC,done:done,correctMark:Number(CFG.marksCorrect)||1,negativeMark:Number(CFG.negative)||0}},
- restore:function(x){if(!x||!Array.isArray(x.answers)||x.answers.length!==QUESTIONS.length)return;st=x.answers.map(function(a){return{v:!!a.v,a:Number(a.a),f:!!a.f}});cur=Math.max(0,Math.min(QUESTIONS.length-1,Number(x.cur)||0));left=Math.max(0,Math.min(TOTAL_SEC,Number(x.left)||0));done=false;review=false;if(tm)clearInterval(tm);render()},
+ restore:function(x){if(!x||!Array.isArray(x.answers)||x.answers.length!==QUESTIONS.length)return;st=x.answers.map(function(a){return{v:!!a.v,a:Number(a.a),f:!!a.f}});cur=Math.max(0,Math.min(QUESTIONS.length-1,Number(x.cur)||0));left=Math.max(0,Math.min(TOTAL_SEC,Number(x.left)||0));done=!!x.done;review=false;if(tm)clearInterval(tm);render()},
  reset:function(){if(tm)clearInterval(tm);st=QUESTIONS.map(function(){return{v:false,a:-1,f:false}});cur=0;left=TOTAL_SEC;review=false;done=false;render()},
+ showResult:function(){showResult()},
  stopTimer:function(){if(tm)clearInterval(tm)},
  startTimer:function(){if(tm)clearInterval(tm);if(!done)tm=setInterval(tick,1000)},
  wrapRender:function(fn){var old=render;render=function(){old();fn()}},
