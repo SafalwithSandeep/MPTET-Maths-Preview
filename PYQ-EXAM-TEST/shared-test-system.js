@@ -9,9 +9,10 @@ var key=id+'-progress',completeKey=id+'-complete',lockKey=id+'-tab-lock',tabId=(
 var timerHandle=null,lockHandle=null,locked=false;
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function snapshot(){return api.snapshot()}
+function persistable(s){return{title:s.title,answers:s.answers,cur:s.cur,left:s.left,total:s.total,done:s.done,correctMark:s.correctMark,negativeMark:s.negativeMark}}
 function save(){
  var s=snapshot();if(!s||s.done)return;
- try{localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now(),state:s}));}catch(e){console.warn('Progress save unavailable',e)}
+ try{localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now(),state:persistable(s)}));}catch(e){console.warn('Progress save unavailable',e)}
 }
 function stop(){if(timerHandle){clearInterval(timerHandle);timerHandle=null;}api.stopTimer();}
 function start(){if(!locked||document.hidden||snapshot().done)return;api.startTimer();}
