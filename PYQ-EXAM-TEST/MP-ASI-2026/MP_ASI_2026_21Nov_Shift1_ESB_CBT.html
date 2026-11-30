@@ -243,7 +243,8 @@ window.__SAFAL_CBT__={
  startTimer:function(){if(tm)clearInterval(tm);if(!done)tm=setInterval(tick,1000)},
  wrapRender:function(fn){var old=render;render=function(){old();fn()}},
  wrapTick:function(fn){var old=tick;tick=function(){old();fn()}},
- wrapShowResult:function(fn){var old=showResult;showResult=function(){old();fn()}}
+ wrapShowResult:function(fn){var old=showResult;showResult=function(){old();fn()}},
+ wrapSubmit:function(){var old=submit;submit=function(){if(!done&&left>0&&!confirm('क्या आप टेस्ट Submit करना चाहते हैं? Submit के बाद उत्तर नहीं बदल सकेंगे।'))return;old()}}
 };
 </script><script src="../shared-test-system.js"></script>
 </body></html>
