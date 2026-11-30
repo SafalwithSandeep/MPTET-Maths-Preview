@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Safal with Sandeep",
+  "short_name": "Safal",
+  "description": "Free exam preparation, PYQ practice and online mock tests.",
+  "lang": "hi-IN",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F1117",
+  "theme_color": "#0F1117",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/img/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
