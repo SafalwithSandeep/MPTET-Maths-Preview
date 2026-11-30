@@ -54,7 +54,7 @@ async function googleLogin(){
  var r=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://mptet-maths-preview.varg2math.workers.dev/'}});if(r.error)throw r.error;
  }catch(e){rankMessage('Google Login नहीं हो पाया: '+esc(e.message||e))}
 }
-async async function saveProfileAndRank(){
+async function saveProfileAndRank(){
  var name=(document.getElementById('sfs-name')||{}).value.trim(),mobile=(document.getElementById('sfs-mobile')||{}).value.trim();
  if(name.length<2||name.length>40)return alert('नाम 2 से 40 अक्षर का लिखें।');
  if(!/^[6-9]\d{9}$/.test(mobile))return alert('सही 10 अंकों का मोबाइल नंबर लिखें।');
