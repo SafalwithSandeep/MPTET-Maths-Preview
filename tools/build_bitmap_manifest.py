@@ -82,7 +82,7 @@ def stable_key(item, fallback):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--target", type=int, default=12485)
+    ap.add_argument("--target", type=int, default=None)
     args = ap.parse_args()
     root = Path(args.root)
     index_path = root / HTML_INDEX
@@ -155,17 +155,17 @@ def main():
         "policy": "append-only; duplicate occurrences retained; never renumber existing positions",
         "target_question_positions": args.target,
         "actual_question_positions": count,
-        "target_reached": count == args.target,
+        "target_reached": (count == args.target) if args.target is not None else None,
         "tests": tests, "questions": questions
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(json.dumps({
         "tests": len(tests), "question_positions": count,
-        "target": args.target, "target_reached": count == args.target,
+        "target": args.target, "target_reached": (count == args.target) if args.target is not None else None,
         "output": str(OUT), "next_position": next_position
     }, ensure_ascii=False, indent=2))
-    if count != args.target:
+    if args.target is not None and count != args.target:
         print("WARNING: extracted count differs from target; inspect source inventory before upload.", file=sys.stderr)
 
 if __name__ == "__main__":
