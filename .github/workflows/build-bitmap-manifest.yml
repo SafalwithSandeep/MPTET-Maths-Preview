@@ -36,8 +36,8 @@ jobs:
           assert data["actual_question_positions"] == 12485, (
               f"Expected 12485 positions, got {data['actual_question_positions']}"
           )
-          assert len(data["tests"]) == 50, (
-              f"Expected 50 source groups (32 HTML + 18 JSON), got {len(data['tests'])}"
+          assert len(data["tests"]) == 52, (
+              f"Expected 52 source groups (32 HTML + 20 JSON), got {len(data['tests'])}"
           )
           ids = [q["question_position_id"] for q in data["questions"]]
           assert len(ids) == len(set(ids)), "Duplicate position IDs found"
