@@ -110,9 +110,16 @@ def main():
             "source_type": kind, "question_count": len(items),
             "source_sha256": __import__("hashlib").sha256(full.read_bytes()).hexdigest()
         })
+        duplicate_seen = {}
         for idx, raw in enumerate(items, 1):
             item, local_id = stable_key(raw, idx)
-            occurrence_key = f"{source_key}::{local_id}::{idx}"
+            if isinstance(item, dict) and (item.get("id") or item.get("qid")):
+                identity = "id:" + str(item.get("id") or item.get("qid"))
+            else:
+                canonical = json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+                identity = "hash:" + __import__("hashlib").sha256(canonical.encode("utf-8")).hexdigest()
+            duplicate_seen[identity] = duplicate_seen.get(identity, 0) + 1
+            occurrence_key = f"{source_key}::{identity}::occurrence-{duplicate_seen[identity]}"
             old = old_occ.get(occurrence_key)
             if old:
                 position = old["position"]
