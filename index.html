@@ -37,12 +37,33 @@ nav a.on{color:#c084fc}.chip{background:#ffffff0d}
 .quote{font-style:italic;color:#e8b84a;font-size:15px;margin-top:6px}.quote small{color:#ffffffbb;font-style:normal;display:block}
 button.p{background:linear-gradient(135deg,#e8772e,#f59e0b)!important}
 .about{background:#161a23;border:1px solid #262c3a;border-left:4px solid #3b82f6;border-radius:12px;padding:14px;margin:0 0 12px}.about h3{margin:4px 0 2px;font-size:20px}.about .sub{color:#93c5fd;font-size:13px;letter-spacing:.3px}.about .tags span{display:inline-block;background:#0b0d12;border:1px solid #2a3142;border-radius:99px;padding:3px 9px;margin:4px 4px 0 0;font-size:12px;color:#cbd5e1}.about p{line-height:1.6;margin:8px 0;color:#e5e7eb}.about .gita{border-left:3px solid #f59e0b;padding-left:10px;color:#fde68a;font-size:14px;margin:10px 0}.about .pic{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px;border:2px solid #3b82f6}.about .sign{color:#93c5fd;font-weight:700;margin-top:10px}
-.weekly-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--bd);border-radius:10px}
-.weekly-table{width:100%;min-width:590px;border-collapse:collapse;font-size:13px;background:transparent}
-.weekly-table th,.weekly-table td{padding:10px 9px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
-.weekly-table th{font-weight:750;border-bottom:2px solid var(--bd)}
+.weekly-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end;margin:8px 0 16px}
+.weekly-podium-card{min-width:0;text-align:center;padding:12px 7px;border-radius:14px;border:1px solid #334155;background:linear-gradient(160deg,#1e293b,#111827)}
+.weekly-podium-card.first{padding-top:18px;padding-bottom:18px;border:2px solid #facc15;background:linear-gradient(160deg,#59451c,#29200f)}
+.weekly-podium-card.second{border-color:#94a3b8;background:linear-gradient(160deg,#334155,#172033)}
+.weekly-podium-card.third{border-color:#c08457;background:linear-gradient(160deg,#563727,#241812)}
+.weekly-podium-rank{width:38px;height:38px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;background:#94a3b8;color:#111827}
+.weekly-podium-card.first .weekly-podium-rank{width:46px;height:46px;background:#facc15;color:#422006;font-size:21px}
+.weekly-podium-card.third .weekly-podium-rank{background:#cd956c;color:#321b10}
+.weekly-podium-name{font-size:13px;font-weight:750;overflow-wrap:anywhere;color:#fff;min-height:20px}
+.weekly-podium-score{font-size:23px;font-weight:900;color:#facc15;line-height:1.25;margin-top:5px}
+.weekly-podium-card.first .weekly-podium-score{font-size:27px}
+.weekly-podium-meta{font-size:11px;color:#e2e8f0;margin-top:4px}
+.weekly-table-title{font-size:13px;font-weight:850;letter-spacing:.7px;color:#67e8f9;margin:8px 0}
+.weekly-table-wrap{width:100%;overflow-x:auto;border:1px solid #155e75;border-radius:11px}
+.weekly-table{width:100%;min-width:650px;border-collapse:collapse;font-size:13px;background:#111827}
+.weekly-table th,.weekly-table td{padding:11px 10px;text-align:left;border-bottom:1px solid #263548;white-space:nowrap}
+.weekly-table th{font-weight:850;background:#164e63;color:#67e8f9;border-bottom:2px solid #0891b2}
+.weekly-table th:last-child,.weekly-table td:last-child{text-align:right}
+.weekly-table td{color:#f8fafc}
+.weekly-table td.weekly-correct-cell{color:#facc15;font-weight:850;text-align:right}
+.weekly-table td.weekly-time-cell{color:#e2e8f0;text-align:right}
 .weekly-table tbody tr:last-child td{border-bottom:0}
-.weekly-rank-cell{font-weight:750}
+.weekly-rank-cell{font-weight:850;color:#67e8f9!important}
+.weekly-rules{margin-top:14px;padding:12px;border:1px solid #334155;border-radius:12px;background:linear-gradient(120deg,#172554,#172033);font-size:13px;color:#e2e8f0}
+.weekly-rules b{display:block;color:#facc15;margin-bottom:6px}
+.weekly-rules ol{margin:6px 0 0;padding-left:20px}
+.weekly-rules li{margin:4px 0}
 .weekly-modal{width:min(100%,620px);max-height:88vh;overflow:auto;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:15px;box-shadow:0 18px 70px #0009;background-image:radial-gradient(500px 180px at 0 0,#4f46e533,transparent),radial-gradient(400px 160px at 100% 0,#ec489933,transparent)}
 .weekly-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:5px 2px 12px;border-bottom:1px solid var(--bd)}
 .weekly-modal-head h2{margin:3px 0;font-size:21px}.weekly-kicker{font-size:11px;letter-spacing:1.4px;color:#c084fc;font-weight:800}.weekly-close{min-height:36px;padding:5px 10px;border-radius:10px}.weekly-popup-rows{display:grid;gap:7px;padding:12px 0}.weekly-note{padding:11px;border-radius:12px;background:linear-gradient(100deg,#4f46e533,#ec489933);font-size:13px}
@@ -308,7 +329,14 @@ function weeklyTime(sec){
 }
 function weeklyRowsHTML(rows){
  if(!rows.length)return '<div class="mu">इस सप्ताह अभी कोई टेस्ट स्कोर दर्ज नहीं हुआ है।</div>';
- return '<div class="weekly-table-wrap"><table class="weekly-table"><thead><tr><th>Rank No.</th><th>Name</th><th>Weekly Total Number</th><th>Weekly Total Time in Test</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td class="weekly-rank-cell">'+(i===0?'🥇 1':i===1?'🥈 2':i===2?'🥉 3':r.rank)+'</td><td>'+E(r.player)+(r.is_me?' <b>(आप)</b>':'')+'</td><td>'+Number(r.total_score||0)+'</td><td>'+weeklyTime(r.total_seconds)+'</td></tr>').join('')+'</tbody></table></div>';
+ const podiumOrder=[rows[1],rows[0],rows[2]].filter(Boolean);
+ const podium=podiumOrder.map(r=>{
+  const rank=Number(r.rank),cls=rank===1?'first':rank===2?'second':'third';
+  return '<div class="weekly-podium-card '+cls+'"><div class="weekly-podium-rank">'+rank+'</div><div class="weekly-podium-name">'+E(r.player)+(r.is_me?' (आप)':'')+'</div><div class="weekly-podium-score">'+Number(r.total_score||0)+'</div><div class="weekly-podium-meta">सही प्रश्न</div><div class="weekly-podium-meta">समय: '+weeklyTime(r.total_seconds)+'</div></div>';
+ }).join('');
+ const rest=rows.filter(r=>Number(r.rank)>3);
+ const table=rest.length?'<div class="weekly-table-title">RANK 4–20 · WEEKLY SCORE BOARD</div><div class="weekly-table-wrap"><table class="weekly-table"><thead><tr><th>Rank No.</th><th>Student Name</th><th>Weekly Total Correct</th><th>Weekly Total Time</th></tr></thead><tbody>'+rest.map(r=>'<tr><td class="weekly-rank-cell">'+String(r.rank).padStart(2,'0')+'</td><td>'+E(r.player)+(r.is_me?' <b>(आप)</b>':'')+'</td><td class="weekly-correct-cell">'+Number(r.total_score||0)+'</td><td class="weekly-time-cell">'+weeklyTime(r.total_seconds)+'</td></tr>').join('')+'</tbody></table></div>':'';
+ return (podium?'<div class="weekly-podium">'+podium+'</div>':'')+table+'<div class="weekly-rules"><b>LEADERBOARD कैसे काम करता है?</b><ol><li>अलग-अलग टेस्ट के सही उत्तर जोड़कर Weekly Total Correct बनता है।</li><li>हर टेस्ट का केवल पहला प्रयास गिना जाता है।</li><li>हर सोमवार (IST) नया सप्ताह शुरू होता है।</li><li>बराबर स्कोर होने पर कम कुल टेस्ट समय वाले विद्यार्थी को ऊपर रखा जाता है।</li><li>Leaderboard में Top 20 विद्यार्थी दिखाए जाते हैं।</li></ol></div>';
 }
 async function loadWeeklyHomeBoard(){
  const box=$('#weeklyHomeBoard');if(!box||V!=='home')return;
