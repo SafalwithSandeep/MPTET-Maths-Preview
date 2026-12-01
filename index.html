@@ -36,7 +36,13 @@ nav a.on{color:#c084fc}.chip{background:#ffffff0d}
 .logo{width:36px;height:36px;border-radius:50%;border:2px solid #e8b84a;object-fit:cover}
 .quote{font-style:italic;color:#e8b84a;font-size:15px;margin-top:6px}.quote small{color:#ffffffbb;font-style:normal;display:block}
 button.p{background:linear-gradient(135deg,#e8772e,#f59e0b)!important}
-.about{background:#161a23;border:1px solid #262c3a;border-left:4px solid #3b82f6;border-radius:12px;padding:14px;margin:0 0 12px}.about h3{margin:4px 0 2px;font-size:20px}.about .sub{color:#93c5fd;font-size:13px;letter-spacing:.3px}.about .tags span{display:inline-block;background:#0b0d12;border:1px solid #2a3142;border-radius:99px;padding:3px 9px;margin:4px 4px 0 0;font-size:12px;color:#cbd5e1}.about p{line-height:1.6;margin:8px 0;color:#e5e7eb}.about .gita{border-left:3px solid #f59e0b;padding-left:10px;color:#fde68a;font-size:14px;margin:10px 0}.about .pic{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px;border:2px solid #3b82f6}.about .sign{color:#93c5fd;font-weight:700;margin-top:10px}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script></head><body>
+.about{background:#161a23;border:1px solid #262c3a;border-left:4px solid #3b82f6;border-radius:12px;padding:14px;margin:0 0 12px}.about h3{margin:4px 0 2px;font-size:20px}.about .sub{color:#93c5fd;font-size:13px;letter-spacing:.3px}.about .tags span{display:inline-block;background:#0b0d12;border:1px solid #2a3142;border-radius:99px;padding:3px 9px;margin:4px 4px 0 0;font-size:12px;color:#cbd5e1}.about p{line-height:1.6;margin:8px 0;color:#e5e7eb}.about .gita{border-left:3px solid #f59e0b;padding-left:10px;color:#fde68a;font-size:14px;margin:10px 0}.about .pic{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px;border:2px solid #3b82f6}.about .sign{color:#93c5fd;font-weight:700;margin-top:10px}
+.weekly-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--bd);border-left:3px solid var(--wc,#6366f1);border-radius:12px;background:linear-gradient(110deg,color-mix(in srgb,var(--wc,#6366f1) 17%,var(--cd)),var(--cd))}
+.weekly-rank{width:30px;flex:none;font-weight:800;text-align:center}.weekly-name{flex:1;min-width:0;font-weight:650}.weekly-name small{display:block;color:var(--mu);font-size:11px;font-weight:400}.weekly-score{white-space:nowrap;color:#f59e0b}
+.weekly-modal{width:min(100%,620px);max-height:88vh;overflow:auto;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:15px;box-shadow:0 18px 70px #0009;background-image:radial-gradient(500px 180px at 0 0,#4f46e533,transparent),radial-gradient(400px 160px at 100% 0,#ec489933,transparent)}
+.weekly-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:5px 2px 12px;border-bottom:1px solid var(--bd)}
+.weekly-modal-head h2{margin:3px 0;font-size:21px}.weekly-kicker{font-size:11px;letter-spacing:1.4px;color:#c084fc;font-weight:800}.weekly-close{min-height:36px;padding:5px 10px;border-radius:10px}.weekly-popup-rows{display:grid;gap:7px;padding:12px 0}.weekly-note{padding:11px;border-radius:12px;background:linear-gradient(100deg,#4f46e533,#ec489933);font-size:13px}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script></head><body>
 <div class="top" id="top"></div><div id="m"><div class="cd mu">लोड हो रहा है…</div></div><nav id="nv"></nav>
 <script>
 const D={att:{},bm:[],gd:[],ts:{},hist:[],name:'',tgt:'',lang:'hi',varg:2,theme:'dark',st:[0,''],last:''};
@@ -48,7 +54,7 @@ let U=null,PROFILE=null,HTMLT=[],HTML_FRAME=null,HTML_ACTIVE=null,PYQ_INDEX=null
 const sv=()=>{try{localStorage.setItem('mp5',JSON.stringify(P))}catch(e){}};
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 var MEMOQ={};function memoPop(){if(document.getElementById('memopop'))return;const d=document.createElement('div');d.id='memopop';d.style.cssText='position:fixed;inset:0;background:#000c;z-index:50;overflow:auto;padding:12px';d.innerHTML='<div style="max-width:840px;margin:auto;background:#0f1117;border-radius:14px;padding:10px"><div style="text-align:right"><button onclick="document.getElementById(&quot;memopop&quot;).remove()" style="font-size:18px;padding:4px 12px">✕</button></div><iframe src="memo-v3.html" title="MƎMO" style="width:100%;height:820px;border:0;border-radius:14px;background:transparent"></iframe></div>';document.body.appendChild(d)}
-let SY,BY={},QI={},TY={},S=null,tk=null,V='home',X={};
+let SY,BY={},QI={},TY={},S=null,tk=null,V='home',X={},weeklyHomeShown=false,weeklyGateBypass=false;
 const hi=()=>P.lang=='hi',nm=o=>(hi()?o.name_hi:o.name_en)||o.name_hi||o.name_en||o.label,
 qt=q=>(hi()&&q.h)?q.h:(q.q||q.h),ot=(q,k)=>k<0?'':((hi()&&q.o[k][1])?q.o[k][1]:(q.o[k][0]||q.o[k][1])),
 fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),
@@ -61,11 +67,11 @@ function status(t){const s=stat(ids(t));if(!s.a)return['नया','mu'];return(
 function secStats(){return secs().map(c=>({c,...stat(c.types.flatMap(ids))})).filter(x=>x.n)}
 function rec(id,c){P.att[id]={c:c?1:0,ts:Date.now()};const t=new Date().toDateString();if(P.st[1]!=t){const y=new Date(Date.now()-864e5).toDateString();P.st=[P.st[1]==y?P.st[0]+1:1,t]}sv()}
 function tg(k,id){const a=P[k],i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);sv();render()}
-function go(v,x){V=v;X=x||{};try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}render()}
+function go(v,x){if(v==='home'&&V!=='home')weeklyHomeShown=false;V=v;X=x||{};try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}render()}
 function render(){if(V==='tt'&&!U){clearInterval(tk);V='login';S=null}document.documentElement.dataset.theme=P.theme;if(S&&S.m==='ts')saveTestProgress();try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}if(!P.varg)P.varg=2;
 $('#top').innerHTML=`<img class="logo" src="logo.jpg" alt="logo"><b>MPTET Maths</b><select style="width:auto" onchange="P.varg=+this.value;sv();go(V);if(P.varg==4)memoPop()"><option value="2" ${P.varg!=3?'selected':''}>Varg 2 · PRE</option><option value="3" ${P.varg==3?'selected':''}>Varg 2 · MAINS</option><option value="4" ${P.varg==4?'selected':''}>MƎMO</option></select><button onclick="P.lang=hi()?'en':'hi';sv();render()">${hi()?'A':'अ'}</button><button onclick="P.theme=P.theme=='dark'?'light':'dark';sv();render()">${P.theme=='dark'?'☀':'☾'}</button>`;
 $('#nv').innerHTML=[['home','🏠','होम'],['te','📝','टेस्ट'],['pyqtests','📚','PYQ EXAM TEST'],['lb','🏆','लीडरबोर्ड'],['rv','🔁','रिवीज़न'],['pf','👤','प्रोफ़ाइल']].map(t=>`<a class="${V==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</a>`).join('');
-document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();if(V!=='tt'&&V!=='rs'&&V!=='ta'){const rp=readTestProgress();if(rp&&rp.state&&rp.state.m==='ts')$('#m').insertAdjacentHTML('afterbegin','<div class="cd" style="--c:#10b981"><b>⏸ आपका एक टेस्ट अधूरा है</b><div class="mu">'+E(rp.state.ti||'टेस्ट')+' · प्रश्न '+(Number(rp.state.i||0)+1)+'/'+rp.state.L.length+'</div><button class="g w" onclick="resumeSavedTest()">Resume Test जारी रखें</button><button class="w" onclick="if(confirm(\'अधूरा टेस्ट हटाकर नया शुरू करें?\')){clearTestProgress();render()}">पुरानी प्रोग्रेस हटाएँ</button></div>')}scrollTo(0,0);mth();if(V=='lb')loadLeaderboard()}
+document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();if(V!=='tt'&&V!=='rs'&&V!=='ta'){const rp=readTestProgress();if(rp&&rp.state&&rp.state.m==='ts')$('#m').insertAdjacentHTML('afterbegin','<div class="cd" style="--c:#10b981"><b>⏸ आपका एक टेस्ट अधूरा है</b><div class="mu">'+E(rp.state.ti||'टेस्ट')+' · प्रश्न '+(Number(rp.state.i||0)+1)+'/'+rp.state.L.length+'</div><button class="g w" onclick="resumeSavedTest()">Resume Test जारी रखें</button><button class="w" onclick="if(confirm(\'अधूरा टेस्ट हटाकर नया शुरू करें?\')){clearTestProgress();render()}">पुरानी प्रोग्रेस हटाएँ</button></div>')}scrollTo(0,0);mth();if(V=='lb')loadLeaderboard();if(V==='home'){loadWeeklyHomeBoard();if(!weeklyHomeShown){weeklyHomeShown=true;showWeeklyPopup(null,false)}}}
 const imgs2=(q,full)=>((full?[q.img]:[q.imgTest||q.img]).filter(Boolean)).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 const imgs=q=>((S&&S.m=='ts'&&q.imgTest)?[q.imgTest]:(q.imgs||(q.img?[q.img]:[]))).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 function zm(src){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#000e;z-index:99;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px';d.innerHTML='<img src="'+src+'" style="max-width:100%;background:#fff;border-radius:8px"><span style="position:fixed;top:10px;right:14px;color:#fff;font-size:28px">✕</span>';d.onclick=()=>d.remove();document.body.appendChild(d)}
@@ -86,7 +92,7 @@ const Qt=QUOTES[Math.floor(Math.random()*QUOTES.length)];return`<div class="hero
 </div><div class="cd"><b>🎯 टारगेट</b> ${d==null?'<span class="mu">तारीख़ सेट नहीं</span>':d>0?d+' दिन बाक़ी':'परीक्षा की तारीख़ निकल गई'}<br><input type="date" value="${P.tgt}" onchange="P.tgt=this.value;sv();render()"></div>
 <div class="g2"><div class="st"><b>${mt}/${T.length}</b>Mastered topics</div><div class="st"><b>${cv}%</b>Syllabus covered</div></div>
 <div class="cd"><b>Syllabus Tracker (Varg ${P.varg==3||P.varg==4?2:P.varg})</b>${bar(+cv)}<div class="mu">${vs.a} / ${vl.length} Qs</div>${vl.length?'':'<div class="mu">इस वर्ग के प्रश्न जल्द जोड़े जाएँगे</div>'}</div>
-<div class="cd"><b>🏆 Leaderboard</b><div class="mu">अपनी रैंक, पर्सेंटाइल और टॉप 10 विद्यार्थियों की सूची देखें।</div><button class="p w" onclick="go(&quot;lb&quot;)">लीडरबोर्ड खोलें</button></div><div class="cd"><b>टेस्ट हिस्ट्री</b><div class="mu">${h?E(h.n)+' · '+h.c+'/'+h.n_+' सही · '+h.d:'अभी कोई टेस्ट नहीं'}</div></div>
+<div class="cd" style="--c:#e8772e"><div class="row sp"><b>🏆 Weekly Leaderboard</b><span class="chip">TOP 20</span></div><div class="mu">इस सप्ताह के कुल सही उत्तरों के आधार पर विद्यार्थियों की रैंक</div><div id="weeklyHomeBoard" class="mu" style="margin-top:10px">लीडरबोर्ड लोड हो रहा है…</div><button class="p w" style="margin-top:10px" onclick="showWeeklyPopup(null,false)">पूरी साप्ताहिक रैंकिंग देखें</button></div><div class="cd"><b>टेस्ट हिस्ट्री</b><div class="mu">${h?E(h.n)+' · '+h.c+'/'+h.n_+' सही · '+h.d:'अभी कोई टेस्ट नहीं'}</div></div>
 ${NTA.length?`<div class="cd" style="--c:#f59e0b"><b>📚 नई अध्ययन सामग्री</b>${NTA.slice(0,3).map(n=>`<div class="row sp" onclick="go('nt',{id:'${n.ty}'})"><span>${E(n.title)}</span><span class="mu">›</span></div>`).join('')}</div>`:''}<div class="cd" style="border-color:var(--bad)"><b>⚠ Weakest Link</b><div class="mu">${W.length} क्षेत्र कमज़ोर</div><button class="w" onclick="go('an')">विश्लेषण देखें</button></div>
 <div class="row">${P.last&&TY[P.last]?`<button class="p" onclick="startP('${P.last}')">▶ Resume</button>`:''}<button onclick="startPL(dailySet(),'Daily Mix')">Daily Mix · 20</button></div>
 ${P.varg==4?memoHome():''}${[P.varg==4?null:(P.varg==3?3:2)].filter(v=>v).map(v=>{const l=secs().flatMap(c=>c.types.flatMap(ids)),t=stat(l);return`<div class="cd"><b>${v==3?'Varg 2 MAINS':'Varg 2'}</b> <span class="mu">${v==3?'सिलेबस · MAINS':'कक्षा 6-8'}</span><div>${t.a} / ${l.length} प्रश्न</div><div class="row"><span class="chip">Saved ${P.bm.length}</span><span class="chip">Golden ${P.gd.length}</span><span class="chip">Due ${wrong().length}</span></div><button class="w" onclick="P.varg=${v};sv();go('pr')">Open</button></div>`}).join('')}${foot()}`}
@@ -198,6 +204,7 @@ function clearTestProgress(){try{localStorage.removeItem(TEST_PROGRESS_KEY)}catc
 function runTestClock(){clearInterval(tk);tk=setInterval(()=>{if(!S||S.m!=='ts')return;S.left--;S.qt[S.i]=(S.qt[S.i]||0)+1;const e=$('#tm');if(e)e.textContent=fm(Math.max(S.left,0));saveTestProgress();if(S.left<=0)submit()},1000)}
 function resumeSavedTest(){if(!U){go('login');return alert('टेस्ट Resume करने के लिए पहले Google Login करें।')}const p=readTestProgress();if(!p)return;S=p.state;S.m='ts';runTestClock();go('tt')}
 function startTest(L,ti,tid,live){
+ if(!weeklyGateBypass){showWeeklyPopup(()=>{weeklyGateBypass=true;startTest(L,ti,tid,live);weeklyGateBypass=false},true);return}
  if(!U){go('login');return alert('टेस्ट देने के लिए Google Login अनिवार्य है। पहले Google से Login करें।')}
  if(!L.length)return;
  const fresh={m:'ts',L,ty:tid,live,ti,i:0,ans:{},mk:{},vs:{},qt:{},left:L.length*60,pal:0};
@@ -285,6 +292,38 @@ async function stSave(s,c,w,n,forceKey){
  return {alreadyAttempted,rnk:m?.rnk,total,pct:total>1?Math.round((total-(Number(m?.rnk)||total))*100/(total-1)):100,best,top};
 }
 
+async function getWeeklyRows(){
+ if(!stIsStu())return {error:{message:'विद्यार्थी लॉगिन आवश्यक है।'},data:[]};
+ const r=await db.rpc('weekly_leaderboard');
+ return {error:r.error,data:r.data||[]};
+}
+function weeklyRowsHTML(rows){
+ if(!rows.length)return '<div class="mu">इस सप्ताह अभी कोई टेस्ट स्कोर दर्ज नहीं हुआ है।</div>';
+ return '<div style="display:grid;gap:7px">'+rows.map((r,i)=>'<div class="weekly-row" style="--wc:'+(i===0?'#f59e0b':i===1?'#94a3b8':i===2?'#b77945':'#6366f1')+'"><span class="weekly-rank">'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':r.rank)+'</span><span class="weekly-name">'+E(r.player)+(r.is_me?' <b>(आप)</b>':'')+'<small>'+Number(r.tests_taken||0)+' टेस्ट · '+Number(r.total_seconds||0)+' सेकंड</small></span><b class="weekly-score">'+Number(r.total_score||0)+' अंक</b></div>').join('')+'</div>';
+}
+async function loadWeeklyHomeBoard(){
+ const box=$('#weeklyHomeBoard');if(!box||V!=='home')return;
+ if(!stIsStu()){box.innerHTML='रैंकिंग देखने के लिए Google Login और Profile पूरी करें।';return}
+ box.innerHTML='साप्ताहिक रैंकिंग लोड हो रही है…';
+ const r=await getWeeklyRows();
+ if(V!=='home'||!document.getElementById('weeklyHomeBoard'))return;
+ box.innerHTML=r.error?E(r.error.message):weeklyRowsHTML(r.data);
+}
+async function showWeeklyPopup(onContinue,gate){
+ if(document.getElementById('weeklyLeaderPopup'))return;
+ const d=document.createElement('div');d.id='weeklyLeaderPopup';
+ d.style.cssText='position:fixed;inset:0;z-index:1500;background:#050816d9;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto';
+ d.innerHTML='<div class="weekly-modal"><div class="weekly-modal-head"><div><div class="weekly-kicker">SAFAL WITH SANDEEP</div><h2>🏆 Weekly Leaderboard</h2><div class="mu">इस सप्ताह के Top 20 विद्यार्थी</div></div><button id="weeklyClose" class="weekly-close">✕</button></div><div id="weeklyPopupRows" class="weekly-popup-rows">रैंकिंग लोड हो रही है…</div><div class="weekly-note">🌟 हर टेस्ट एक नया अवसर है। नियमित अभ्यास करते रहें!</div><div class="row" style="margin-top:12px"><button id="weeklyContinue" class="p w">'+(gate?'टेस्ट शुरू करें':'ठीक है, आगे बढ़ें')+'</button></div></div>';
+ document.body.appendChild(d);
+ const close=()=>d.remove();
+ document.getElementById('weeklyClose').onclick=()=>{if(gate){if(confirm('Leaderboard देखे बिना टेस्ट शुरू नहीं होगा। अभी टेस्ट छोड़ना चाहते हैं?'))close()}else close()};
+ document.getElementById('weeklyContinue').onclick=()=>{close();if(typeof onContinue==='function')onContinue()};
+ const box=document.getElementById('weeklyPopupRows');
+ if(!stIsStu()){box.innerHTML='<div class="mu">Leaderboard देखने और टेस्ट रिकॉर्ड सुरक्षित रखने के लिए Google Login तथा Profile पूरी करें।</div>';return}
+ const r=await getWeeklyRows();
+ if(!document.getElementById('weeklyLeaderPopup'))return;
+ box.innerHTML=r.error?'<div class="mu">'+E(r.error.message)+'</div>':weeklyRowsHTML(r.data);
+}
 function lb(){return '<h1>🏆 Leaderboard</h1><div class="mu">टेस्ट चुनें और अपनी Rank, Percentile तथा Top 10 विद्यार्थियों की सूची देखें। Rank पहली बार Submit किए गए स्कोर से तय होगी।</div><div id="lbcontent" class="cd mu">लोड हो रहा है…</div>'}
 async function loadLeaderboard(){
  const box=$('#lbcontent');if(V!=='lb'||!box)return;
@@ -399,6 +438,7 @@ function htmlTestCard(t){
  return '<div class="cd" style="--c:#0ea5e9"><b>'+E(t.name)+'</b><div class="mu">'+t.minutes+' मिनट · Original HTML Interface</div><button class="p w" onclick="startHTMLTest('+t.id+')">टेस्ट शुरू करें</button></div>';
 }
 async function startHTMLTest(id){
+ if(!weeklyGateBypass){showWeeklyPopup(()=>{weeklyGateBypass=true;startHTMLTest(id).finally(()=>{weeklyGateBypass=false})},true);return}
  if(!stIsStu()){alert('Rank और रिकॉर्ड सुरक्षित रखने के लिए पहले विद्यार्थी Login करके Profile पूरी करें।');return go('pf')}
  const t=HTMLT.find(x=>x.id==id);if(!t)return alert('टेस्ट उपलब्ध नहीं है।');
  const url=db.storage.from('html-tests').getPublicUrl(t.storage_path).data.publicUrl;
