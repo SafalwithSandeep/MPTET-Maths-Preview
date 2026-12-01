@@ -114,6 +114,7 @@ def main():
             data = json.loads(full.read_text(encoding="utf-8"))
             items = question_list(data, str(rel))
         source_key = rel.as_posix()
+        print(f"SOURCE_COUNT {source_key} {len(items)}")
         old_test = old_tests.get(source_key)
         bitmap_id = old_test["bitmap_id"] if old_test else f"SWSS-BM-{test_number:05d}"
         if not old_test: test_number += 1
