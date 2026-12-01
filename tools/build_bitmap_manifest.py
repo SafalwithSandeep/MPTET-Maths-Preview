@@ -16,6 +16,11 @@ HTML_ROOT = Path("PYQ-EXAM-TEST")
 JSON_SOURCES = [
     Path("questions.json"), Path("practice.json"), Path("book.json"),
     Path("mains.json"), Path("pyqtopic.json"), Path("exams.json"),
+    Path("g180.json"), Path("mapped.json"), Path("mb1.json"),
+    Path("mb2.json"), Path("mb34.json"), Path("mb5a.json"),
+    Path("mb5b.json"), Path("mb6.json"), Path("mb6b.json"),
+    Path("ncert.json"), Path("pbq.json"), Path("science.json"),
+    Path("stat.json"), Path("v2m.json"),
 ]
 OUT = Path("bitmap/manifest.json")
 HTML_INDEX = HTML_ROOT / "exam-index.json"
@@ -44,20 +49,27 @@ def extract_js_array(source, name):
     raise ValueError(f"Unclosed {name} array")
 
 def question_list(value, label):
+    """Collect question occurrences from supported legacy JSON layouts."""
+    found = []
+    def walk(node, path="root"):
+        if isinstance(node, list):
+            for i, item in enumerate(node, 1):
+                walk(item, f"{path}/{i}")
+        elif isinstance(node, dict):
+            for key, child in node.items():
+                if key in ("questions", "qs", "pre", "mains") and isinstance(child, list):
+                    for i, question in enumerate(child, 1):
+                        found.append((question, f"{path}/{key}/{i}"))
+                elif isinstance(child, (dict, list)):
+                    walk(child, f"{path}/{key}")
     if isinstance(value, list):
-        return value
-    if isinstance(value, dict):
-        for key in ("questions", "qs"):
-            if isinstance(value.get(key), list):
-                return value[key]
-        if isinstance(value.get("exams"), list):
-            out = []
-            for exam_i, exam in enumerate(value["exams"], 1):
-                if isinstance(exam, dict) and isinstance(exam.get("qs"), list):
-                    for q_i, q in enumerate(exam["qs"], 1):
-                        out.append((q, f"exam-{exam_i}-q-{q_i}"))
-            return out
-    raise ValueError(f"Unsupported question structure: {label}")
+        for i, item in enumerate(value, 1):
+            found.append((item, f"root/{i}"))
+    elif isinstance(value, dict):
+        walk(value)
+    if not found:
+        raise ValueError(f"No question arrays found: {label}")
+    return found
 
 def stable_key(item, fallback):
     if isinstance(item, tuple):
