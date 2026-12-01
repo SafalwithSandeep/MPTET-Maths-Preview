@@ -4,7 +4,7 @@
 Run from repository root:
   python tools/build_bitmap_manifest.py
 Optional:
-  python tools/build_bitmap_manifest.py --root . --target 12407
+  python tools/build_bitmap_manifest.py --root . --target 12485
 
 The script never edits source tests or existing question data. It preserves duplicates
 because identity is based on source + occurrence, not question text.
@@ -82,7 +82,7 @@ def stable_key(item, fallback):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--target", type=int, default=12407)
+    ap.add_argument("--target", type=int, default=12485)
     args = ap.parse_args()
     root = Path(args.root)
     index_path = root / HTML_INDEX
