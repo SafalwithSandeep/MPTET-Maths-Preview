@@ -37,8 +37,12 @@ nav a.on{color:#c084fc}.chip{background:#ffffff0d}
 .quote{font-style:italic;color:#e8b84a;font-size:15px;margin-top:6px}.quote small{color:#ffffffbb;font-style:normal;display:block}
 button.p{background:linear-gradient(135deg,#e8772e,#f59e0b)!important}
 .about{background:#161a23;border:1px solid #262c3a;border-left:4px solid #3b82f6;border-radius:12px;padding:14px;margin:0 0 12px}.about h3{margin:4px 0 2px;font-size:20px}.about .sub{color:#93c5fd;font-size:13px;letter-spacing:.3px}.about .tags span{display:inline-block;background:#0b0d12;border:1px solid #2a3142;border-radius:99px;padding:3px 9px;margin:4px 4px 0 0;font-size:12px;color:#cbd5e1}.about p{line-height:1.6;margin:8px 0;color:#e5e7eb}.about .gita{border-left:3px solid #f59e0b;padding-left:10px;color:#fde68a;font-size:14px;margin:10px 0}.about .pic{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px;border:2px solid #3b82f6}.about .sign{color:#93c5fd;font-weight:700;margin-top:10px}
-.weekly-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--bd);border-left:3px solid var(--wc,#6366f1);border-radius:12px;background:linear-gradient(110deg,color-mix(in srgb,var(--wc,#6366f1) 17%,var(--cd)),var(--cd))}
-.weekly-rank{width:30px;flex:none;font-weight:800;text-align:center}.weekly-name{flex:1;min-width:0;font-weight:650}.weekly-name small{display:block;color:var(--mu);font-size:11px;font-weight:400}.weekly-score{white-space:nowrap;color:#f59e0b}
+.weekly-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--bd);border-radius:10px}
+.weekly-table{width:100%;min-width:590px;border-collapse:collapse;font-size:13px;background:transparent}
+.weekly-table th,.weekly-table td{padding:10px 9px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+.weekly-table th{font-weight:750;border-bottom:2px solid var(--bd)}
+.weekly-table tbody tr:last-child td{border-bottom:0}
+.weekly-rank-cell{font-weight:750}
 .weekly-modal{width:min(100%,620px);max-height:88vh;overflow:auto;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:15px;box-shadow:0 18px 70px #0009;background-image:radial-gradient(500px 180px at 0 0,#4f46e533,transparent),radial-gradient(400px 160px at 100% 0,#ec489933,transparent)}
 .weekly-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:5px 2px 12px;border-bottom:1px solid var(--bd)}
 .weekly-modal-head h2{margin:3px 0;font-size:21px}.weekly-kicker{font-size:11px;letter-spacing:1.4px;color:#c084fc;font-weight:800}.weekly-close{min-height:36px;padding:5px 10px;border-radius:10px}.weekly-popup-rows{display:grid;gap:7px;padding:12px 0}.weekly-note{padding:11px;border-radius:12px;background:linear-gradient(100deg,#4f46e533,#ec489933);font-size:13px}
@@ -298,9 +302,13 @@ async function getWeeklyRows(){
  const r=await db.rpc('weekly_leaderboard');
  return {error:r.error,data:r.data||[]};
 }
+function weeklyTime(sec){
+ sec=Math.max(0,Number(sec)||0);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+ return (h?h+' घंटा ':'')+(m?m+' मिनट ':'')+s+' सेकंड';
+}
 function weeklyRowsHTML(rows){
  if(!rows.length)return '<div class="mu">इस सप्ताह अभी कोई टेस्ट स्कोर दर्ज नहीं हुआ है।</div>';
- return '<div style="display:grid;gap:7px">'+rows.map((r,i)=>'<div class="weekly-row" style="--wc:'+(i===0?'#f59e0b':i===1?'#94a3b8':i===2?'#b77945':'#6366f1')+'"><span class="weekly-rank">'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':r.rank)+'</span><span class="weekly-name">'+E(r.player)+(r.is_me?' <b>(आप)</b>':'')+'<small>'+Number(r.tests_taken||0)+' टेस्ट · '+Number(r.total_seconds||0)+' सेकंड</small></span><b class="weekly-score">'+Number(r.total_score||0)+' अंक</b></div>').join('')+'</div>';
+ return '<div class="weekly-table-wrap"><table class="weekly-table"><thead><tr><th>Rank No.</th><th>Name</th><th>Weekly Total Number</th><th>Weekly Total Time in Test</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td class="weekly-rank-cell">'+(i===0?'🥇 1':i===1?'🥈 2':i===2?'🥉 3':r.rank)+'</td><td>'+E(r.player)+(r.is_me?' <b>(आप)</b>':'')+'</td><td>'+Number(r.total_score||0)+'</td><td>'+weeklyTime(r.total_seconds)+'</td></tr>').join('')+'</tbody></table></div>';
 }
 async function loadWeeklyHomeBoard(){
  const box=$('#weeklyHomeBoard');if(!box||V!=='home')return;
