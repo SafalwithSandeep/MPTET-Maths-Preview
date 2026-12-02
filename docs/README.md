@@ -2,6 +2,10 @@
 
 Documentation baseline audited on 2026-12-02 against the current `main` branch and Supabase project.
 
+## Start here for AI continuity
+- [AI Handoff — read this first](../AI-HANDOFF.md)
+- [Project Status & Verification Log](./PROJECT-STATUS.md)
+
 ## Documents
 - [PRD / Product Specs — DOC 04](./PRD-DOC-04.md)
 - [App Flow / User Journey — DOC 02](./APP-FLOW-DOC-02.md)
