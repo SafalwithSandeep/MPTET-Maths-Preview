@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-02  
 **Scope:** Read-only source review of `index.html` and `resume.html`; live Supabase RLS, table privileges, Storage policies, RPC metadata and Supabase security issues/advisors.  
-**No remediation applied:** no SQL writes, code changes, Storage changes or deployment were performed.
+**Remediation update:** S-01 partial hardening was applied to live Supabase on 2026-12-02; no code, Storage or deployment changes were performed.
 
 ## Executive summary
 
@@ -13,11 +13,13 @@
 ### S-01 — Excessive table privileges, including TRUNCATE
 **Severity: High (privilege-hardening / potential destructive capability)**
 
-Live privilege checks show both `anon` and `authenticated` have `TRUNCATE` and broad table privileges on all 10 public tables. RLS does not govern TRUNCATE. This is unnecessary for the browser app and violates least privilege.
+Initial live privilege checks showed both `anon` and `authenticated` had `TRUNCATE`, `REFERENCES` and `TRIGGER` across all 10 public tables. RLS does not govern TRUNCATE. The audit did not demonstrate a direct PostgREST endpoint that lets an anonymous caller execute TRUNCATE; this was a serious over-grant, not a confirmed remote exploit.
 
-The audit did not demonstrate a direct PostgREST endpoint that lets an anonymous caller execute TRUNCATE; therefore this is recorded as a serious over-grant, not as a confirmed remote exploit. Still revoke TRUNCATE, REFERENCES and TRIGGER from API roles, and replace broad table grants with the minimum SELECT/INSERT/UPDATE/DELETE privileges actually required. Preserve current RLS policies and verify every app flow after permission changes.
+**2026-12-02 remediation:** revoked `TRUNCATE`, `REFERENCES` and `TRIGGER` from `anon` and `authenticated` on all existing public tables. Verification now reports zero public relations with any of these three privileges for either API role. The existing SELECT/INSERT/UPDATE/DELETE grants were deliberately left unchanged; they remain broad and still require a separate least-privilege review.
 
-Affected tables: all 10 current public tables.
+Default privileges for future public tables created by `postgres` were also corrected. An attempt to change defaults for `supabase_admin` returned permission denied, so that owner's default ACL remains unchanged and is a known residual risk for future tables created by that owner. No table data or RLS policies were changed.
+
+Affected existing objects: all 10 current public tables.
 
 ### S-02 — Inactive live tests are readable through the Data API
 **Severity: High (content confidentiality)**
@@ -94,8 +96,8 @@ No critical issue was returned by this check. This does not mean the database is
 
 ## Remediation order
 
-1. **First:** remove excessive API-role privileges, especially TRUNCATE, while preserving required app operations.
-2. **Second:** restrict `live_tests` SELECT to active rows for public users; retain admin read/write.
+1. **Partially complete:** revoke TRUNCATE, REFERENCES and TRIGGER from API roles on existing public tables; `postgres` future-table defaults corrected. Remaining: broad DML grants and `supabase_admin` future-table defaults.
+2. **Pending (owner deferred):** restrict `live_tests` SELECT to active rows for public users; retain admin read/write.
 3. **Third:** redesign result submission so leaderboard totals are validated and, where required, calculated by trusted server-side logic.
 4. Enable leaked-password protection and verify the admin login method.
 5. Review SECURITY DEFINER RPC necessity, function bodies and least-privilege grants.
@@ -110,3 +112,14 @@ No critical issue was returned by this check. This does not mean the database is
 - Use a dedicated test account, never a real student's account.
 - Prepare a migration and rollback plan before changing live grants or RLS.
 - This audit is not a penetration test, formal compliance review or production certification.
+
+
+## S-01 implementation verification — 2026-12-02
+
+- Migration: `20261202072019_revoke_excess_table_privileges_api_roles`.
+- Live verification across 10 public relations: `anon` and `authenticated` each have 0 tables with TRUNCATE, 0 with REFERENCES and 0 with TRIGGER.
+- SELECT, INSERT, UPDATE and DELETE remain granted on all 10 public relations to both API roles (10/10 each); these were intentionally not changed in this scoped step.
+- `postgres` default privileges for future public tables no longer include TRUNCATE, REFERENCES or TRIGGER.
+- `supabase_admin` default privileges could not be changed: Postgres returned `permission denied to change default privileges`. Those defaults still include the three privileges. This limitation is recorded, not bypassed.
+- Verification confirms no student/test rows were read or changed by this migration. No RLS policy, function, Storage object, frontend source or deployment was changed.
+- S-01 status: **Partially remediated**. Existing tables are hardened for these three privileges; complete future-object hardening and least-privilege DML review remain open.
