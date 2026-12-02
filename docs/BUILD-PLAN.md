@@ -51,3 +51,10 @@
 - Do not recreate bitmap tables without explicit instruction.
 - Keep the separate Leaderboard navigation item removed; preserve Home weekly leaderboard and per-test leaderboard.
 - Make one scoped change at a time, fetch the latest GitHub SHA before editing, and verify after every write.
+
+
+### Smoke-test progress — 2026-12-02
+- **Source-level checks completed:** current GitHub `index.html` confirms the five intended navigation items and contains the weekly leaderboard RPC call/time formatter. PYQ catalogue confirms five exam groups and their shift metadata.
+- **Live verification blocked:** available web viewer could not fetch the Worker URL; direct network request failed DNS resolution. This environment therefore could not verify HTTP response/rendered UI or perform interactive tests.
+- **No production writes:** no sign-in, test submission, duplicate-attempt test or database mutation was performed.
+- Continue with live browser smoke testing when the site is reachable from an authorized browser session. Do not treat source inspection as live deployment verification.
