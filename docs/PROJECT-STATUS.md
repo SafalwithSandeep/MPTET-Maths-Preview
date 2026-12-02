@@ -140,3 +140,22 @@ RLS is enabled on all 10 public tables; profile ownership uses `auth.uid()`; att
 
 ### Change boundary
 This was a read-only audit. No live Supabase permissions/policies, Auth settings, student data, Storage objects, website source code or deployment were changed. Full security remediation and browser-based validation remain pending. See [SECURITY-AUDIT.md](./SECURITY-AUDIT.md).
+
+
+## 2026-12-02 — S-01 live privilege hardening (partial)
+
+### Applied
+- Migration recorded: `20261202072019_revoke_excess_table_privileges_api_roles`.
+- Revoked `TRUNCATE`, `REFERENCES` and `TRIGGER` from `anon` and `authenticated` on all existing public tables.
+- Updated default privileges for future public tables created by `postgres`.
+
+### Verification
+- Live privilege query across all 10 public relations: both API roles have 0 relations with TRUNCATE, 0 with REFERENCES and 0 with TRIGGER.
+- Both API roles retain SELECT/INSERT/UPDATE/DELETE on all 10 relations (10/10 each); no DML grant reduction was attempted.
+- Migration is present in Supabase migration history.
+- No student rows, question rows, test attempts, RLS policies, Storage objects, frontend files or deployment were changed.
+
+### Limitation / remaining work
+- Updating default privileges for `supabase_admin` failed with `permission denied to change default privileges`; that owner's future-table defaults remain broad. No privilege escalation workaround was attempted.
+- S-01 is **partially remediated**, not fully closed. Review minimum required DML grants and resolve `supabase_admin` defaults with an authorized owner/admin process.
+- Supabase security issues still report the previously known leaked-password-protection and three SECURITY DEFINER RPC warnings. No new browser E2E verification was performed.
