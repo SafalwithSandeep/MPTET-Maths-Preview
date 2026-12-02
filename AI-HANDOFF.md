@@ -95,7 +95,7 @@ Give concise Hindi/Hinglish updates. Work incrementally: one logical step at a t
 
 
 ## Security audit baseline — 2026-12-02
-Read [docs/SECURITY-AUDIT.md](./docs/SECURITY-AUDIT.md) before any security or database change. Read-only review found: broad API-role table privileges including TRUNCATE; public SELECT of all live_tests rows including inactive tests; client-submitted scores trusted by weekly leaderboard; leaked-password protection disabled; SECURITY DEFINER RPC advisories; public HTML/question-image buckets. No fixes have been applied. Do not modify live grants/RLS/Auth/Storage until a reviewed remediation plan and verification steps are ready. Do not delete student data.
+Read [docs/SECURITY-AUDIT.md](./docs/SECURITY-AUDIT.md) before any security or database change. Read-only review found: broad API-role table privileges including TRUNCATE; public SELECT of all live_tests rows including inactive tests; client-submitted scores trusted by weekly leaderboard; leaked-password protection disabled; SECURITY DEFINER RPC advisories; public HTML/question-image buckets. S-01 has since been partially remediated as documented below. S-02 remains owner-deferred. Do not modify additional live grants/RLS/Auth/Storage without the owner's explicit approval. Do not delete student data.
 
 
 ## Latest live security change — 2026-12-02
