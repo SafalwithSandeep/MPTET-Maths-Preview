@@ -58,3 +58,11 @@
 - **Live verification blocked:** available web viewer could not fetch the Worker URL; direct network request failed DNS resolution. This environment therefore could not verify HTTP response/rendered UI or perform interactive tests.
 - **No production writes:** no sign-in, test submission, duplicate-attempt test or database mutation was performed.
 - Continue with live browser smoke testing when the site is reachable from an authorized browser session. Do not treat source inspection as live deployment verification.
+
+
+### Follow-up progress — 2026-12-02
+- Owner reports the live website is opening and the visible flows are working. Treat this as owner-reported, not independently browser-verified.
+- Cloudflare latest deployment re-checked: deployment `8df52544-eeb7-452d-b45a-b7d999de93bf`, version `be475c15-aae7-4871-96d7-9b334f400659`, 100% traffic, created `2026-12-02T06:53:16.098646Z`.
+- Current GitHub source review confirms `stSave()` treats Postgres `23505` as an already-attempted test and still requests rank/leaderboard data. This is source-level evidence only.
+- **Next required live step:** use an authorized test account to submit a test once, then repeat the same test and verify no second counted attempt is created. Do not use real student accounts or alter/delete existing attempts.
+- Exact GitHub-to-deployed-content match and live duplicate-attempt behavior remain pending.
