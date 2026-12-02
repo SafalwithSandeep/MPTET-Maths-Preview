@@ -66,3 +66,10 @@
 - Current GitHub source review confirms `stSave()` treats Postgres `23505` as an already-attempted test and still requests rank/leaderboard data. This is source-level evidence only.
 - **Next required live step:** use an authorized test account to submit a test once, then repeat the same test and verify no second counted attempt is created. Do not use real student accounts or alter/delete existing attempts.
 - Exact GitHub-to-deployed-content match and live duplicate-attempt behavior remain pending.
+
+
+### Duplicate-attempt verification update — 2026-12-02
+- **Completed (read-only):** inspected live `test_attempts` schema and confirmed unique partial index `test_attempts_one_rank_per_user_test` on `(user_id, ty)` where `user_id IS NOT NULL`.
+- Confirmed the frontend's `stSave()` submits `user_id` and `ty`, and handles SQLSTATE `23505` as a prior attempt.
+- **No database writes or code/deployment changes** were made during this verification.
+- **Remaining:** browser-level repeat submission using a dedicated authorized test account. Verify exactly one attempt row for that user/test key and that the result screen says the first rank is preserved. Do not use a real student account.
