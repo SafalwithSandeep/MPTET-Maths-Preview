@@ -11,6 +11,8 @@
 - Architecture: static HTML/CSS/JavaScript frontend served as Cloudflare Worker static assets; Supabase for auth, database, RPC and Storage.
 
 ## 2. Start here — documentation map
+- `docs/MASTER-PROJECT-GUIDE.md` — **read this first after this handoff**; explains the website, roles, every navigation section, design direction, all 20 Vibe Coding points and how future updates must be recorded.
+- `README.md` — repository quick start and onboarding entry point.
 - `docs/README.md` — documentation index and audit notes.
 - `docs/PRD.md` — canonical current product requirements.
 - `docs/PRD-DOC-04.md` — legacy detailed product notes.
