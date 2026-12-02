@@ -75,3 +75,25 @@ Append a new dated section for each meaningful implementation, schema change, de
 ### Safety of this check
 - Read-only GitHub and Cloudflare metadata calls only.
 - No website code, deployment, Supabase schema, student profile, or attempt data was changed.
+
+
+## 2026-12-02 — Duplicate-attempt database constraint verification
+
+### Supabase schema inspection (read-only)
+- Inspected the live `public.test_attempts` table definition and indexes through Supabase.
+- **Verified:** unique partial index `test_attempts_one_rank_per_user_test` exists:
+  `UNIQUE (user_id, ty) WHERE user_id IS NOT NULL`.
+- **Verified:** `id` is the primary key and `user_id` references `auth.users(id)`; no other unique index is defined on this table.
+- The index enforces at most one row per authenticated user and test key (`ty`), while rows with a null `user_id` are outside this uniqueness rule.
+- This matches the frontend's intended one-counted-attempt-per-user/test design.
+
+### Frontend behavior review
+- The current `stSave()` insert sends the authenticated `user_id` and test key `ty`.
+- It treats SQLSTATE `23505` as an already-existing attempt, then requests rank/leaderboard data.
+- Since the table currently has the expected partial unique index and primary key only, the duplicate path is structurally consistent with the intended constraint. A live second-submit test is still required to prove the browser flow end-to-end.
+- Future hardening candidate: check the reported constraint name as well as `23505`, so an unexpected uniqueness error cannot be mistaken for a normal repeat attempt.
+
+### Result and safety
+- **Completed:** source review plus live database schema/index verification.
+- **Not performed:** no insert/update/delete, no schema change, no student rows read or changed for this check, no deployment.
+- **Still pending:** end-to-end test using a dedicated authorized test account, with a known test key, then confirm the row count remains one after the repeat submission.
