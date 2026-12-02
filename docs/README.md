@@ -1,17 +1,23 @@
 # Safal with Sandeep — Project Documentation
 
-Documentation baseline audited on 2026-12-02 against the current `main` branch and Supabase project.
+Documentation baseline audited on 2026-12-02 against the current `main` branch and live Supabase project. Canonical docs were added on 2026-12-02; older DOC-numbered files are retained as supporting historical/detail documents.
 
 ## Start here for AI continuity
 - [AI Handoff — read this first](../AI-HANDOFF.md)
+- [Agent instructions](../AGENTS.md)
 - [Project Status & Verification Log](./PROJECT-STATUS.md)
 
 ## Documents
-- [PRD / Product Specs — DOC 04](./PRD-DOC-04.md)
+- [PRD — canonical current baseline](./PRD.md)
+- [PRD / Product Specs — legacy detailed notes (DOC 04)](./PRD-DOC-04.md)
 - [App Flow / User Journey — DOC 02](./APP-FLOW-DOC-02.md)
-- [TRD / Tech Stack & APIs — DOC 83](./TRD-DOC-83.md)
-- [UI/UX Brief / Design System — DOC 85](./UI-UX-DOC-85.md)
-- [DB Schema / Tables & Auth — DOC 06](./DB-SCHEMA-DOC-06.md)
+- [Architecture — canonical current baseline](./ARCHITECTURE.md)
+- [API & Service Contracts — canonical current baseline](./API.md)
+- [TRD / Tech Stack & APIs — legacy detailed notes (DOC 83)](./TRD-DOC-83.md)
+- [Design System — canonical current baseline](./DESIGN.md)
+- [UI/UX Brief / Design System — legacy detailed notes (DOC 85)](./UI-UX-DOC-85.md)
+- [Database Reference — live Supabase baseline](./DATABASE.md)
+- [DB Schema / Tables & Auth — legacy detailed notes (DOC 06)](./DB-SCHEMA-DOC-06.md)
 - [Build Plan / Step Sequence](./BUILD-PLAN.md)
 
 ## Status legend
