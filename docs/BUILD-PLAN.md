@@ -87,7 +87,7 @@
 ## Security audit findings — 2026-12-02
 - Read-only audit completed and recorded in [SECURITY-AUDIT.md](./SECURITY-AUDIT.md).
 - Remediation order: least-privilege table grants (remove TRUNCATE), active-only public live-test read, trusted result validation/scoring, leaked-password protection, SECURITY DEFINER review, public bucket content decision, HTML result validation ordering.
-- No production code, DB permissions, RLS, Auth settings, Storage objects or deployment were changed.
+- At the time of the initial audit, no production changes had been made. A later S-01 partial privilege-hardening migration is recorded below.
 - Do not declare production-ready until high-severity findings are remediated and verified.
 
 
