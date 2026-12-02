@@ -18,6 +18,13 @@
 13. Standalone Leaderboard navigation item removed; five-item navigation retained.
 14. Three bitmap tables removed from Supabase and absence verified.
 
+### Deployment verification — 2026-12-02
+- Cloudflare Worker `mptet-maths-preview` exists; latest observed version is 33 (`f640b443-e74b-4ca3-aef5-83c3c57b21d5`).
+- Deployment `684e5e2a-7911-4dce-9f79-44f608881d0b` assigns 100% traffic to version 33.
+- GitHub latest commit observed during audit: `d152098bd1077d0e0e539bba35372baad6ae2b9d`.
+- **Exact GitHub-to-deployed-content match is not proven** because Cloudflare metadata did not expose the source commit SHA. Record this as partially verified, not fully complete.
+- Full live browser smoke test has not yet been performed.
+
 ### Partially verified
 - GitHub source changes are committed, but the latest Cloudflare deployment/live UI must be checked independently.
 - Weekly leaderboard query and frontend wiring exist; real student-facing multi-account end-to-end test still required.
