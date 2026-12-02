@@ -12,11 +12,17 @@
 
 ## 2. Start here — documentation map
 - `docs/README.md` — documentation index and audit notes.
-- `docs/PRD-DOC-04.md` — product requirements and scope.
+- `docs/PRD.md` — canonical current product requirements.
+- `docs/PRD-DOC-04.md` — legacy detailed product notes.
 - `docs/APP-FLOW-DOC-02.md` — app flow and student journey.
-- `docs/TRD-DOC-83.md` — architecture, stack and integrations.
-- `docs/UI-UX-DOC-85.md` — visual design and UI conventions.
-- `docs/DB-SCHEMA-DOC-06.md` — database, auth, tables and storage notes.
+- `docs/ARCHITECTURE.md` — canonical architecture baseline.
+- `docs/API.md` — canonical API/service contracts.
+- `docs/TRD-DOC-83.md` — legacy technical notes.
+- `docs/DESIGN.md` — canonical design system.
+- `docs/UI-UX-DOC-85.md` — legacy UI/UX notes.
+- `docs/DATABASE.md` — canonical live database reference.
+- `docs/DB-SCHEMA-DOC-06.md` — legacy database notes.
+- `AGENTS.md` — instructions for coding agents.
 - `docs/BUILD-PLAN.md` — completed, partially verified and pending work.
 - `docs/PROJECT-STATUS.md` — dated audit / progress log.
 
@@ -50,7 +56,14 @@
 - **Important qualification:** Cloudflare's deployment record did not expose the GitHub commit SHA. Therefore deployment existence and 100% traffic are verified, but an exact source-content match between GitHub `main` and the deployed assets is **not proven**.
 - Do not tell the owner that the latest GitHub code is definitely live until content is independently compared or the deployment pipeline proves the commit mapping.
 
-## 6. Immediate next work
+## 6. Canonical documentation baseline — 2026-12-02
+- Created `docs/PRD.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md` and root `AGENTS.md` from current source and read-only live Supabase inspection.
+- `docs/README.md` is the documentation index. Older DOC-numbered files are retained for continuity; canonical docs take precedence when they differ.
+- Live public schema currently lists 10 tables. Frontend references `exam_questions` and `type_overrides` that were not found in that listing; treat as unresolved until traced.
+- `wrangler.jsonc` currently names the project `memo`, while previously observed deployed Worker is `mptet-maths-preview`; do not deploy or rename until the release workflow is confirmed.
+- These documents are a current-state draft baseline, not owner-approved future scope or a production security certification.
+
+## 7. Immediate next work
 Follow `docs/BUILD-PLAN.md` in order. Deployment metadata check is complete but exact source match remains partially verified. Next run a safe end-to-end smoke test:
 1. Check the live site loads and inspect its current navigation.
 2. With an authorized test account, verify Google sign-in and profile.
@@ -62,7 +75,7 @@ Follow `docs/BUILD-PLAN.md` in order. Deployment metadata check is complete but 
 
 Do not use real student accounts for destructive testing. Do not create/delete production records unless explicitly authorized.
 
-## 7. Safe change workflow for every AI
+## 8. Safe change workflow for every AI
 1. Read this handoff and relevant docs before acting.
 2. Inspect current GitHub `main` and live Supabase/Cloudflare state; these can change after this note.
 3. Fetch the latest file and SHA before editing it. Never overwrite using a stale SHA.
@@ -72,10 +85,10 @@ Do not use real student accounts for destructive testing. Do not create/delete p
 7. Update `docs/PROJECT-STATUS.md` and `docs/BUILD-PLAN.md` so the next AI can continue.
 8. Never claim deployment, tests, security review or success unless directly verified.
 
-## 8. Security / secrets
+## 9. Security / secrets
 - Never commit Supabase service-role keys, OAuth client secrets, Cloudflare API tokens, passwords, private student data or personal access tokens.
 - Public frontend configuration may contain a Supabase anon/publishable key, but verify current policy and RLS before exposing or changing it.
 - Do not paste credentials into this handoff. Use secure platform secrets/configuration.
 
-## 9. Owner communication
+## 10. Owner communication
 Give concise Hindi/Hinglish updates. Work incrementally: one logical step at a time. Clearly separate **done**, **verified**, **partially verified**, and **pending**. Ask only when a decision or permission is genuinely required.
