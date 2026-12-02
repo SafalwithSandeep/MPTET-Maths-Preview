@@ -159,3 +159,19 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Updating default privileges for `supabase_admin` failed with `permission denied to change default privileges`; that owner's future-table defaults remain broad. No privilege escalation workaround was attempted.
 - S-01 is **partially remediated**, not fully closed. Review minimum required DML grants and resolve `supabase_admin` defaults with an authorized owner/admin process.
 - Supabase security issues still report the previously known leaked-password-protection and three SECURITY DEFINER RPC warnings. No new browser E2E verification was performed.
+
+
+## 2026-12-02 — Master Project Guide and AI onboarding structure
+
+### GitHub documentation changes
+- Created `docs/MASTER-PROJECT-GUIDE.md` as the main product/onboarding map.
+- The guide explains the website purpose, student/admin/AI responsibilities, each of the five navigation sections, weekly leaderboard rules, observed visual design, current architecture, known discrepancies, all 20 Vibe Coding points in Safal with Sandeep context, current status interpretation and the mandatory future-update workflow.
+- Created root `README.md` so a new AI/developer landing on the repository is directed to the Master Project Guide first.
+- Updated `docs/README.md`, `AGENTS.md` and `AI-HANDOFF.md` to point to the guide and require future agents to read it.
+- Re-fetched all five changed/new files from GitHub after saving; contents and current blob SHAs were returned successfully.
+
+### Scope and safety
+- GitHub documentation only.
+- No website source code, UI, Supabase schema/data/security, Cloudflare configuration or deployment changed.
+- This guide describes the observed product baseline and owner-approved decisions; it does not claim that all 20 prompts or all website flows are implemented or E2E verified.
+- Future implementation, verification and documentation updates must be recorded in this project repository following the guide's update routine.
