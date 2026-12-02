@@ -4,9 +4,10 @@ These instructions apply to AI coding agents and contributors working in this re
 
 ## 1. Read before changing
 1. Read this file.
-2. Read [AI-HANDOFF.md](./AI-HANDOFF.md).
-3. Read [docs/PROJECT-STATUS.md](./docs/PROJECT-STATUS.md) and [docs/BUILD-PLAN.md](./docs/BUILD-PLAN.md).
-4. Read the relevant source-of-truth documents: [PRD](./docs/PRD.md), [DESIGN](./docs/DESIGN.md), [ARCHITECTURE](./docs/ARCHITECTURE.md), [DATABASE](./docs/DATABASE.md) and [API](./docs/API.md).
+2. Read [Master Project Guide](./docs/MASTER-PROJECT-GUIDE.md) first for the website's purpose, each navigation section, visual direction, owner decisions and all 20 Vibe Coding points.
+3. Read [AI-HANDOFF.md](./AI-HANDOFF.md).
+4. Read [docs/PROJECT-STATUS.md](./docs/PROJECT-STATUS.md) and [docs/BUILD-PLAN.md](./docs/BUILD-PLAN.md).
+5. Read the relevant source-of-truth documents: [PRD](./docs/PRD.md), [DESIGN](./docs/DESIGN.md), [ARCHITECTURE](./docs/ARCHITECTURE.md), [DATABASE](./docs/DATABASE.md) and [API](./docs/API.md).
 
 ## 2. Preserve the existing product
 - Extend the existing Safal with Sandeep application; do not scaffold/recreate it from scratch.
@@ -54,6 +55,9 @@ These instructions apply to AI coding agents and contributors working in this re
 - Do not claim GitHub source is live unless the deployed asset contents or build provenance are verified.
 
 ## 8. Documentation
+- Treat [docs/MASTER-PROJECT-GUIDE.md](./docs/MASTER-PROJECT-GUIDE.md) as the main product/onboarding map for every AI and developer.
+- Keep the Master Project Guide aligned when navigation, feature responsibilities, owner-approved design decisions, architecture or the 20-point Vibe Coding interpretation changes.
+- Keep the root [README](./README.md) pointing new contributors to the Master Project Guide.
 - Keep canonical docs under `docs/` and update this handoff when navigation/architecture changes.
 - Append dated entries to PROJECT-STATUS.md; do not erase prior audit history.
 - Keep BUILD-PLAN.md aligned with verified completion and pending work.
