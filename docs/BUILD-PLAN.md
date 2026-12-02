@@ -73,3 +73,12 @@
 - Confirmed the frontend's `stSave()` submits `user_id` and `ty`, and handles SQLSTATE `23505` as a prior attempt.
 - **No database writes or code/deployment changes** were made during this verification.
 - **Remaining:** browser-level repeat submission using a dedicated authorized test account. Verify exactly one attempt row for that user/test key and that the result screen says the first rank is preserved. Do not use a real student account.
+
+
+## Documentation baseline update — 2026-12-02
+- **Created:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md`, and root `AGENTS.md`.
+- **Updated:** documentation index, AI handoff and this build plan to point to the canonical files.
+- **Live schema inspection:** 10 public tables; all 10 report RLS enabled. The `test_attempts_one_rank_per_user_test` unique partial index is present. RPC definitions, grants, public bucket metadata and Storage policies were read-only inspected.
+- **Important discrepancies:** Wrangler config project name is `memo` while the observed deployed Worker name is `mptet-maths-preview`; source references `exam_questions` and `type_overrides` were not found in live public table listing.
+- **No production code, schema, student rows, storage objects or deployment were changed by this documentation pass.**
+- **Remaining:** owner review of drafts; trace unresolved table references; resolve Wrangler/deployment naming; browser E2E; complete security audit and backup/restore check.
