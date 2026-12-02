@@ -6,6 +6,7 @@ Documentation baseline audited on 2026-12-02 against the current `main` branch a
 - [AI Handoff — read this first](../AI-HANDOFF.md)
 - [Agent instructions](../AGENTS.md)
 - [Project Status & Verification Log](./PROJECT-STATUS.md)
+- [Security Audit — findings and remediation order](./SECURITY-AUDIT.md)
 
 ## Documents
 - [PRD — canonical current baseline](./PRD.md)
@@ -33,3 +34,4 @@ Documentation baseline audited on 2026-12-02 against the current `main` branch a
 - Bitmap tables were removed from Supabase on 2026-12-02. Do not recreate them unless explicitly requested.
 - Documentation describes the current observed implementation; it is not a claim that every planned feature is production-ready.
 - Live Cloudflare deployment and full end-to-end QA remain to be confirmed.
+- A read-only security audit found high-priority privilege, inactive-test exposure and leaderboard-integrity issues. See [SECURITY-AUDIT.md](./SECURITY-AUDIT.md); no remediation has been applied yet.
