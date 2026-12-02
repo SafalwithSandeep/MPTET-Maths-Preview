@@ -96,3 +96,12 @@ Give concise Hindi/Hinglish updates. Work incrementally: one logical step at a t
 
 ## Security audit baseline — 2026-12-02
 Read [docs/SECURITY-AUDIT.md](./docs/SECURITY-AUDIT.md) before any security or database change. Read-only review found: broad API-role table privileges including TRUNCATE; public SELECT of all live_tests rows including inactive tests; client-submitted scores trusted by weekly leaderboard; leaked-password protection disabled; SECURITY DEFINER RPC advisories; public HTML/question-image buckets. No fixes have been applied. Do not modify live grants/RLS/Auth/Storage until a reviewed remediation plan and verification steps are ready. Do not delete student data.
+
+
+## Latest live security change — 2026-12-02
+- Owner approved S-01 only. Migration `20261202072019_revoke_excess_table_privileges_api_roles` revoked TRUNCATE, REFERENCES and TRIGGER from `anon` and `authenticated` on all 10 existing public relations.
+- Verified both API roles now have zero existing public relations with those three privileges; SELECT/INSERT/UPDATE/DELETE remain on all 10.
+- Default privileges for future public tables created by `postgres` were corrected. Changing `supabase_admin` defaults failed with permission denied; this remains a documented residual risk.
+- No student/test/question rows, RLS policies, Storage objects, frontend code or deployment were changed.
+- S-01 is partial, not fully closed. S-02 was explicitly deferred by the owner; do not change `live_tests` policy without asking again.
+- See `docs/SECURITY-AUDIT.md`, `docs/DATABASE.md`, `docs/PROJECT-STATUS.md` and `docs/BUILD-PLAN.md` for evidence.
