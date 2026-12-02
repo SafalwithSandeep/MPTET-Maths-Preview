@@ -97,3 +97,28 @@ Append a new dated section for each meaningful implementation, schema change, de
 - **Completed:** source review plus live database schema/index verification.
 - **Not performed:** no insert/update/delete, no schema change, no student rows read or changed for this check, no deployment.
 - **Still pending:** end-to-end test using a dedicated authorized test account, with a known test key, then confirm the row count remains one after the repeat submission.
+
+
+## 2026-12-02 — Canonical documentation and read-only live schema inspection
+
+### GitHub documentation created
+- `docs/PRD.md`
+- `docs/DESIGN.md`
+- `docs/ARCHITECTURE.md`
+- `docs/DATABASE.md`
+- `docs/API.md`
+- Root `AGENTS.md`
+- Updated `docs/README.md`, `AI-HANDOFF.md` and `docs/BUILD-PLAN.md` to make these the canonical current-state documents while retaining older DOC-numbered notes.
+
+### Supabase read-only observations
+- 10 public tables were returned by the live table listing; all 10 had RLS enabled.
+- The unique partial index `test_attempts_one_rank_per_user_test` exists on `(user_id, ty)` for non-null user IDs.
+- `leaderboard`, `my_rank` and `weekly_leaderboard` are SECURITY DEFINER functions with fixed `search_path`; execute ACL inspection showed authenticated, postgres and service_role, with no anon/PUBLIC execute grant observed.
+- Storage buckets: `html-tests` public (15 MiB, text/html), `mptet-questions` private, `qimg` public. Storage policies were inspected and documented.
+- Frontend references `exam_questions` and `type_overrides`, neither present in the live public table listing.
+- `wrangler.jsonc` says `name: memo`, while previously observed deployed Worker name is `mptet-maths-preview`.
+
+### Change boundary
+- GitHub documentation only was changed.
+- No database writes, schema changes, student-row reads, Storage object writes, code changes or deployment were performed.
+- Canonical docs are a draft current-state reference; owner review, browser E2E and complete security review remain pending.
