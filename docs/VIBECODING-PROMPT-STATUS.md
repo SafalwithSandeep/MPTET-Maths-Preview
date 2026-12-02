@@ -8,7 +8,8 @@
 ## Overall result
 
 - **Prompt templates saved:** 20/20.
-- **Prompts fully completed as formal project deliverables:** 0/20 confirmed.
+- **Core documentation drafts created:** 6/6 (PRD, Design, Architecture, Database, API, Agent instructions); owner review/approval remains pending.
+- **Prompts fully completed with implementation/test evidence:** 0/20 confirmed.
 - **Partially covered by existing implementation, docs or connected tooling:** several, as detailed below.
 - **Production readiness:** not yet approved. The project has a deployed website and connected services, but end-to-end browser QA, security review, recovery verification and final sign-off remain incomplete.
 
@@ -18,12 +19,12 @@ A prompt being relevant to an existing feature does not mean its requested audit
 
 | # | Prompt | Status | Evidence / remaining work |
 |---:|---|---|---|
-| 1 | PRD Creation | Pending | Existing project handoff and build notes exist, but a complete approved `PRD.md` covering all requested sections has not been verified. |
-| 2 | DESIGN.md | Pending | UI decisions are recorded in project context/docs, but a complete design-system source of truth has not been verified. |
-| 3 | ARCHITECTURE.md | Pending | Existing architecture is known (static HTML/JS, Cloudflare assets, Supabase); formal architecture document is not verified. |
-| 4 | DATABASE.md | Partial | Supabase schema facts and weekly leaderboard/unique-index details are documented in handoff/status notes; complete table-by-table schema, RLS, relationships and recovery plan still needed. |
-| 5 | API.md | Pending | Supabase RPC and OAuth integration are known, but a complete API contract is not verified. |
-| 6 | AGENTS.md | Partial | `AI-HANDOFF.md` provides continuity and safe change rules, but the requested dedicated `AGENTS.md` is not verified. |
+| 1 | PRD Creation | Draft created | `docs/PRD.md` created from current product/source facts; owner review and approval pending. |
+| 2 | DESIGN.md | Draft created | `docs/DESIGN.md` created from current UI source and agreed leaderboard/navigation decisions; visual QA and owner review pending. |
+| 3 | ARCHITECTURE.md | Draft created | `docs/ARCHITECTURE.md` documents current static-site/Cloudflare/Supabase structure and known config discrepancies. |
+| 4 | DATABASE.md | Draft created / partial | `docs/DATABASE.md` records 10 live public tables, columns, indexes, RLS summary, RPCs, Storage and known gaps. Full DDL export, policy penetration tests and restore plan remain pending. |
+| 5 | API.md | Draft created | `docs/API.md` records observed Auth, table, RPC, Storage and static catalogue interfaces; contract/E2E tests pending. |
+| 6 | AGENTS.md | Draft created | Root `AGENTS.md` created with project continuity, safety, testing and deployment rules. |
 | 7 | Implementation Planning | Partial | `docs/BUILD-PLAN.md` contains phased pending work and change-control rules; it should be reconciled against the six source-of-truth documents once created. |
 | 8 | Project Setup | Existing / not applicable as a fresh setup | The existing site, GitHub repository, Cloudflare Worker and Supabase integration are already present. A fresh scaffold should not be run. Reproducible setup/build verification remains to be documented. |
 | 9 | Feature Development | Ongoing / partial | Existing features include five-item navigation, tests, PYQ catalogue, revision flows and weekly leaderboard. Each new feature still requires a scoped task, implementation and tests. |
