@@ -1,0 +1,81 @@
+# AI HANDOFF — Safal with Sandeep
+
+> **Read this file first before changing the project.** This is the project continuity note for ChatGPT and any other AI assistant. Then read the linked documents under `docs/`.
+
+## 1. Project identity
+- Project/site: **Safal with Sandeep** (MP exam mock-test and PYQ platform).
+- GitHub repository: `SafalwithSandeep/MPTET-Maths-Preview`
+- Default branch: `main`
+- Main frontend entry: `index.html`
+- Live Worker URL: https://mptet-maths-preview.varg2math.workers.dev/
+- Architecture: static HTML/CSS/JavaScript frontend served as Cloudflare Worker static assets; Supabase for auth, database, RPC and Storage.
+
+## 2. Start here — documentation map
+- `docs/README.md` — documentation index and audit notes.
+- `docs/PRD-DOC-04.md` — product requirements and scope.
+- `docs/APP-FLOW-DOC-02.md` — app flow and student journey.
+- `docs/TRD-DOC-83.md` — architecture, stack and integrations.
+- `docs/UI-UX-DOC-85.md` — visual design and UI conventions.
+- `docs/DB-SCHEMA-DOC-06.md` — database, auth, tables and storage notes.
+- `docs/BUILD-PLAN.md` — completed, partially verified and pending work.
+- `docs/PROJECT-STATUS.md` — dated audit / progress log.
+
+## 3. Product and UI decisions — preserve these
+- Main navigation is: **Home, Test, PYQ EXAM TEST, Revision, Profile**.
+- Do not add a separate Leaderboard navigation item unless the owner explicitly asks.
+- Keep the weekly leaderboard preview on Home and the weekly leaderboard popup before a new test.
+- Keep per-test leaderboard functionality.
+- Weekly leaderboard display: Top 3 podium centered; ranks 4–20 in a readable table. Include rank, student name, weekly total correct and total time spent in tests.
+- User prefers strong readable colors, clear time column and a simple step-by-step workflow.
+- User expects explanations and progress updates in Hindi/Hinglish.
+- Make scoped changes only; avoid unrelated UI/database changes.
+
+## 4. Database / leaderboard facts already established
+- Supabase project reference: `bhlipwxfqwpcfcwcfpjz` (region ap-south-1).
+- Weekly leaderboard RPC: `public.weekly_leaderboard()`.
+- Intended week window: Monday 00:00 IST to next Monday 00:00 IST (end-exclusive).
+- Aggregation is per student; score/correct total and total seconds are returned, with Top 20 ranking.
+- First attempt per student/test is intended to count; a unique index on `(user_id, ty)` for non-null user IDs was part of the implementation.
+- RPC execution is restricted to authenticated users (as previously audited).
+- Do not assume these details remain unchanged: inspect the live schema/RPC before any database modification.
+- Bitmap tables `public.student_answer_bitmaps`, `public.bitmap_test_questions`, and `public.bitmap_tests` were explicitly dropped on 2026-12-02 and their absence was verified. **Do not recreate them** unless explicitly requested.
+- Do not delete student profiles, attempts, test records or unrelated tables.
+
+## 5. Latest deployment audit — 2026-12-02
+- GitHub latest commit observed during audit: `d152098bd1077d0e0e539bba35372baad6ae2b9d` (documentation/build-plan commit; 06:42:35 UTC).
+- Cloudflare Worker exists as `mptet-maths-preview`.
+- Cloudflare reported latest deployed version **33**, version ID `f640b443-e74b-4ca3-aef5-83c3c57b21d5`.
+- Deployment record ID: `684e5e2a-7911-4dce-9f79-44f608881d0b`; created 06:44:36 UTC; traffic allocation 100%.
+- Version metadata shows static assets and compatibility date `2025-01-01`.
+- **Important qualification:** Cloudflare's deployment record did not expose the GitHub commit SHA. Therefore deployment existence and 100% traffic are verified, but an exact source-content match between GitHub `main` and the deployed assets is **not proven**.
+- Do not tell the owner that the latest GitHub code is definitely live until content is independently compared or the deployment pipeline proves the commit mapping.
+
+## 6. Immediate next work
+Follow `docs/BUILD-PLAN.md` in order. Deployment metadata check is complete but exact source match remains partially verified. Next run a safe end-to-end smoke test:
+1. Check the live site loads and inspect its current navigation.
+2. With an authorized test account, verify Google sign-in and profile.
+3. Open a non-destructive test and verify submit/result.
+4. Verify attempt count and duplicate-attempt behavior without modifying real student data.
+5. Verify Home weekly leaderboard and its time column.
+6. Verify PYQ categories and representative test files.
+7. Record date, tested URL, commit/version identifiers, results and failures in `docs/PROJECT-STATUS.md`.
+
+Do not use real student accounts for destructive testing. Do not create/delete production records unless explicitly authorized.
+
+## 7. Safe change workflow for every AI
+1. Read this handoff and relevant docs before acting.
+2. Inspect current GitHub `main` and live Supabase/Cloudflare state; these can change after this note.
+3. Fetch the latest file and SHA before editing it. Never overwrite using a stale SHA.
+4. For code changes, keep the diff narrow and explain which files will change.
+5. For database changes, inspect schema, constraints, RLS, grants and dependencies first. Back up/avoid destructive actions.
+6. After changes, verify the file/SQL result and report exact evidence.
+7. Update `docs/PROJECT-STATUS.md` and `docs/BUILD-PLAN.md` so the next AI can continue.
+8. Never claim deployment, tests, security review or success unless directly verified.
+
+## 8. Security / secrets
+- Never commit Supabase service-role keys, OAuth client secrets, Cloudflare API tokens, passwords, private student data or personal access tokens.
+- Public frontend configuration may contain a Supabase anon/publishable key, but verify current policy and RLS before exposing or changing it.
+- Do not paste credentials into this handoff. Use secure platform secrets/configuration.
+
+## 9. Owner communication
+Give concise Hindi/Hinglish updates. Work incrementally: one logical step at a time. Clearly separate **done**, **verified**, **partially verified**, and **pending**. Ask only when a decision or permission is genuinely required.
