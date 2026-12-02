@@ -91,3 +91,11 @@ Current frontend source contains references to `exam_questions` and `type_overri
 - Never put service-role keys, OAuth secrets or access tokens in GitHub.
 - Back up and review dependencies before any destructive migration.
 - After any schema change, inspect the live schema and run a verification query.
+
+
+## 10. Security audit addendum — 2026-12-02
+See [SECURITY-AUDIT.md](./SECURITY-AUDIT.md) for the full findings. Important live observations:
+- `anon` and `authenticated` currently have broad table privileges, including `TRUNCATE`, across all 10 public tables. RLS does not protect TRUNCATE; no permission changes were made.
+- `live_tests` has a public SELECT policy with `USING (true)`, and API roles have SELECT, so inactive test question payloads can be read directly despite the frontend filtering `active=true`.
+- The attempt INSERT policy does not prove that score/correct/wrong/total/percent/seconds are mutually consistent or derived from trusted answers. Weekly leaderboard sums client-submitted `correct`/score values.
+- Supabase security checks warn that leaked-password protection is disabled and the three SECURITY DEFINER leaderboard/rank RPCs are executable by authenticated users.
