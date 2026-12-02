@@ -34,7 +34,7 @@ A prompt being relevant to an existing feature does not mean its requested audit
 | 13 | External API / Service Integration | Partial | Supabase JS, Google OAuth and Cloudflare hosting integrations exist. Complete integration contracts, failure tests, rate limits and webhook review are pending. |
 | 14 | Testing & QA | Partial | Source inspections, deployment metadata checks and read-only database index verification have been performed. Full live browser/E2E, responsive and regression testing remain pending. |
 | 15 | Debugging / Root Cause | Partial | Specific earlier issues were investigated and documented (including weekly leaderboard RPC correction and duplicate-attempt handling). No comprehensive issue-by-issue root-cause register is verified. |
-| 16 | Security Audit & Hardening | Pending | Full RLS, Storage policy, RPC grant, upload validation, XSS, abuse/rate-limit and secrets review remains pending. |
+| 16 | Security Audit & Hardening | Partial | Read-only source/Supabase audit completed and documented in `docs/SECURITY-AUDIT.md`; high-priority findings remain unremediated and penetration/E2E testing is pending. |
 | 17 | Code Review & Refactoring | Pending | No complete review against PRD/DESIGN/ARCHITECTURE/DATABASE/API/AGENTS has been verified. |
 | 18 | Deployment & Production Setup | Partial | Cloudflare Worker deployment exists and deployment metadata was checked. Exact GitHub commit-to-deployed-assets match, production configuration audit and release checks remain pending. |
 | 19 | Production Monitoring & Maintenance | Pending | Monitoring, actionable alerts, backup and restore verification are not yet documented as completed. |
