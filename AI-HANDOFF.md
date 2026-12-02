@@ -92,3 +92,7 @@ Do not use real student accounts for destructive testing. Do not create/delete p
 
 ## 10. Owner communication
 Give concise Hindi/Hinglish updates. Work incrementally: one logical step at a time. Clearly separate **done**, **verified**, **partially verified**, and **pending**. Ask only when a decision or permission is genuinely required.
+
+
+## Security audit baseline — 2026-12-02
+Read [docs/SECURITY-AUDIT.md](./docs/SECURITY-AUDIT.md) before any security or database change. Read-only review found: broad API-role table privileges including TRUNCATE; public SELECT of all live_tests rows including inactive tests; client-submitted scores trusted by weekly leaderboard; leaked-password protection disabled; SECURITY DEFINER RPC advisories; public HTML/question-image buckets. No fixes have been applied. Do not modify live grants/RLS/Auth/Storage until a reviewed remediation plan and verification steps are ready. Do not delete student data.
