@@ -95,7 +95,7 @@ Current frontend source contains references to `exam_questions` and `type_overri
 
 ## 10. Security audit addendum — 2026-12-02
 See [SECURITY-AUDIT.md](./SECURITY-AUDIT.md) for the full findings. Important live observations:
-- `anon` and `authenticated` currently have broad table privileges, including `TRUNCATE`, across all 10 public tables. RLS does not protect TRUNCATE; no permission changes were made.
+- S-01 partial remediation applied: `anon` and `authenticated` no longer have TRUNCATE, REFERENCES or TRIGGER on any of the 10 existing public relations. SELECT/INSERT/UPDATE/DELETE grants remain on all 10 and need separate least-privilege review. `postgres` future-table defaults were corrected; `supabase_admin` defaults could not be altered due permission denied and remain a residual risk.
 - `live_tests` has a public SELECT policy with `USING (true)`, and API roles have SELECT, so inactive test question payloads can be read directly despite the frontend filtering `active=true`.
 - The attempt INSERT policy does not prove that score/correct/wrong/total/percent/seconds are mutually consistent or derived from trusted answers. Weekly leaderboard sums client-submitted `correct`/score values.
 - Supabase security checks warn that leaked-password protection is disabled and the three SECURITY DEFINER leaderboard/rank RPCs are executable by authenticated users.
