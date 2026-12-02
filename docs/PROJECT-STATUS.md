@@ -122,3 +122,21 @@ Append a new dated section for each meaningful implementation, schema change, de
 - GitHub documentation only was changed.
 - No database writes, schema changes, student-row reads, Storage object writes, code changes or deployment were performed.
 - Canonical docs are a draft current-state reference; owner review, browser E2E and complete security review remain pending.
+
+
+## 2026-12-02 — Read-only security audit
+
+### Findings requiring remediation
+1. **High:** API roles `anon` and `authenticated` have broad table privileges including TRUNCATE across all 10 public tables. RLS does not apply to TRUNCATE. No direct PostgREST TRUNCATE exploit was demonstrated, but least-privilege grants need correction.
+2. **High:** `live_tests` public SELECT policy is `USING (true)`; API roles have SELECT. Inactive test/question JSON is not hidden by the frontend's `active=true` filter.
+3. **High:** test attempt scores are client-submitted; current RLS bounds do not enforce consistency of `correct`, `wrong`, `score`, `total`, `percent` and `secs`. Weekly leaderboard trusts `correct`/score, so rankings can be manipulated by a signed-in user bypassing the UI.
+4. **Medium:** Supabase Auth leaked-password protection is disabled.
+5. **Medium:** Supabase reports the three SECURITY DEFINER leaderboard/rank RPCs executable by authenticated users. They are used by the app; review whether SECURITY DEFINER is necessary and retain strict grants/auth checks.
+6. **Medium:** `html-tests` and `qimg` buckets are public; public object reads bypass metadata active filters. Confirm that all bucket content is intended to be public.
+7. **Low:** HTML result handler marks a test submitted before validating incoming result values.
+
+### Positive controls
+RLS is enabled on all 10 public tables; profile ownership uses `auth.uid()`; attempt INSERT checks the authenticated user ID; HTML test iframe is sandboxed without `allow-same-origin`; parent checks message source; HTML metadata SELECT is active-only; no anon/PUBLIC EXECUTE grant was observed for leaderboard RPCs.
+
+### Change boundary
+This was a read-only audit. No live Supabase permissions/policies, Auth settings, student data, Storage objects, website source code or deployment were changed. Full security remediation and browser-based validation remain pending. See [SECURITY-AUDIT.md](./SECURITY-AUDIT.md).
