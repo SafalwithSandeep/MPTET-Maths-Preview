@@ -49,3 +49,29 @@ Append a new dated section for each meaningful implementation, schema change, de
 - **Verified (GitHub source only):** five navigation labels; weekly RPC call and time formatter; five PYQ exam groups in catalogue.
 - **Blocked / pending:** all live browser checks, OAuth/profile, test submit/result, duplicate-attempt behavior, live leaderboard data/time column, representative PYQ opening and Revision flows.
 - Next action: perform the live smoke test from an actual browser session with an authorized test account; use a non-production/test identity where possible. Record screenshots or exact observed outcomes before changing any code.
+
+
+## 2026-12-02 — Follow-up deployment and duplicate-attempt source audit
+
+### Owner-reported live check
+- Owner reports that the live website is opening and the visible website flow is working.
+- This is recorded as an owner-reported check, not an independently observed browser test. No screenshots or test-account evidence were supplied in this turn.
+
+### Cloudflare deployment re-check
+- Worker: `mptet-maths-preview` in the connected Varg2math Cloudflare account.
+- Latest deployment returned by Cloudflare: `8df52544-eeb7-452d-b45a-b7d999de93bf`.
+- Latest assigned version: `be475c15-aae7-4871-96d7-9b334f400659`, with 100% traffic.
+- Deployment timestamp: `2026-12-02T06:53:16.098646Z`.
+- This supersedes the previously recorded version 33 deployment as the latest observed deployment.
+- Exact GitHub commit-to-deployed-asset equality remains unverified.
+
+### Duplicate-attempt source review
+- Current `index.html` fetched from `main`; blob SHA: `1742ba0c9df935f7da7a0eb789b9ad66d5060e80`.
+- `stSave()` inserts a row into `test_attempts`.
+- It treats Postgres error code `23505` as an already-existing attempt and returns `alreadyAttempted: true`; other insert errors stop the save flow.
+- After a duplicate conflict, the source continues to request the per-test rank and leaderboard.
+- This confirms the frontend handling exists in source only. A real duplicate submission test still requires an authorized test account and verification that the database unique constraint is present and behaves as expected.
+
+### Safety of this check
+- Read-only GitHub and Cloudflare metadata calls only.
+- No website code, deployment, Supabase schema, student profile, or attempt data was changed.
