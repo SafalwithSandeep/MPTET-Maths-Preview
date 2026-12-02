@@ -1,0 +1,46 @@
+# Build Plan / Step Sequence
+
+## Status snapshot — 2026-12-02
+
+### Completed / present in current source or database
+1. Static single-page website served through Cloudflare assets.
+2. Supabase client integration.
+3. Google OAuth sign-in flow.
+4. Student profile completion and own-profile persistence.
+5. Test attempt storage in `test_attempts`.
+6. Per-test leaderboard and rank RPC integration.
+7. Weekly Top 20 leaderboard RPC integration.
+8. Weekly leaderboard Home preview and pre-test popup.
+9. Weekly leaderboard Top 3 podium + ranks 4–20 table with total correct and time.
+10. PYQ HTML catalogue integration in frontend.
+11. HTML test upload and metadata workflow.
+12. Revision area and saved/mistake content flows.
+13. Standalone Leaderboard navigation item removed; five-item navigation retained.
+14. Three bitmap tables removed from Supabase and absence verified.
+
+### Partially verified
+- GitHub source changes are committed, but the latest Cloudflare deployment/live UI must be checked independently.
+- Weekly leaderboard query and frontend wiring exist; real student-facing multi-account end-to-end test still required.
+- PYQ listing and original HTML test loading need a full regression pass.
+- Test result/rank flows need regression tests across native and uploaded HTML tests.
+
+### Pending — recommended sequence
+1. **Deployment verification:** confirm Cloudflare is serving the latest `main` commit.
+2. **Student smoke test:** Google sign-in → profile → open test → submit → result.
+3. **Duplicate-attempt test:** verify same student/test cannot create a second counted attempt.
+4. **Weekly leaderboard test:** confirm IST week boundary, aggregate score, total seconds, tie-break and Top 20 using test accounts.
+5. **PYQ test:** verify every category, paper/shift and original HTML test open.
+6. **Revision test:** verify Daily Mix, Mistake Bank, Saved Hub and Golden Collection.
+7. **Admin test:** verify content CRUD and HTML upload under admin identity; confirm student cannot perform admin writes.
+8. **Security review:** inspect RLS, Storage policies, RPC grants/function definitions and exposed keys.
+9. **Responsive/accessibility QA:** Android phone, tablet, keyboard/focus, contrast, Hindi wrapping.
+10. **Backup/restore check:** document recovery procedure before further schema changes.
+11. **Monitoring/error handling:** define logging and user-facing failure states.
+12. **Release sign-off:** record tested commit, deployment version, test evidence and unresolved issues.
+
+## Change-control rules
+- Do not delete existing student attempts or profiles.
+- Do not modify unrelated tables while working on UI.
+- Do not recreate bitmap tables without explicit instruction.
+- Keep the separate Leaderboard navigation item removed; preserve Home weekly leaderboard and per-test leaderboard.
+- Make one scoped change at a time, fetch the latest GitHub SHA before editing, and verify after every write.
