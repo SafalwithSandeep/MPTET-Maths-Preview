@@ -89,3 +89,11 @@
 - Remediation order: least-privilege table grants (remove TRUNCATE), active-only public live-test read, trusted result validation/scoring, leaked-password protection, SECURITY DEFINER review, public bucket content decision, HTML result validation ordering.
 - No production code, DB permissions, RLS, Auth settings, Storage objects or deployment were changed.
 - Do not declare production-ready until high-severity findings are remediated and verified.
+
+
+### Security remediation progress — 2026-12-02
+- **S-01 partial:** revoked API-role TRUNCATE/REFERENCES/TRIGGER on all 10 existing public relations; verified zero remaining for both `anon` and `authenticated`.
+- Corrected future public-table defaults for creator role `postgres`.
+- **Residual:** `supabase_admin` default privileges could not be changed due permission denied; its future-table defaults still include these privileges. Existing SELECT/INSERT/UPDATE/DELETE grants also remain broad and need separate review.
+- No RLS, student data, questions, attempts, Storage or frontend/deployment changes were made.
+- **S-02 intentionally deferred by owner.** Do not change `live_tests` policy unless owner explicitly approves.
