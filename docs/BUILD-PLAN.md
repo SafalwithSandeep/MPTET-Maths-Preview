@@ -82,3 +82,10 @@
 - **Important discrepancies:** Wrangler config project name is `memo` while the observed deployed Worker name is `mptet-maths-preview`; source references `exam_questions` and `type_overrides` were not found in live public table listing.
 - **No production code, schema, student rows, storage objects or deployment were changed by this documentation pass.**
 - **Remaining:** owner review of drafts; trace unresolved table references; resolve Wrangler/deployment naming; browser E2E; complete security audit and backup/restore check.
+
+
+## Security audit findings — 2026-12-02
+- Read-only audit completed and recorded in [SECURITY-AUDIT.md](./SECURITY-AUDIT.md).
+- Remediation order: least-privilege table grants (remove TRUNCATE), active-only public live-test read, trusted result validation/scoring, leaked-password protection, SECURITY DEFINER review, public bucket content decision, HTML result validation ordering.
+- No production code, DB permissions, RLS, Auth settings, Storage objects or deployment were changed.
+- Do not declare production-ready until high-severity findings are remediated and verified.
