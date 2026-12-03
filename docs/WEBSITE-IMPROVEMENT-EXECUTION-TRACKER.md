@@ -110,3 +110,11 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Source qualification: the publicly accessible corroborating PDF has a 2024 rulebook footer although hosted in 2025. The original owner-supplied PDF's exact identity is not independently confirmed in the current Library, so this qualification is explicitly documented rather than claiming a verified 2025 edition.
 - The preview is static and not wired to application routes. No application source, question JSON, Supabase, Cloudflare, or live deployment was changed.
 - Step 2 remains awaiting owner visual review; source implementation and responsive QA are pending.
+
+
+### 2026-12-03 — accuracy correction: Mains topic mapping remains pending
+- The 29 existing Maths Types have only a preliminary broad Unit grouping. This is not a completed topic-wise classification and must not be represented as final or approved.
+- Each Type and its questions still need to be checked against the exact syllabus Topics and the owner's previously explained topic-placement rules before any implementation.
+- No Types/questions are to be renamed, merged, split, or moved based on the rough grouping alone. Owner retains final Type decisions.
+- Canonical document updated: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md.
+- Shared question-bank principle: reuse existing records with appropriate exam/subject/topic/type/source/year/shift metadata; do not duplicate question bodies.
