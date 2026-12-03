@@ -138,3 +138,36 @@ Read `docs/VARG2-TOPIC-MAPPING-REVIEW.md` before continuing this work.
 - Keep every question and retain old type IDs internally for traceability.
 - This approval covers documentation/planning only. Do not edit `questions.json`, `syllabus.json`, application code/UI, Supabase, Cloudflare or deploy without a separate explicit approval.
 - Re-fetch source files and recount before implementing.
+
+
+## Navigation and dashboard planning update — 2026-12-03
+Read these documents before continuing navigation work:
+- `docs/NAVIGATION-APPROVED-SPEC.md`
+- `docs/NAVIGATION-IMPLEMENTATION-CHECKLIST.md`
+- `docs/PRE-MAINS-DASHBOARD-DATA-MAP.md`
+- `docs/ADVANCE-MATHS-PYQ-LINK-FIX-PLAN.md`
+
+Owner's approved direction:
+- Desktop horizontal top menu; mobile hamburger plus existing five-item bottom navigation.
+- Keep Home, Test, PYQ Exam Test, Revision, Profile in the bottom bar; no separate Leaderboard bottom item.
+- Separate Varg 2 PRE and MAINS dashboard landing pages.
+- Keep current Topic → Type → Questions flow and existing question records.
+- Separate Notes/PDF Library is a future design item; browser screenshot prevention cannot be guaranteed.
+- Preserve existing Home welcome and quote exactly.
+- Preserve `memo-v3.html` byte-for-byte.
+- Keep existing dark blue/orange visual identity.
+- The owner asked that each completed stage and next step be saved in GitHub docs for future AI handoff.
+
+Latest read-only findings:
+- PRE main syllabus is `syllabus.json` → `varg2.sections`; 12 sections and 120 base types in the inspected source.
+- MAINS syllabus is `mains.json`: 29 types, 913 source question records.
+- Probability is separate in `pbq.json`: 9 types, 119 records.
+- `v2m.json` is a separate Varg 2 Mains 2025 paper/practice set: 32 types, 400 questions; do not merge into syllabus.
+- Arithmetic Maths has six existing child topic IDs under `varg2-s12`. `mapped.json` has a source-level key mismatch: mapped topic IDs are looked up as if they were section IDs. See the PYQ fix plan.
+- Existing topic-wise PYQ pages are `pyqall` / `pyqex`; they group by exam/topic text and do not currently expose a verified child-topic-ID filter.
+
+Important workflow:
+- Continue read-only audits and documentation only until the owner explicitly approves app changes.
+- After each completed stage, save a concise GitHub doc and update this handoff with commit SHA and next step.
+- Do not edit app code, question data, Supabase, Cloudflare, or deploy without explicit approval.
+- Do not claim browser testing unless it was actually performed.
