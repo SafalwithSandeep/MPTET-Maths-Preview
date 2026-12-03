@@ -201,3 +201,32 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - No application source/assets, syllabus/question data, Supabase, Cloudflare settings or deployment changed.
 - No live browser or end-to-end behavior was tested in this step.
 - Next: continue read-only inspection of current topic/type mappings; ask the owner when placement is ambiguous. Save meaningful progress in this review and status log.
+
+
+## 2026-12-03 — NCERT alignment audit: Arithmetic Maths (read-only)
+
+### Current source files re-fetched
+- `syllabus.json`: `bfbb41195384250fa9d33a7f17838f0d57333a02`
+- `questions.json`: `f24d3575cc4a42804bd1ddc38aadce0614508f6f`
+- `ncert.json`: `31c7775418dd8e91b3d03cc6e930f653cfeb1cd3`
+- `mapped.json`: `812cee18b540c5298d3178e8a34158f708ea6f30`
+
+### Verified repository findings
+- `ncert.json` contains 606 questions across seven sections (s01=101, s02=133, s03=56, s04=78, s07=31, s08=140, s09=67).
+- There is no NCERT question group for Arithmetic Maths section `varg2-s12` or its six main topic IDs.
+- The 22 Profit & Loss subtype IDs `pl-01`–`pl-22` contain 158 records total in `questions.json`; their individual counts are documented in `docs/VARG2-TOPIC-MAPPING-REVIEW.md`.
+- `mapped.json` contains topic-linked exam/PYQ records, not NCERT records: ratio=13, percentage=2, Profit & Loss=0, average/age/work=26, time/distance=4; no simple/compound-interest topic entry was present in this file's inspected section list. Do not mislabel these as NCERT questions.
+- NCERT concept comparison indicates direct foundations for ratio/proportion, interest, percentage, profit/loss, speed/distance; average/age/work spans multiple concepts and needs separate per-question classification.
+- Profit & Loss Types 1–22 have a provisional classification into direct NCERT concept overlap, NCERT-related multi-step extension, and advanced competitive-exam extension. Type 12's sample is a linear-equations problem; retain it under Profit & Loss per owner instruction but flag its concept for review.
+
+### Official NCERT references consulted
+- Class VII Comparing Quantities Exemplar: https://www.ncert.nic.in/pdf/publication/exemplarproblem/classVII/Mathematics/gemp107.pdf
+- Class VIII Comparing Quantities Exemplar: https://www.ncert.nic.in/pdf/publication/exemplarproblem/classVIII/mathematics%28hindi%29/hhep209.pdf
+- Class VIII Direct and Inverse Proportion Exemplar: https://www.ncert.nic.in/pdf/publication/exemplarproblem/classVIII/mathematics/heep210.pdf
+- Class VIII rationalised content booklet: https://www.ncert.nic.in/pdf/BookletClass8.pdf
+- NCERT Exemplar index: https://ncert.nic.in/exemplar-problems.php
+
+### Limits and next step
+- Completed a type-title + one-sample concept comparison, not a full audit of all 158 question bodies/solutions/answers.
+- Next inspect every Profit & Loss record for question-type fit, duplicates, Hindi-English accuracy, answer key and solution consistency. Then audit the other five Arithmetic Maths topics and their PYQ records separately.
+- No application data, question JSON, syllabus, Supabase or Cloudflare deployment changed. Documentation only.
