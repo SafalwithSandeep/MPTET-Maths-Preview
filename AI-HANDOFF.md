@@ -73,3 +73,16 @@ r.
 - Do not use the earlier candidate Type list as final taxonomy; it is only reference material and must not be applied automatically.
 - Once the owner supplies Type labels/assignments, help organize and save those exact labels and question mappings in GitHub.
 - Next step: prepare the first editable Topic-wise working sheet/data file, with blank Type fields, and verify each question against its original CBT source. Continue one Topic at a time.
+
+
+## Website Improvement Execution — active work (2026-12-03)
+
+The owner has explicitly directed that the following six website/student-usability workstreams be completed one at a time, with every step documented in GitHub: (1) final mobile menu, (2) separate PRE/MAINS entry dashboards, (3) shared Topic → Type → Questions flow, (4) PYQ dropdown/folders, (5) Notes/PDF library, (6) full student usability review. Do not divert into unrelated question extraction/type classification, bitmap, leaderboard redesign or Supabase tasks.
+
+Binding rules: preserve Home welcome/quote exactly; preserve memo-v3.html byte-for-byte; retain dark navy/charcoal and blue/orange identity; desktop horizontal menu; mobile hamburger plus exact existing bottom nav Home, Test, PYQ EXAM TEST, Revision, Profile; PRE and MAINS separate dashboards; reuse existing question data and tl()/ls()/ty() flow; keep PYQ Exam Test and Topic-wise PYQ Library distinct; no duplicate question records; do not promise browser screenshot prevention; no live deployment without separate owner approval. Application-source changes must use a preview branch. After each step inspect diff, run available checks, and update both the tracker and AI-HANDOFF.
+
+Execution tracker: docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md
+
+Step 1 (mobile menu design) is complete as a design specification only: docs/MOBILE-MENU-FINAL-DESIGN.md. Source implementation and device QA are pending.
+
+Step 2 (PRE/MAINS dashboard structure) is complete as a specification only: docs/PRE-MAINS-DASHBOARD-FINAL-STRUCTURE.md. PRE uses the existing 12 syllabus sections. MAINS keeps the existing 29-type mains group separate from the 9-type Probability pbq group. The separate 2025 Mains past-paper set remains separate. Counts must be computed from fully loaded runtime data, not hardcoded. Dashboard cards reuse existing IDs and topic/type/question routes. No source/data/database/live changes have been made for Steps 1–2. Next action: create a non-destructive standalone HTML preview for PRE and MAINS dashboards and request owner review before any source implementation.
