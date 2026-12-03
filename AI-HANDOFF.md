@@ -188,3 +188,9 @@ Important workflow:
 - The 29 types in `mains.json` are Maths; map them only to Maths Units 1–10. Do not map Maths types to Physics/Chemistry Units 11–20.
 - Exact unit titles/subtopics/page references were not preserved, and the PDF was not found in current Library search. Ask owner to attach the PDF again before detailed mapping; do not invent unit titles.
 - Details are recorded in `docs/MPTST-2025-MAINS-20-UNIT-MAPPING.md`.
+
+
+## Maths unit mapping progress (2026-12-03)
+- Found a publicly indexed “Madhyamik Shikshak – Teacher Selection Test” syllabus PDF at https://mpcareer.in/wp-content/uploads/2025/01/MS_PS_TST_Syllabus.pdf. Its footer says Madhyamik/Prathmik Teacher Selection Exam 2024, despite the PDF being hosted in Jan 2025. It contains Maths Units 1–10; the overall 20-unit split matches remembered context, but confirm it is the same source the owner calls MPTST 2025 before implementation.
+- A candidate mapping for all 29 `mains.json` types to Maths Units 1–10 is documented in `docs/MPTST-2025-MAINS-20-UNIT-MAPPING.md`. Key distinctions: mn-C4 stays Unit 2, mn-C15 Unit 6; mn-C19 Unit 7, mn-C29 Unit 10; Statistics and Measures of Dispersion both Unit 8.
+- No code, source JSON, database, or live website was changed. Keep `pbq.json` and `v2m.json` separate. Next: present mapping for owner review and confirm source version before any dashboard implementation.
