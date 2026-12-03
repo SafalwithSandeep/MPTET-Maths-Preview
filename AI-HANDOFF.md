@@ -65,3 +65,11 @@ r.
 - Review and classify one Topic at a time. Only verified questions receive final Type assignments; uncertain/image-dependent items stay marked pending rather than being guessed.
 - After PRE taxonomy is stable, apply the same format to Mains. Preserve source IDs and avoid duplicate copies.
 - No website, app, `exams.json`, CBT HTML, Supabase, Cloudflare, or deployment changes are authorized by this documentation plan.
+
+
+## Owner decision — Type labels will be assigned by the owner (2026-12-03)
+- Owner clarified: they will create/choose the question Types themselves. Assistant must not independently finalize, rename, merge, split, or assign Types.
+- Assistant's role in the next phase: prepare a clean, editable Topic-wise question working set from the original PRE 2023 CBT source, preserving source path, date, shift, original question code, question/options, answer and solution. Keep the Type field empty for the owner to fill.
+- Do not use the earlier candidate Type list as final taxonomy; it is only reference material and must not be applied automatically.
+- Once the owner supplies Type labels/assignments, help organize and save those exact labels and question mappings in GitHub.
+- Next step: prepare the first editable Topic-wise working sheet/data file, with blank Type fields, and verify each question against its original CBT source. Continue one Topic at a time.
