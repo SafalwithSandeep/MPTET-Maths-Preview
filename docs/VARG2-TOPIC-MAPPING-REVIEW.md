@@ -105,3 +105,26 @@ This classification compares the type title and a sample record from the current
 
 ### Change boundary
 Read-only source inspection and documentation only. No application files, question records, syllabus data, Supabase or deployment were changed.
+
+
+## Owner-approved Profit & Loss type consolidation — 2026-12-03 (documentation only)
+
+The owner approved consolidating the 22 existing Profit & Loss types into 10 display groups. The current source count is 158 questions. Preserve every question; this is a grouping proposal for later implementation, not permission to edit application data.
+
+| New display group | Existing type IDs/numbers | Question count |
+|---|---|---:|
+| 1. CP, SP एवं लाभ-हानि की मूल गणना | 1, 2, 3 | 16 |
+| 2. शर्त आधारित लाभ-हानि | 4, 8, 9 | 14 |
+| 3. क्रय-विक्रय की संयुक्त गणना | 12, 13 | 11 |
+| 4. मात्रा एवं दर आधारित प्रश्न | 5, 6, 7 | 13 |
+| 5. एक से अधिक वस्तुओं पर लाभ-हानि | 10, 11 | 18 |
+| 6. प्रति रुपये एवं मिश्रित मात्रा वाले प्रश्न | 14, 20 | 22 |
+| 7. छूट, अतिरिक्त खर्च एवं ऑफर | 15, 17, 19 | 17 |
+| 8. अंकित मूल्य एवं छूट | 16 | 11 |
+| 9. क्रमिक छूट (Successive Discount) | 18 | 16 |
+| 10. मिलावट एवं गलत माप | 21, 22 | 20 |
+| **Total** | **1–22** | **158** |
+
+Validation: counts sum to 158; largest group has 22 questions, within the owner's maximum of 25. Keep original type IDs as internal provenance so questions can be traced and no records are lost. Do not infer new question assignments.
+
+**Boundary:** Owner approved the 10-group documentation structure only. No changes to `syllabus.json`, `questions.json`, app code, UI, Supabase, Cloudflare or deployment. Before implementation, re-fetch source files and validate type IDs/counts again.
