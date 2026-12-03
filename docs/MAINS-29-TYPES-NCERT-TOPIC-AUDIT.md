@@ -15,7 +15,7 @@ Source inspected: `mains.json` (read-only; blob SHA `64cf036cd5c966f0bc156ff0340
 - Types: 29 (`mn-C1` through `mn-C29`)
 - Question records: 913
 - Records with blank `q` text: 750. These records may be image-backed; inspect their `img`/source before classifying as missing content.
-- Question-level topic is absent on 295 records.
+- Question-level topic is absent on 339 records.
 - Some topic labels are broad category labels (e.g. `गणित · Algebra`, `गणित · Geometry`) rather than specific NCERT subtopics.
 
 ## Type-wise inventory
