@@ -230,3 +230,14 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Completed a type-title + one-sample concept comparison, not a full audit of all 158 question bodies/solutions/answers.
 - Next inspect every Profit & Loss record for question-type fit, duplicates, Hindi-English accuracy, answer key and solution consistency. Then audit the other five Arithmetic Maths topics and their PYQ records separately.
 - No application data, question JSON, syllabus, Supabase or Cloudflare deployment changed. Documentation only.
+
+
+## 2026-12-03 — Profit & Loss type consolidation approved (documentation only)
+
+- Owner approved reducing the 22 Profit & Loss display types to 10 groups.
+- Group counts: 16, 14, 11, 13, 18, 22, 17, 11, 16 and 20; total **158** questions.
+- Maximum group size is **22**, within the requested cap of 25.
+- Exact grouping and labels are recorded in [Varg 2 Topic Mapping Review](./VARG2-TOPIC-MAPPING-REVIEW.md).
+- Preserve all original question records and original type IDs for traceability.
+- **Only documentation is authorized.** No syllabus/question JSON, application code/UI, Supabase, Cloudflare or deployment changes were made.
+- Before any implementation, re-fetch current source and re-verify type membership and counts.
