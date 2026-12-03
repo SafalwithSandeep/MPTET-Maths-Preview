@@ -107,3 +107,15 @@ Read [docs/SECURITY-AUDIT.md](./docs/SECURITY-AUDIT.md) before any security or d
 - No student/test/question rows, RLS policies, Storage objects, frontend code or deployment were changed.
 - S-01 is partial, not fully closed. S-02 was explicitly deferred by the owner; do not change `live_tests` policy without asking again.
 - See `docs/SECURITY-AUDIT.md`, `docs/DATABASE.md`, `docs/PROJECT-STATUS.md` and `docs/BUILD-PLAN.md` for evidence.
+
+
+## Latest owner decisions — Varg 2 topic mapping (2026-12-03)
+Read `docs/VARG2-TOPIC-MAPPING-REVIEW.md` before continuing this work.
+- Quadratic Equations and Arithmetic Progression stay separate; no merge/rename/removal.
+- Advance Maths topic pages show a PYQ link only; question records come from the separate PYQ Library (avoid duplicated question copies).
+- Varg 2 Pre syllabus/topics/types/questions are already present; do not rebuild them.
+- Existing Advance Maths topics stay as-is.
+- Arithmetic Maths has six main topics: Ratio & Proportion; Simple & Compound Interest; Percentage; Profit & Loss; Time & Distance; Average, Age & Work (Arithmetic).
+- Profit & Loss Type 1–22 belong under Profit & Loss.
+- Owner will specify exact placement later where needed. Ask rather than infer.
+- **No implementation has been approved.** Only documentation updates are permitted at this stage. Do not edit app files, Supabase, Cloudflare or deploy.
