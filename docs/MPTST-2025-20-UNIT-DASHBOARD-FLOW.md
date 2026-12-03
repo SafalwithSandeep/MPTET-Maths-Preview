@@ -2,7 +2,7 @@
 
 **Dashboard rule:** MPTST 2025 MAINS is organized by the full syllabus hierarchy: **Subject → Unit (1–20) → Topic → Type → Questions**. All three subjects and all 20 units must be visible. The 29 existing Mains types are Maths-only and belong under Maths Units 1–10.
 
-**Status:** Corrected documentation and static preview specification. No app source, question data, Supabase, Cloudflare, or live deployment changed.
+**Status:** Unit headings and a preliminary Unit-to-existing-Type grouping are documented; detailed topic-wise classification is NOT complete or approved. The 29-Type grouping below is a first-pass proposal based on Type titles and broad syllabus headings, pending the user's earlier topic-placement rules and NCERT/topic-level verification. Do not implement this as final classification. No app source, question data, Supabase, Cloudflare, or live deployment changed.
 
 ## Owner-confirmed structure
 
@@ -21,7 +21,7 @@ The publicly retrievable syllabus copy below contains the matching 20-unit seque
 
 Source: https://mpcareer.in/wp-content/uploads/2025/01/MS_PS_TST_Syllabus.pdf — Mathematics Units 1–10 and Physics/Chemistry Units 11–20, PDF pages 62–67.
 
-### Mathematics — Units 1–10
+### Mathematics — Units 1–10 (preliminary Type grouping; not final topic classification)
 
 | Unit | Syllabus heading / core coverage | Existing mains.json types |
 |---:|---|---|
@@ -55,6 +55,16 @@ Source: https://mpcareer.in/wp-content/uploads/2025/01/MS_PS_TST_Syllabus.pdf �
 | 18 | Solutions and Equilibrium |
 | 19 | Organic Chemistry |
 | 20 | Environmental and Daily Life Chemistry |
+
+## Detailed topic classification — pending
+
+The table above only groups existing Type IDs under broad Units. It does **not** prove that every Type or question has been classified to the correct syllabus Topic. The earlier conversation indicates that the owner had already explained topic-placement rules, but the exact topic-by-topic decisions are not available in the retrieved context. Therefore:
+
+- Do not claim that topic-wise classification is complete.
+- Do not create, rename, merge, split, or move Types/questions based only on the preliminary table.
+- Before implementation, compare each existing Type and its questions against the exact MPTST 2025 unit/topic syllabus and the owner's previously specified rules.
+- Keep the shared question-bank approach: one question record can be associated with relevant exam/subject/topic/type/source/year/shift metadata and reused in PRE/MAINS/PYQ views; do not duplicate question bodies.
+- The owner retains final say on Type creation/selection and any topic placement that was previously explained.
 
 ## How the dashboard must work
 
