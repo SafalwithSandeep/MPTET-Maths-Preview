@@ -102,3 +102,11 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Updated files: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md; docs/MPTST-2025-MAINS-20-UNIT-MAPPING.md; docs/PRE-MAINS-DASHBOARD-FINAL-STRUCTURE.md; previews/pre-mains-dashboard-preview.html; docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md.
 - Preview is static only and not connected to live routes. No application source, question JSON, Supabase, Cloudflare or live site was changed. Step 2 still needs owner visual review before source implementation on a preview branch.
 - Source qualification: accessible corroborating PDF is hosted in 2025 but its footer names the 2024 rulebook. The exact original owner-supplied MPTST 2025 PDF is not currently retrievable from Library; do not claim the edition identity is fully verified.
+
+
+## Correction — detailed Mains topic classification is NOT complete (2026-12-03)
+- The 29 mains.json Types have only a preliminary broad Unit grouping (C1→U1, C2–C4→U2, C5–C9→U3, C10–C12→U4, C13–C14→U5, C15–C16→U6, C17–C19→U7, C20–C22→U8, C23–C28→U9, C29→U10).
+- This is not a verified topic-wise classification. The user's earlier topic-placement rules and detailed NCERT/topic matching still need to be recovered/checked before calling it final or implementing it.
+- Do not create, rename, merge, split, or move Types/questions on the basis of the preliminary grouping alone. User retains final authority over Type decisions.
+- Canonical doc updated to make this explicit: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md.
+- Shared-bank rule remains: reuse question records with exam/subject/topic/type/source/year/shift mapping; never duplicate question bodies.
