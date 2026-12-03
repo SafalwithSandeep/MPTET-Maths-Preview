@@ -1,0 +1,78 @@
+# Website Improvement Execution Tracker
+
+Date: 2026-12-03
+Repository: SafalwithSandeep/MPTET-Maths-Preview
+Branch: main
+Owner direction: Complete the six pending student-usability/navigation workstreams below. Work one step at a time and record every completed step in GitHub so future sessions/AI can resume without repeating or changing direction.
+
+## Scope — only these six workstreams
+
+1. Final mobile menu design.
+2. Finalize and build separate Varg 2 PRE and Varg 2 MAINS entry dashboards.
+3. Implement the shared Topic → Type → Questions experience by reusing existing question data/functions; do not duplicate question banks.
+4. Implement PYQ dropdown and folder navigation, keeping PYQ Exam Test and Topic-wise PYQ Library distinct.
+5. Design and implement a Notes/PDF library and reader.
+6. Perform a full student usability review and record issues, fixes and verification evidence.
+
+Do not restart unrelated question extraction, PRE/Mains Type classification, bitmap, leaderboard redesign, or Supabase work.
+
+## Binding constraints
+
+- Preserve the existing Home welcome/greeting and quote verbatim.
+- Preserve memo-v3.html byte-for-byte. Never edit, rename, delete, replace, or merge it.
+- Preserve the existing dark theme and blue/orange visual identity.
+- Desktop: horizontal top navigation.
+- Mobile: hamburger menu plus the existing five-item bottom navigation exactly: Home, Test, PYQ EXAM TEST, Revision, Profile.
+- Hamburger menu may contain expandable groups and access to the wider site sections.
+- PRE and MAINS must have separate entry dashboards, but reuse existing Topic → Type → Questions flows and source data.
+- PYQ Exam Test (original HTML papers) and Topic-wise PYQ Library remain separate destinations.
+- Advance Maths PYQ links must reuse the separate PYQ Library data; never duplicate question bodies or records.
+- Current topic-linked text notes are not a standalone PDF library. Design the PDF reader honestly: browser screenshot prevention cannot be guaranteed. Download/print controls can be withheld in the UI, access can be gated, and identity watermarking can be considered, but do not promise impossible protection.
+- No unnecessary Supabase schema/data changes. Prefer existing storage/services if suitable; document any backend requirement before changing it.
+- Work in a separate preview branch for application-source changes. Do not deploy to Cloudflare or modify the live site unless the owner separately approves deployment.
+- One scoped change at a time. After each step: inspect diff, run available checks, update this tracker and AI-HANDOFF, and report exact files/commit/status.
+- Never claim live browser/device QA unless it was actually performed.
+
+## Existing audits and source-of-truth documents
+
+- docs/NAVIGATION-APPROVED-SPEC.md
+- docs/NAVIGATION-IMPLEMENTATION-CHECKLIST.md
+- docs/PRE-MAINS-DASHBOARD-DATA-MAP.md
+- docs/ADVANCE-MATHS-PYQ-LINK-FIX-PLAN.md
+- docs/PRD.md
+- docs/DESIGN.md
+- docs/BUILD-PLAN.md
+- docs/PROJECT-STATUS.md
+- docs/VIBECODING-PROMPT-STATUS.md
+- AI-HANDOFF.md
+
+## Current verified baseline (before this execution)
+
+- Existing bottom navigation has the five required items.
+- Existing top header contains logo/site title, Varg 2 PRE / Varg 2 MAINS / MEMO selector, language toggle and theme toggle.
+- Existing routes/functions include pr, te, pyqtests, pyqall, pyqex, rv, pf, and topic notes route nt.
+- Existing tl(), ls(), and ty() functions provide the reusable topic/type flow.
+- No dedicated PRE and MAINS dashboard routes were verified in the source audit.
+- No standalone Notes/PDF library or protected PDF reader was verified.
+- Existing PYQ Exam Test and Topic-wise PYQ Library are separate routes.
+- Advance Maths mapping audit found topic-keyed mapping entries that may not be attached by the current loader; this is a source-level finding, not yet fixed or browser-verified.
+- Live browser/device usability testing remains unverified.
+
+## Execution sequence and status
+
+| Step | Workstream | Deliverable / acceptance criteria | Status |
+|---:|---|---|---|
+| 1 | Mobile menu final design | Final desktop/mobile menu specification, drawer/submenu behavior, active states, touch/scroll/accessibility rules; retain exact bottom nav | Pending |
+| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | Pending |
+| 3 | Shared Topic → Type → Questions | Reuse current tl/ls/ty data path; no duplicated question records; preserve Practice/Test behavior and existing IDs | Pending |
+| 4 | PYQ dropdown/folders | Clear routes for original exam papers and topic-wise library; preserve exam groups; fix mapped topic linking only after source verification; no duplicate questions | Pending |
+| 5 | Notes/PDF library | Standalone library/reader UX; define access, watermark, download/print handling and honest limitations; no claim of screenshot-proof | Pending |
+| 6 | Student usability review | Desktop/mobile journey checklist, observed issues, evidence, prioritized fixes and regression checklist | Pending |
+
+## Change and completion log
+
+### 2026-12-03 — Tracker created
+- Recorded the owner's six requested workstreams and one-step-at-a-time GitHub documentation requirement.
+- This tracker is documentation only.
+- No application source, question data, Supabase, Cloudflare, or live deployment was changed.
+- Next: complete Step 1 (mobile menu final design) and save its specification before moving to Step 2.
