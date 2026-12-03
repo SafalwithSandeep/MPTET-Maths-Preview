@@ -175,3 +175,29 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - No website source code, UI, Supabase schema/data/security, Cloudflare configuration or deployment changed.
 - This guide describes the observed product baseline and owner-approved decisions; it does not claim that all 20 prompts or all website flows are implemented or E2E verified.
 - Future implementation, verification and documentation updates must be recorded in this project repository following the guide's update routine.
+
+
+## 2026-12-03 — Varg 2 topic mapping decisions saved (planning only)
+
+### Owner-confirmed decisions
+- Quadratic Equations and Arithmetic Progression remain separate topics; do not merge, rename or remove them.
+- Advance Maths topic pages should show a PYQ link only; questions are sourced from the separate PYQ Library to avoid duplicate question copies.
+- Existing Varg 2 Pre syllabus/topics/types/questions are already present and must not be rebuilt.
+- Existing Advance Maths topics remain unchanged.
+- Arithmetic Maths has six main topics: Ratio & Proportion; Simple & Compound Interest; Percentage; Profit & Loss; Time & Distance; Average, Age & Work (Arithmetic).
+- Profit & Loss Type 1–22 all belong under Profit & Loss.
+- Owner will later specify exact topic placement where needed; do not infer assignments.
+
+### Audit notes carried forward
+- Earlier source inspection flagged the `syllabus_row` label for Quadratic Equations and Arithmetic Progression as “क्षेत्रमिति”; exact current source must be re-fetched before any proposed correction.
+- Earlier inspection reported 992 `questions.json` records (466 with `sec: "extra"`, 526 without `sec`). This requires classification review; it does not establish that questions are missing.
+- Earlier inspection reported 158 Profit & Loss records across Type 1–22. Recount from current source before relying on totals.
+
+### Documentation
+- Created [Varg 2 Topic Mapping Review](./VARG2-TOPIC-MAPPING-REVIEW.md) with confirmed decisions, source-inspection notes, pending audit checklist and strict change boundary.
+
+### Change boundary and verification
+- GitHub documentation only.
+- No application source/assets, syllabus/question data, Supabase, Cloudflare settings or deployment changed.
+- No live browser or end-to-end behavior was tested in this step.
+- Next: continue read-only inspection of current topic/type mappings; ask the owner when placement is ambiguous. Save meaningful progress in this review and status log.
