@@ -66,3 +66,12 @@ A search of the currently accessible Library did not surface a PDF clearly named
 - The existing PRE/MAINS HTML preview was previously created and shared, but its MAINS Unit-wise example groupings need correction against the actual 29 source types and the official 20-unit PDF.
 - A requested correction to the local preview file was not completed because Data Analysis was unavailable due to its current usage limit. The interface indicated it may become available in approximately 23 hours 50 minutes; this is only an estimate, not a guarantee.
 - Do not claim the preview was edited. Resume by correcting the preview after Data Analysis is available, using the approved official PDF mapping. Do not modify the live website.
+
+
+## Additional structure recovered from earlier discussion (2026-12-03)
+An earlier conversation summary preserves the overall subject split of the uploaded MPTST 2025 Mains syllabus PDF:
+- Mathematics: Units 1–10
+- Physics: Units 11–15
+- Chemistry: Units 16–20
+
+This establishes the scope: the 29 types in `mains.json` are Mathematics types and should be mapped against **Maths Units 1–10 only**. Units 11–20 belong to Physics/Chemistry and must not be used to force-fit Mathematics types. Exact unit titles, subtopics, and PDF page references were not retained, and the actual PDF was not found in the currently accessible Library search. Detailed mapping remains blocked until the PDF is attached again. Do not guess Maths unit titles.
