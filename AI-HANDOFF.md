@@ -128,3 +128,13 @@ Read `docs/VARG2-TOPIC-MAPPING-REVIEW.md` before continuing this work.
 - Do not call all 22 types “direct NCERT questions”: separate direct NCERT concept overlap, multi-step extension and advanced competitive-exam extension.
 - Official NCERT Class VII/VIII Exemplar references are recorded in the review document.
 - Next: inspect every Profit & Loss question record, including bilingual text, answer and solution, then map the remaining five Arithmetic Maths topics. Documentation-only; no source data edits approved.
+
+
+## Owner-approved Profit & Loss grouping — 2026-12-03
+
+- Owner approved consolidating 22 Profit & Loss display types into **10 groups**, with no group exceeding **25 questions**.
+- Total source questions: **158**; proposed group counts: 16, 14, 11, 13, 18, 22, 17, 11, 16, 20 (maximum 22).
+- Read `docs/VARG2-TOPIC-MAPPING-REVIEW.md` for the exact group names and old-type membership.
+- Keep every question and retain old type IDs internally for traceability.
+- This approval covers documentation/planning only. Do not edit `questions.json`, `syllabus.json`, application code/UI, Supabase, Cloudflare or deploy without a separate explicit approval.
+- Re-fetch source files and recount before implementing.
