@@ -27,3 +27,15 @@ r.
 - All 185 have blank `q` text and image paths. GitHub connector binary-decode failure prevented direct WebP inspection; no question-level mapping was guessed or applied.
 - Owner-directed revised sequence: audit Varg 2 PRE question sets first to establish a consistent NCERT-aligned Topic → Type taxonomy from actual question patterns; then apply the same naming/structure to Mains C1/C2 and remaining types.
 - Preserve all records and existing type IDs. Do not modify source JSON, website, Supabase, Cloudflare, or deployment until questions are visually/readably verified and owner approves.
+
+
+## Varg 2 PRE 2023 Topic → Type audit (2026-12-03)
+- Read-only audit saved at `docs/VARG2-PRE-2023-TOPIC-TYPE-AUDIT.md` (commit `8322bf97df9e93a43d737c916455dea8579323d6`).
+- Sources inspected: `exams.json`, `syllabus.json`, `PYQ-EXAM-TEST/exam-index.json`, and five original Varg 2 PRE 2023 Maths CBT HTML files.
+- Each original CBT HTML contains 150 questions with 120 Maths questions; across five shifts this is 600 Maths question slots.
+- `exams.json` contains 598 PRE 2023 records: 08 May Shift 1 = 120; 08 May Shift 2 = 118; 09 May Shift 1 = 120; 09 May Shift 2 = 120; 10 May Shift 1 = 120. Reconcile the two missing catalogue records in 08 May Shift 2 before any data edits.
+- Existing `exams.json` PRE 2023 has 20 topic labels. Counts and mapping to current PRE sections are documented in the audit.
+- Proposed shared taxonomy convention: Topic = coherent syllabus/chapter concept; Type = repeatable question pattern/method. Each question maps to one primary Topic and one Type; pair Hindi/English labels.
+- Existing topic labels are only an initial grouping; no claim that all 598 have verified Type-level classification. Continue question-by-question review before assigning final Types.
+- Next: audit PRE topic examples/types, reconcile shift discrepancy, compare PRE 2018 groupings, then freeze common Topic → Type format. Apply that validated format to Mains later.
+- Documentation only. No question JSON, syllabus, HTML, app code, database, Cloudflare or deployment changes.
