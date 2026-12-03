@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safal with Sandeep — PRE & MAINS Dashboard Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e31;--panel2:#17263c;--line:#263a55;--text:#f4f7fb;--muted:#a8b7ca;--blue:#2788e8;--orange:#f39a35;--green:#47c79a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;background:#0b1220ed;border-bottom:1px solid var(--line);padding:14px 4vw;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:2}
+.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--orange)}nav{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:inherit;border:1px solid var(--line);background:#142238;padding:9px 15px;border-radius:10px;cursor:pointer}button.active{background:var(--blue);border-color:var(--blue);font-weight:700}
+main{max-width:1120px;margin:28px auto;padding:0 20px 48px}.eyebrow{color:var(--orange);font-weight:700;letter-spacing:1.3px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,38px);margin:7px 0 4px}.sub{color:var(--muted);margin:0 0 22px}.switch{display:flex;gap:10px;margin:20px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 28px}.stat,.card,.panel{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px}.stat{padding:15px}.stat strong{display:block;font-size:24px;color:#fff}.stat small{color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:20px;margin:0}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{padding:16px;min-height:112px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:.15s}.card:hover{border-color:var(--blue);transform:translateY(-1px)}.card b{font-size:16px}.card small{color:var(--muted)}.pill{display:inline-flex;align-self:flex-start;background:#18375a;color:#9ed0ff;border-radius:20px;padding:3px 9px;font-size:11px}.orange{background:#49301c;color:#ffc27d}.panel{padding:17px;margin-top:22px}.panel h3{margin:0 0 8px}.panel p{margin:0;color:var(--muted)}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:16px 4vw;color:var(--muted);text-align:center;font-size:12px}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px;min-height:108px}main{margin-top:20px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Safal <span>with Sandeep</span> <small style="color:#91a4bd;font-weight:500">· Preview</small></div>
+<nav><button class="active" id="preTab" onclick="show('pre')">Varg 2 PRE</button><button id="mainsTab" onclick="show('mains')">Varg 2 MAINS</button></nav></header>
+<main>
+<section id="pre">
+<div class="eyebrow">Student Dashboard</div><h1>Varg 2 PRE</h1><p class="sub">अपना विषय चुनें और Topic → Type → Questions के क्रम में तैयारी शुरू करें।</p>
+<div class="stats"><div class="stat"><strong>12</strong><small>मुख्य Syllabus Sections</small></div><div class="stat"><strong>120</strong><small>मौजूदा Types · स्रोत ऑडिट</small></div><div class="stat"><strong>Live</strong><small>Question count डेटा लोड होने पर</small></div></div>
+<div class="section-head"><h2>मुख्य विषय</h2><small>मौजूदा Syllabus के अनुसार</small></div>
+<div class="grid">
+<button class="card"><span class="pill">Section 01</span><b>संख्या पद्धति</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 02</span><b>बीजगणित</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 03</span><b>ज्यामिति</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 04</span><b>क्षेत्रोमिति / त्रिकोणमिति</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 05</span><b>रचनाएँ</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 06</span><b>क्षेत्रमिति</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 07</span><b>द्विघात समीकरण</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 08</span><b>समांतर श्रेणियाँ</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 09</span><b>सांख्यिकी</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 10</span><b>मापन</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill">Section 11</span><b>गणित शिक्षाशास्त्र</b><small>Topic और Types खोलें →</small></button>
+<button class="card"><span class="pill orange">Section 12</span><b>Arithmetic Maths</b><small>6 मौजूदा मुख्य Topics →</small></button>
+</div>
+<div class="panel"><h3>अलग अभ्यास सामग्री</h3><p>Extra Practice और PYQ Exam Test को मुख्य Syllabus से अलग रखा जाएगा, ताकि विद्यार्थी दोनों में भ्रमित न हों। यह केवल Dashboard preview है।</p></div>
+</section>
+<section id="mains" class="hidden">
+<div class="eyebrow">Student Dashboard</div><h1>Varg 2 MAINS</h1><p class="sub">Mains Syllabus और Probability अभ्यास अलग-अलग रखें। पुराने पेपर भी अलग Library से खोलें।</p>
+<div class="stats"><div class="stat"><strong>29</strong><small>Mains Syllabus Types</small></div><div class="stat"><strong>9</strong><small>Probability Types</small></div><div class="stat"><strong>Live</strong><small>Question count डेटा लोड होने पर</small></div></div>
+<div class="section-head"><h2>मुख्य Mains Syllabus</h2><small>मौजूदा mains.json</small></div>
+<div class="grid"><button class="card"><span class="pill">Syllabus</span><b>Mathematics Mains</b><small>29 मौजूदा Types · आगे Topic → Type → Questions</small></button></div>
+<div class="section-head"><h2>अलग अभ्यास समूह</h2><small>मुख्य Syllabus में Merge नहीं होगा</small></div>
+<div class="grid">
+<button class="card"><span class="pill orange">Probability</span><b>Probability Practice</b><small>9 मौजूदा Types · अलग समूह</small></button>
+<button class="card"><span class="pill">Previous Papers</span><b>MPESB Varg 2 Mains 2025</b><small>अलग PYQ / Exam Library · 32 Types के source set</small></button>
+</div>
+<div class="panel"><h3>स्पष्ट अंतर</h3><p>29-type Mains Syllabus, Probability अभ्यास और 2025 के पुराने पेपर तीन अलग प्रवेश होंगे। एक के प्रश्न दूसरे में कॉपी या Merge नहीं होंगे।</p></div>
+</section>
+<p class="note">यह static design preview है, live website नहीं। वास्तविक question counts सभी स्रोत load होने के बाद runtime पर दिखेंगे। किसी card का live route अभी जोड़ा नहीं गया है।</p>
+</main><footer>Safal with Sandeep · Dashboard concept preview · Existing dark blue/orange visual identity</footer>
+<script>function show(which){document.getElementById('pre').classList.toggle('hidden',which!=='pre');document.getElementById('mains').classList.toggle('hidden',which!=='mains');document.getElementById('preTab').classList.toggle('active',which==='pre');document.getElementById('mainsTab').classList.toggle('active',which==='mains');}</script>
+</body></html>
