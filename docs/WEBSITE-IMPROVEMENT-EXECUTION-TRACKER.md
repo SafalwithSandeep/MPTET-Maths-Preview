@@ -63,7 +63,7 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 | Step | Workstream | Deliverable / acceptance criteria | Status |
 |---:|---|---|---|
 | 1 | Mobile menu final design | Final desktop/mobile menu specification, drawer/submenu behavior, active states, touch/scroll/accessibility rules; retain exact bottom nav | **Design complete** — source preview/implementation and responsive QA pending |
-| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | **Structure + static HTML preview complete** — owner visual review/source implementation/QA pending |
+| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | **Corrected 20-unit structure + static HTML preview complete** — owner visual review/source implementation/QA pending |
 | 3 | Shared Topic → Type → Questions | Reuse current tl/ls/ty data path; no duplicated question records; preserve Practice/Test behavior and existing IDs | Pending |
 | 4 | PYQ dropdown/folders | Clear routes for original exam papers and topic-wise library; preserve exam groups; fix mapped topic linking only after source verification; no duplicate questions | Pending |
 | 5 | Notes/PDF library | Standalone library/reader UX; define access, watermark, download/print handling and honest limitations; no claim of screenshot-proof | Pending |
@@ -98,3 +98,15 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - It is a standalone static mockup; cards are not connected to live app routes and counts are illustrative/source-audit labels, not runtime values.
 - No app source, question data, Supabase, Cloudflare or live deployment changed.
 - Next: owner reviews the visual preview. After approval, Step 2 source implementation can be planned separately on a preview branch.
+
+
+### 2026-12-03 — MPTST 2025 full 20-unit MAINS correction
+- Owner clarified that the Mains dashboard must follow the syllabus previously discussed: Mathematics Units 1–10, Physics Units 11–15, Chemistry Units 16–20.
+- Corrected the earlier preview mistake: MAINS is no longer represented as one Maths syllabus card plus separate top-level Probability and past-paper cards.
+- Added canonical source document: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md. It records all 20 unit headings, the 29 existing Maths type IDs mapped only to Maths Units 1–10, the Subject → Unit → Topic → Type → Questions click-flow, and the role of Practice/Test/Notes/topic-PYQ.
+- Updated docs/MPTST-2025-MAINS-20-UNIT-MAPPING.md to point to the corrected canonical structure.
+- Updated docs/PRE-MAINS-DASHBOARD-FINAL-STRUCTURE.md so the MAINS dashboard uses all 20 units.
+- Updated previews/pre-mains-dashboard-preview.html to show Mathematics 1–10, Physics 11–15 and Chemistry 16–20. Probability is shown within Maths Unit 8; v2m.json original papers remain outside the syllabus in PYQ navigation.
+- Source qualification: the publicly accessible corroborating PDF has a 2024 rulebook footer although hosted in 2025. The original owner-supplied PDF's exact identity is not independently confirmed in the current Library, so this qualification is explicitly documented rather than claiming a verified 2025 edition.
+- The preview is static and not wired to application routes. No application source, question JSON, Supabase, Cloudflare, or live deployment was changed.
+- Step 2 remains awaiting owner visual review; source implementation and responsive QA are pending.
