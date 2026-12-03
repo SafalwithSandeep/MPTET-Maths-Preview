@@ -181,3 +181,10 @@ Important workflow:
 - A Library search did not locate the PDF under MPTST 2025 / Varg 2 Mains syllabus terms. It may have been uploaded in a different conversation or indexed under another title. If still unavailable next session, ask owner to attach it again; do not invent the 20 units.
 - The local PRE/MAINS HTML preview was **not** updated on 2026-12-03 because Data Analysis was unavailable due to its usage limit. The UI estimated approximately 23 hours 50 minutes until availability may return; this is not guaranteed. Resume preview correction only when available and use the official PDF mapping. Do not claim the file was edited.
 - User plans to resume from tomorrow; no automatic continuation or notification is scheduled.
+
+
+## MPTST 2025 PDF structure clarification (2026-12-03)
+- Prior conversation context confirms the uploaded 20-unit MPTST 2025 Mains syllabus was divided as: Mathematics Units 1–10, Physics Units 11–15, Chemistry Units 16–20.
+- The 29 types in `mains.json` are Maths; map them only to Maths Units 1–10. Do not map Maths types to Physics/Chemistry Units 11–20.
+- Exact unit titles/subtopics/page references were not preserved, and the PDF was not found in current Library search. Ask owner to attach the PDF again before detailed mapping; do not invent unit titles.
+- Details are recorded in `docs/MPTST-2025-MAINS-20-UNIT-MAPPING.md`.
