@@ -49,3 +49,19 @@ r.
 - Candidate Type patterns documented for Polynomials, Algebraic Identities & Factorisation, Quadratic Equations, and Linear Equations. They are proposals derived from readable solutions, not final classifications/counts.
 - Next: establish a reliable HTML-question ↔ catalogue-image-ID join; then classify one Topic at a time and compare PRE 2018 before freezing the common taxonomy.
 - Documentation only; no source question data, site, database or deployment changed.
+
+
+## PRE 2023 — Type-wise question bank storage plan (2026-12-03)
+- Owner approved keeping the full Topic → Type → Questions work in GitHub so it can be found together later and handed off to another AI.
+- First dataset: all five original Varg 2 PRE 2023 Maths CBT HTML shifts (600 Maths slots).
+- Each source question has a stable original CBT code in the HTML, e.g. `Q.14 · MATH · 2703324`, plus question HTML, answer index and solution HTML. Use this original source code together with the exact source HTML path as the primary identity for Type-wise records.
+- Do not assume CBT question order maps to `exams.json` IDs (`m23-...`). The catalogue is grouped by topic and the Shift 2 catalogue count is 118 while the original CBT contains 120 Maths slots. Link a catalogue ID only when verified from actual content/image; never infer by sequence.
+- Planned single organized GitHub structure:
+  - `docs/VARG2-PRE-2023-TOPIC-TYPE-AUDIT.md` — source/count/topic audit.
+  - `docs/VARG2-PRE-2023-CANDIDATE-TYPE-PATTERNS.md` — candidate Type patterns and examples.
+  - `docs/VARG2-PRE-2023-TYPEWISE-QUESTION-BANK.md` — master index, Topic → Type taxonomy, review status and links to per-topic records.
+  - `data/pyq/varg2-pre-2023/` — final machine-readable Topic/Type question records, organized by Topic (after verification).
+- Final Type-wise record should preserve: exam, date, shift, source HTML path, original question code, question HTML/text (including image-backed content where feasible), options, correct answer, solution HTML/text, final Hindi/English Topic and Type labels, and verification status. Keep the original CBT HTML unchanged.
+- Review and classify one Topic at a time. Only verified questions receive final Type assignments; uncertain/image-dependent items stay marked pending rather than being guessed.
+- After PRE taxonomy is stable, apply the same format to Mains. Preserve source IDs and avoid duplicate copies.
+- No website, app, `exams.json`, CBT HTML, Supabase, Cloudflare, or deployment changes are authorized by this documentation plan.
