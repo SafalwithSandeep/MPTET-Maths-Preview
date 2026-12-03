@@ -62,7 +62,7 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 
 | Step | Workstream | Deliverable / acceptance criteria | Status |
 |---:|---|---|---|
-| 1 | Mobile menu final design | Final desktop/mobile menu specification, drawer/submenu behavior, active states, touch/scroll/accessibility rules; retain exact bottom nav | Pending |
+| 1 | Mobile menu final design | Final desktop/mobile menu specification, drawer/submenu behavior, active states, touch/scroll/accessibility rules; retain exact bottom nav | **Design complete** — source preview/implementation and responsive QA pending |
 | 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | Pending |
 | 3 | Shared Topic → Type → Questions | Reuse current tl/ls/ty data path; no duplicated question records; preserve Practice/Test behavior and existing IDs | Pending |
 | 4 | PYQ dropdown/folders | Clear routes for original exam papers and topic-wise library; preserve exam groups; fix mapped topic linking only after source verification; no duplicate questions | Pending |
@@ -75,4 +75,11 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Recorded the owner's six requested workstreams and one-step-at-a-time GitHub documentation requirement.
 - This tracker is documentation only.
 - No application source, question data, Supabase, Cloudflare, or live deployment was changed.
-- Next: complete Step 1 (mobile menu final design) and save its specification before moving to Step 2.
+- Step 1 design saved: docs/MOBILE-MENU-FINAL-DESIGN.md (commit ea6e24d517e3930a1689af71688e286d6dc623ee). The desktop/mobile menu structure, dropdown groups, drawer behavior, accessibility and acceptance checklist are recorded.
+- No application source or live site was changed. Next: Step 2 — finalize the PRE/MAINS dashboard page structure and data entry flow.
+
+
+### 2026-12-03 — Step 1 design completed
+- Added docs/MOBILE-MENU-FINAL-DESIGN.md.
+- Finalized desktop horizontal menu and mobile hamburger drawer while preserving the exact five-item bottom navigation.
+- Source implementation and responsive browser/device QA remain pending; this is not marked as implemented.
