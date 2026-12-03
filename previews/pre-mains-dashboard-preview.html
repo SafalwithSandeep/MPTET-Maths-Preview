@@ -1,60 +1,45 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Safal with Sandeep — PRE & MAINS Dashboard Preview</title>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safal with Sandeep — Varg 2 PRE & MPTST 2025 MAINS Preview</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121e31;--panel2:#17263c;--line:#263a55;--text:#f4f7fb;--muted:#a8b7ca;--blue:#2788e8;--orange:#f39a35;--green:#47c79a}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 header{position:sticky;top:0;background:#0b1220ed;border-bottom:1px solid var(--line);padding:14px 4vw;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:2}
-.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--orange)}nav{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:inherit;border:1px solid var(--line);background:#142238;padding:9px 15px;border-radius:10px;cursor:pointer}button.active{background:var(--blue);border-color:var(--blue);font-weight:700}
-main{max-width:1120px;margin:28px auto;padding:0 20px 48px}.eyebrow{color:var(--orange);font-weight:700;letter-spacing:1.3px;font-size:12px;text-transform:uppercase}
-h1{font-size:clamp(27px,4vw,38px);margin:7px 0 4px}.sub{color:var(--muted);margin:0 0 22px}.switch{display:flex;gap:10px;margin:20px 0}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 28px}.stat,.card,.panel{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px}.stat{padding:15px}.stat strong{display:block;font-size:24px;color:#fff}.stat small{color:var(--muted)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:20px;margin:0}.section-head small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{padding:16px;min-height:112px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:.15s}.card:hover{border-color:var(--blue);transform:translateY(-1px)}.card b{font-size:16px}.card small{color:var(--muted)}.pill{display:inline-flex;align-self:flex-start;background:#18375a;color:#9ed0ff;border-radius:20px;padding:3px 9px;font-size:11px}.orange{background:#49301c;color:#ffc27d}.panel{padding:17px;margin-top:22px}.panel h3{margin:0 0 8px}.panel p{margin:0;color:var(--muted)}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:18px}
+.brand{font-weight:800}.brand span{color:var(--orange)}nav,.tabs{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:inherit;border:1px solid var(--line);background:#142238;padding:9px 14px;border-radius:10px;cursor:pointer}button.active{background:var(--blue);border-color:var(--blue);font-weight:700}
+main{max-width:1160px;margin:26px auto;padding:0 20px 60px}.eyebrow{color:var(--orange);font-weight:700;letter-spacing:1.2px;font-size:12px;text-transform:uppercase}h1{font-size:clamp(27px,4vw,38px);margin:7px 0 4px}.sub{color:var(--muted);margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 25px}.stat,.card,.panel{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px}.stat{padding:14px}.stat strong{display:block;font-size:23px}.stat small,.muted{color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px}.section-head h2{font-size:20px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{padding:15px;text-align:left;display:flex;flex-direction:column;gap:7px;min-height:130px}.card:hover{border-color:var(--blue)}.card b{font-size:16px}.pill{display:inline-flex;align-self:flex-start;background:#18375a;color:#9ed0ff;border-radius:20px;padding:3px 9px;font-size:11px}.pill.orange{background:#49301c;color:#ffc27d}.types{font-size:12px;color:#b9c8db;line-height:1.45}.panel{padding:16px;margin-top:22px}.panel h3{margin:0 0 7px}.panel p{margin:0;color:var(--muted)}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:18px}
 footer{border-top:1px solid var(--line);padding:16px 4vw;color:var(--muted);text-align:center;font-size:12px}
-@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px;min-height:108px}main{margin-top:20px}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:21px}}
-</style>
-</head>
-<body>
-<header><div class="brand">Safal <span>with Sandeep</span> <small style="color:#91a4bd;font-weight:500">· Preview</small></div>
-<nav><button class="active" id="preTab" onclick="show('pre')">Varg 2 PRE</button><button id="mainsTab" onclick="show('mains')">Varg 2 MAINS</button></nav></header>
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}main{margin-top:18px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{min-height:110px}}
+</style></head><body>
+<header><div class="brand">Safal <span>with Sandeep</span> <small class="muted">· Preview</small></div><nav><button id="preTab" class="active" onclick="show('pre')">Varg 2 PRE</button><button id="mainsTab" onclick="show('mains')">MPTST 2025 MAINS</button></nav></header>
 <main>
-<section id="pre">
-<div class="eyebrow">Student Dashboard</div><h1>Varg 2 PRE</h1><p class="sub">अपना विषय चुनें और Topic → Type → Questions के क्रम में तैयारी शुरू करें।</p>
-<div class="stats"><div class="stat"><strong>12</strong><small>मुख्य Syllabus Sections</small></div><div class="stat"><strong>120</strong><small>मौजूदा Types · स्रोत ऑडिट</small></div><div class="stat"><strong>Live</strong><small>Question count डेटा लोड होने पर</small></div></div>
-<div class="section-head"><h2>मुख्य विषय</h2><small>मौजूदा Syllabus के अनुसार</small></div>
+<section id="pre"><div class="eyebrow">Student Dashboard</div><h1>Varg 2 PRE</h1><p class="sub">अपना विषय चुनें और Topic → Type → Questions के क्रम में तैयारी शुरू करें।</p>
+<div class="stats"><div class="stat"><strong>12</strong><small>मुख्य Syllabus Sections</small></div><div class="stat"><strong>120</strong><small>मौजूदा Types · स्रोत ऑडिट</small></div><div class="stat"><strong>Live</strong><small>लोड होने के बाद वास्तविक प्रश्न संख्या</small></div></div>
+<div class="section-head"><h2>मुख्य विषय</h2><small class="muted">मौजूदा PRE Syllabus</small></div>
 <div class="grid">
-<button class="card"><span class="pill">Section 01</span><b>संख्या पद्धति</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 02</span><b>बीजगणित</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 03</span><b>ज्यामिति</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 04</span><b>क्षेत्रोमिति / त्रिकोणमिति</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 05</span><b>रचनाएँ</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 06</span><b>क्षेत्रमिति</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 07</span><b>द्विघात समीकरण</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 08</span><b>समांतर श्रेणियाँ</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 09</span><b>सांख्यिकी</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 10</span><b>मापन</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill">Section 11</span><b>गणित शिक्षाशास्त्र</b><small>Topic और Types खोलें →</small></button>
-<button class="card"><span class="pill orange">Section 12</span><b>Arithmetic Maths</b><small>6 मौजूदा मुख्य Topics →</small></button>
-</div>
-<div class="panel"><h3>अलग अभ्यास सामग्री</h3><p>Extra Practice और PYQ Exam Test को मुख्य Syllabus से अलग रखा जाएगा, ताकि विद्यार्थी दोनों में भ्रमित न हों। यह केवल Dashboard preview है।</p></div>
+<div class="card"><span class="pill">Section 01</span><b>संख्या पद्धति</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 02</span><b>बीजगणित</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 03</span><b>ज्यामिति</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 04</span><b>क्षेत्रोमिति / त्रिकोणमिति</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 05</span><b>रचनाएँ</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 06</span><b>क्षेत्रमिति</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 07</span><b>द्विघात समीकरण</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 08</span><b>समांतर श्रेणियाँ</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 09</span><b>सांख्यिकी</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 10</span><b>मापन</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 11</span><b>गणित शिक्षाशास्त्र</b><small class="muted">Topic → Type → Questions</small></div><div class="card"><span class="pill">Section 12</span><b>Arithmetic Maths</b><small class="muted">Topic → Type → Questions</small></div>
+</div></section>
+<section id="mains" class="hidden"><div class="eyebrow">MPTST 2025 · Full Syllabus</div><h1>Varg 2 MAINS</h1><p class="sub">पहले Subject चुनें → फिर Unit → Topic → Type → Questions। कुल 20 Units तीन Subjects में व्यवस्थित हैं।</p>
+<div class="stats"><div class="stat"><strong>10</strong><small>Mathematics Units · 1–10</small></div><div class="stat"><strong>5</strong><small>Physics Units · 11–15</small></div><div class="stat"><strong>5</strong><small>Chemistry Units · 16–20</small></div></div>
+<div class="tabs"><button id="mathTab" class="active" onclick="subject('math')">Mathematics · 1–10</button><button id="physicsTab" onclick="subject('physics')">Physics · 11–15</button><button id="chemTab" onclick="subject('chem')">Chemistry · 16–20</button></div>
+<section id="math"><div class="section-head"><h2>Mathematics — Units 1–10</h2><small class="muted">29 existing Mains Types mapped here</small></div><div class="grid">
+<div class="card"><span class="pill">Unit 1</span><b>Number Systems / Real Numbers</b><div class="types">mn-C1 · Number Systems</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 2</span><b>Polynomials, Linear Equations, Quadratic Equations</b><div class="types">mn-C2 · Polynomials; mn-C3 · Linear Equations; mn-C4 · Quadratic Equations</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 3</span><b>Lines & Angles, Triangles, Quadrilaterals, Areas, Circles</b><div class="types">mn-C5 to mn-C9 · 5 existing Types</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 4</span><b>Heron's Formula, Areas Related to Circles, Surface Areas & Volumes</b><div class="types">mn-C10 to mn-C12 · 3 existing Types</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 5</span><b>Trigonometry & Inverse Trigonometric Functions</b><div class="types">mn-C13 · Introduction to Trigonometry; mn-C14 · Inverse Trigonometric Functions</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 6</span><b>Complex Numbers, Quadratic Equations, Sequences & Series</b><div class="types">mn-C15 · Complex Numbers; mn-C16 · Sequences and Series</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 7</span><b>Coordinate Geometry (2D & 3D), Vector Algebra</b><div class="types">mn-C17 · 2D; mn-C18 · 3D; mn-C19 · Vector Algebra</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 8</span><b>Statistics & Probability</b><div class="types">mn-C20 · Statistics; mn-C21 · Measures of Dispersion; mn-C22 · Probability. pbq.json practice may be linked here.</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 9</span><b>Limits, Derivatives, Continuity, Integrals, Differential Equations</b><div class="types">mn-C23 to mn-C28 · 6 existing Types</div><small class="muted">Open Unit → Topics → Types → Questions</small></div><div class="card"><span class="pill">Unit 10</span><b>Vector Analysis and Geometry</b><div class="types">mn-C29 · Vector Analysis and Geometry</div><small class="muted">Open Unit → Topics → Types → Questions</small></div>
+</div></section>
+<section id="physics" class="hidden"><div class="section-head"><h2>Physics — Units 11–15</h2><small class="muted">Syllabus units; content availability must be verified</small></div><div class="grid">
+<div class="card"><span class="pill">Unit 11</span><b>Force and Mechanics</b><small class="muted">Unit → Topics → available resources</small></div><div class="card"><span class="pill">Unit 12</span><b>Properties of Matter</b><small class="muted">Unit → Topics → available resources</small></div><div class="card"><span class="pill">Unit 13</span><b>Magnetism and Electricity</b><small class="muted">Unit → Topics → available resources</small></div><div class="card"><span class="pill">Unit 14</span><b>Optics and Sound</b><small class="muted">Unit → Topics → available resources</small></div><div class="card"><span class="pill">Unit 15</span><b>Dual Nature of Light and Electronics</b><small class="muted">Unit → Topics → available resources</small></div>
+</div></section>
+<section id="chem" class="hidden"><div class="section-head"><h2>Chemistry — Units 16–20</h2><small class="muted">Syllabus units; content availability must be verified</small></div><div class="grid">
+<div class="card"><span class="pill">Unit 16</span><b>States of Matter and Chemical Kinetics / Thermodynamics</b><small class="muted">Unit → Topics → available resources</small></div><div class="card"><span class="pill">Unit 17</span><b>Periodicity, Classification of Elements, Chemical Bonding, Molecular Structure</b><small class="muted">Unit → Topics → available resources</small></div><div class="card"><span class="pill">Unit 18</span><b>Solutions and Equilibrium</b><small class="muted">Unit → Topics → available resources</small></div><div class="card"><span class="pill">Unit 19</span><b>Organic Chemistry</b><small class="muted">Unit → Topics → available resources</small></div><div class="card"><span class="pill">Unit 20</span><b>Environmental and Daily Life Chemistry</b><small class="muted">Unit → Topics → available resources</small></div>
+</div></section>
+<div class="panel"><h3>Unit के अंदर Student Flow</h3><p><b>Subject → Unit → Topic → Type → Questions</b><br>Topic के स्तर पर उपलब्धता के अनुसार Practice, Test, Notes और Topic PYQ के links मिलेंगे। कोई resource उपलब्ध न हो तो स्पष्ट रूप से बताया जाएगा।</p></div>
+<div class="panel"><h3>अलग PYQ / Original Paper Section</h3><p>MPESB Varg 2 Mains 2025 original papers अलग PYQ Exam Test destination में रहेंगे। Topic-wise PYQ Library भी अलग रहेगी। ये 20 syllabus units का हिस्सा नहीं हैं।</p></div>
 </section>
-<section id="mains" class="hidden">
-<div class="eyebrow">Student Dashboard</div><h1>Varg 2 MAINS</h1><p class="sub">Mains Syllabus और Probability अभ्यास अलग-अलग रखें। पुराने पेपर भी अलग Library से खोलें।</p>
-<div class="stats"><div class="stat"><strong>29</strong><small>Mains Syllabus Types</small></div><div class="stat"><strong>9</strong><small>Probability Types</small></div><div class="stat"><strong>Live</strong><small>Question count डेटा लोड होने पर</small></div></div>
-<div class="section-head"><h2>मुख्य Mains Syllabus</h2><small>मौजूदा mains.json</small></div>
-<div class="grid"><button class="card"><span class="pill">Syllabus</span><b>Mathematics Mains</b><small>29 मौजूदा Types · आगे Topic → Type → Questions</small></button></div>
-<div class="section-head"><h2>अलग अभ्यास समूह</h2><small>मुख्य Syllabus में Merge नहीं होगा</small></div>
-<div class="grid">
-<button class="card"><span class="pill orange">Probability</span><b>Probability Practice</b><small>9 मौजूदा Types · अलग समूह</small></button>
-<button class="card"><span class="pill">Previous Papers</span><b>MPESB Varg 2 Mains 2025</b><small>अलग PYQ / Exam Library · 32 Types के source set</small></button>
-</div>
-<div class="panel"><h3>स्पष्ट अंतर</h3><p>29-type Mains Syllabus, Probability अभ्यास और 2025 के पुराने पेपर तीन अलग प्रवेश होंगे। एक के प्रश्न दूसरे में कॉपी या Merge नहीं होंगे।</p></div>
-</section>
-<p class="note">यह static design preview है, live website नहीं। वास्तविक question counts सभी स्रोत load होने के बाद runtime पर दिखेंगे। किसी card का live route अभी जोड़ा नहीं गया है।</p>
-</main><footer>Safal with Sandeep · Dashboard concept preview · Existing dark blue/orange visual identity</footer>
-<script>function show(which){document.getElementById('pre').classList.toggle('hidden',which!=='pre');document.getElementById('mains').classList.toggle('hidden',which!=='mains');document.getElementById('preTab').classList.toggle('active',which==='pre');document.getElementById('mainsTab').classList.toggle('active',which==='mains');}</script>
-</body></html>
+<p class="note">यह static design preview है, live website नहीं। Cards अभी live routes से जुड़े नहीं हैं। 29 Maths Types केवल Units 1–10 में दर्शाए गए हैं। Physics/Chemistry की resource availability वास्तविक data जाँच के बाद ही दिखाई जाएगी।</p>
+</main><footer>Safal with Sandeep · 20-unit dashboard preview · Existing dark navy / blue / orange identity</footer>
+<script>
+function show(which){document.getElementById('pre').classList.toggle('hidden',which!=='pre');document.getElementById('mains').classList.toggle('hidden',which!=='mains');document.getElementById('preTab').classList.toggle('active',which==='pre');document.getElementById('mainsTab').classList.toggle('active',which==='mains')}
+function subject(which){['math','physics','chem'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==which));[['mathTab','math'],['physicsTab','physics'],['chemTab','chem']].forEach(([id,x])=>document.getElementById(id).classList.toggle('active',x===which))}
+</script></body></html>
