@@ -58,3 +58,50 @@ Until the owner explicitly approves implementation:
 - No Supabase SQL, table, policy, storage, or student-data changes.
 - No Cloudflare configuration or deployment.
 - Documentation may be updated to preserve confirmed decisions and audit progress.
+
+
+## NCERT alignment audit — 2026-12-03 (read-only)
+
+### Current repository evidence
+- Re-fetched current `syllabus.json` (blob SHA `bfbb41195384250fa9d33a7f17838f0d57333a02`), `questions.json` (SHA `f24d3575cc4a42804bd1ddc38aadce0614508f6f`), `ncert.json` (SHA `31c7775418dd8e91b3d03cc6e930f653cfeb1cd3`) and `mapped.json` (SHA `812cee18b540c5298d3178e8a34158f708ea6f30`).
+- Current `ncert.json` contains 606 question records across seven sections: Varg2 s01=101, s02=133, s03=56, s04=78, s07=31, s08=140, s09=67.
+- **No NCERT question section exists for Arithmetic Maths (varg2-s12) or any of its six main topic IDs** (`varg2-s12-t01` through `t06`).
+- Current `questions.json` has no records directly tagged with those six main topic IDs. Profit & Loss subtypes `pl-01` through `pl-22` have 158 records total, distributed as follows:
+  `3,4,9,6,8,2,3,6,2,13,5,5,6,12,13,11,1,16,3,10,9,11`.
+- These are source counts only. They do not establish NCERT alignment or question quality.
+
+### NCERT curriculum evidence used for concept mapping
+Official NCERT references checked:
+- Class VII Mathematics Exemplar, Unit 7 “Comparing Quantities”: includes profit/loss percentage, partial sale of goods, interest, percentage and discount examples: https://www.ncert.nic.in/pdf/publication/exemplarproblem/classVII/Mathematics/gemp107.pdf
+- Class VIII Mathematics Exemplar, Unit 9 “Comparing Quantities”: includes successive discounts, compound interest and mixed profit/loss examples: https://www.ncert.nic.in/pdf/publication/exemplarproblem/classVIII/mathematics%28hindi%29/hhep209.pdf
+- Class VIII Mathematics Exemplar, Unit 10 “Direct and Inverse Proportion”: includes speed/distance, men-work inverse proportion, simple interest proportion and unit-rate applications: https://www.ncert.nic.in/pdf/publication/exemplarproblem/classVIII/mathematics/heep210.pdf
+- NCERT Class VIII rationalised-content booklet lists “Comparing Quantities” subtopics including increase/decrease percent, buying/selling, CP/SP, profit/loss and compounded rate: https://www.ncert.nic.in/pdf/BookletClass8.pdf
+- NCERT official exemplar index lists Ratio & Proportion and Comparing Quantities units: https://ncert.nic.in/exemplar-problems.php
+
+### Provisional topic-wise alignment (concept mapping, not certification)
+| Arithmetic main topic / subtype | NCERT concept connection | Provisional status |
+|---|---|---|
+| Ratio & Proportion | Ratio, proportion, unitary method; Class VIII proportional reasoning | Direct NCERT foundation |
+| Simple & Compound Interest | Class VII Comparing Quantities includes interest; Class VIII includes compounded rate / compound interest | Direct NCERT foundation |
+| Percentage | Class VII/VIII Comparing Quantities: percent increase/decrease | Direct NCERT foundation |
+| Profit & Loss | Class VII/VIII Comparing Quantities: CP, SP, profit/loss, discount | Direct NCERT foundation |
+| Time & Distance | Class VIII Direct & Inverse Proportion includes speed and distance-time relationships | Direct concept connection |
+| Average, Age & Work | Work/person-days connects to inverse proportion; age word problems connect to linear equations; average connects to data handling/mean | Mixed: split concepts and verify chapter/class per question |
+
+### Profit & Loss Type 1–22 — provisional NCERT fit
+This classification compares the type title and a sample record from the current repository with NCERT exemplar concepts. It is not a question-by-question correctness audit.
+
+- **Strong/direct concept overlap:** Type 1 (CP/SP/profit-loss basics), Type 2 (profit/loss percent), Type 15 (discount + profit), Type 18 (successive discounts).
+- **Related NCERT concept but competitive-exam extension / multi-step:** Type 3 (CP/SP ratio), Type 5 (partial quantity sale), Type 6 (buy/sell rate and unitary method), Type 7 (equal quantities at different rates), Type 10 (combined articles/overall profit), Type 14 (items per rupee), Type 16 (markup then discount), Type 19 (free-article offers), Type 20 (partial loss and remaining quantity).
+- **Advanced extension; not established as a direct NCERT exemplar pattern from the sources checked:** Type 4 (multiple linked conditions), Type 8 (gain/loss difference), Type 9 (changed CP and SP conditions), Type 11 (two items at same SP with opposite profit/loss), Type 12 (simultaneous equations in purchase-cost context), Type 13 (chain transactions), Type 17 (extra cost/discount scenario), Type 21 (adulteration), Type 22 (false weight with discount).
+- **Important:** “Advanced extension” does not mean remove these types. They remain under Profit & Loss as the owner explicitly directed. Label them as competitive-exam/advanced practice rather than claiming every type is directly NCERT-based.
+- Type 12's sample question is primarily a pair of linear equations involving books and pens, not a conventional profit/loss question. Keep it under Profit & Loss per owner instruction, but flag its underlying concept as algebraic equations for later owner review.
+
+### Audit limits / next checks
+- The above is a concept-level comparison based on official NCERT exemplar examples and a sample question per subtype. It does not yet validate all 158 individual Profit & Loss records, solutions, answer keys or translations.
+- Next inspect every record in Type 1–22 for duplicate IDs, missing/incorrect Hindi-English text, correct answer/solution consistency, and whether the actual problem matches its type title.
+- For the remaining five Arithmetic Maths topics, inspect each existing subtype/question set and map it to a specific NCERT class/chapter/concept. Do not create new NCERT questions or alter existing data until the owner approves.
+- Keep a separate label for “NCERT concept-based” versus “NCERT textbook/exemplar question” versus “competitive-exam extension”; do not call an original/rewritten question an exact NCERT question.
+
+### Change boundary
+Read-only source inspection and documentation only. No application files, question records, syllabus data, Supabase or deployment were changed.
