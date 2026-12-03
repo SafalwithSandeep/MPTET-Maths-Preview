@@ -63,7 +63,7 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 | Step | Workstream | Deliverable / acceptance criteria | Status |
 |---:|---|---|---|
 | 1 | Mobile menu final design | Final desktop/mobile menu specification, drawer/submenu behavior, active states, touch/scroll/accessibility rules; retain exact bottom nav | **Design complete** — source preview/implementation and responsive QA pending |
-| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | Pending |
+| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | **Structure complete** — separate HTML preview/source implementation/QA pending |
 | 3 | Shared Topic → Type → Questions | Reuse current tl/ls/ty data path; no duplicated question records; preserve Practice/Test behavior and existing IDs | Pending |
 | 4 | PYQ dropdown/folders | Clear routes for original exam papers and topic-wise library; preserve exam groups; fix mapped topic linking only after source verification; no duplicate questions | Pending |
 | 5 | Notes/PDF library | Standalone library/reader UX; define access, watermark, download/print handling and honest limitations; no claim of screenshot-proof | Pending |
@@ -83,3 +83,10 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Added docs/MOBILE-MENU-FINAL-DESIGN.md.
 - Finalized desktop horizontal menu and mobile hamburger drawer while preserving the exact five-item bottom navigation.
 - Source implementation and responsive browser/device QA remain pending; this is not marked as implemented.
+
+
+### 2026-12-03 — Step 2 structure completed
+- Added docs/PRE-MAINS-DASHBOARD-FINAL-STRUCTURE.md (commit e865437755dd1546ab3e2c4ce066d4f25938657f).
+- Recorded the 12 PRE sections, separate MAINS syllabus and Probability groups, separate 2025 Mains paper set, runtime-count rules, route reuse and responsive acceptance criteria.
+- No application source, question data, Supabase, Cloudflare or live deployment was changed.
+- Next: create a separate non-destructive PRE/MAINS dashboard HTML preview for owner review.
