@@ -51,20 +51,55 @@ Show a topic-level PYQ shortcut only when its existing mapped records and filter
 
 Keep the main 12 syllabus sections visually distinct from extra practice resources and original exam papers. Link to existing routes/data only; do not duplicate these materials inside the dashboard.
 
-## Varg 2 MAINS dashboard
+## Varg 2 MAINS dashboard — MPTST 2025 (20 Units)
 
-### Main syllabus cards
+The MAINS dashboard must follow the complete 20-unit syllabus and must not present the 29 Maths Types, Probability and past papers as three peer-level syllabus cards.
 
-Use the existing `mains` group from `mains.json` as the main syllabus entry. Show its existing 29 types through the existing topic/type flow. Do not split or rename types as part of this dashboard task.
+### Subject structure
 
-### Probability
+- **Mathematics:** Units 1–10.
+- **Physics:** Units 11–15.
+- **Chemistry:** Units 16–20.
 
-Show `pbq` from `pbq.json` as a separate, clearly labelled Probability practice group (9 types in the current audit). Do not merge it into the `mains` group.
+Use the exact unit headings and the 29-type mapping in docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md. That document is the canonical source for the complete 20-unit list and mapping.
 
-### 2025 Mains papers
+### Mathematics units and existing Types
 
-Keep `v2m.json` (MPESB Varg 2 Mains 2025, 32 types / 400 records at audit time) separate from the 29-type Mains syllabus and from the Probability group. Provide a link to its appropriate existing PYQ/exam-library destination only after route behavior is confirmed. Do not duplicate the paper records into the dashboard or syllabus.
+- Unit 1 → mn-C1.
+- Unit 2 → mn-C2, mn-C3, mn-C4.
+- Unit 3 → mn-C5 through mn-C9.
+- Unit 4 → mn-C10 through mn-C12.
+- Unit 5 → mn-C13, mn-C14.
+- Unit 6 → mn-C15, mn-C16.
+- Unit 7 → mn-C17, mn-C18, mn-C19.
+- Unit 8 → mn-C20, mn-C21, mn-C22; Probability is part of this syllabus unit.
+- Unit 9 → mn-C23 through mn-C28.
+- Unit 10 → mn-C29.
 
+Preserve all existing IDs and records. This is a navigation/grouping relationship, not permission to rename, merge, split, or duplicate question data. User chooses final Type labels and classifications.
+
+### Physics and Chemistry units
+
+Show all Physics Units 11–15 and Chemistry Units 16–20 using the exact syllabus headings in the canonical mapping document. Do not hide these units merely because their question-bank coverage may be incomplete. Do not invent question counts, Topics, Types, Practice/Test availability, or Notes. Show only verified resources and clearly label unavailable content.
+
+### Probability and 2025 Mains papers
+
+- Probability belongs under Mathematics Unit 8. pbq.json may be exposed as a linked practice source within Unit 8, but must not appear as a separate top-level syllabus group and its records must not be copied into mains.json.
+- v2m.json (MPESB Varg 2 Mains 2025 papers) remains in the separate PYQ / original exam-paper destination. It is not a syllabus unit.
+- PYQ Exam Test and Topic-wise PYQ Library remain separate destinations.
+
+### Student click-flow inside MAINS
+
+Subject → Unit → Topic → Type → Questions.
+
+At the relevant Topic level, provide the existing actions where verified:
+- Practice — reuse existing practice behavior.
+- Test — reuse existing test behavior.
+- Notes — open the existing notes route when a note exists.
+- Topic PYQ — link to the separate PYQ library only when a real mapping and destination are verified.
+
+No duplicate Topic/Type/Question hierarchy or question bodies. Reuse existing source data and route functions.
+ 
 ## Navigation and behavior
 
 - PRE dashboard and MAINS dashboard are separate entry pages.
@@ -85,8 +120,10 @@ Keep `v2m.json` (MPESB Varg 2 Mains 2025, 32 types / 400 records at audit time) 
 
 - [ ] PRE and MAINS open distinct dashboard pages.
 - [ ] PRE shows all 12 existing sections in source order.
-- [ ] MAINS keeps `mains` and `pbq` visibly separate.
-- [ ] 2025 Mains paper set is separate from the Mains syllabus and Probability.
+- [ ] MAINS shows all 20 units under Mathematics (1–10), Physics (11–15), and Chemistry (16–20).
+- [ ] Existing 29 Maths Types are mapped only under Maths Units 1–10.
+- [ ] Probability is represented within Maths Unit 8, with pbq.json linked as a separate data source only where appropriate.
+- [ ] 2025 Mains papers remain in the separate PYQ / original-paper destination.
 - [ ] Summary counts are computed after all current data sources load.
 - [ ] Every dashboard card resolves to the correct existing section/type IDs.
 - [ ] Existing Topic → Type → Questions, Practice and Test flows still work.
