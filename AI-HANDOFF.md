@@ -119,3 +119,12 @@ Read `docs/VARG2-TOPIC-MAPPING-REVIEW.md` before continuing this work.
 - Profit & Loss Type 1–22 belong under Profit & Loss.
 - Owner will specify exact placement later where needed. Ask rather than infer.
 - **No implementation has been approved.** Only documentation updates are permitted at this stage. Do not edit app files, Supabase, Cloudflare or deploy.
+
+
+## NCERT alignment review update — 2026-12-03
+- Read `docs/VARG2-TOPIC-MAPPING-REVIEW.md` for the latest source hashes, NCERT references and provisional type-wise concept classification.
+- Current `ncert.json` has 606 records in seven sections; it has no NCERT section/questions for Arithmetic Maths `varg2-s12` or its six main topics.
+- Profit & Loss `pl-01`–`pl-22` have 158 source question records in `questions.json`. The current review classifies type titles/sample records provisionally; it does not certify all 158 questions.
+- Do not call all 22 types “direct NCERT questions”: separate direct NCERT concept overlap, multi-step extension and advanced competitive-exam extension.
+- Official NCERT Class VII/VIII Exemplar references are recorded in the review document.
+- Next: inspect every Profit & Loss question record, including bilingual text, answer and solution, then map the remaining five Arithmetic Maths topics. Documentation-only; no source data edits approved.
