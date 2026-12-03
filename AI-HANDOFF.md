@@ -39,3 +39,13 @@ r.
 - Existing topic labels are only an initial grouping; no claim that all 598 have verified Type-level classification. Continue question-by-question review before assigning final Types.
 - Next: audit PRE topic examples/types, reconcile shift discrepancy, compare PRE 2018 groupings, then freeze common Topic → Type format. Apply that validated format to Mains later.
 - Documentation only. No question JSON, syllabus, HTML, app code, database, Cloudflare or deployment changes.
+
+
+## PRE 2023 question/solution readability review (Phase 2, 2026-12-03)
+- Added `docs/VARG2-PRE-2023-CANDIDATE-TYPE-PATTERNS.md` (commit `1ce870f1185f7004eacaf86855088a32ff638355`).
+- Parsed the embedded question arrays from all five original PRE 2023 CBT HTML files: 600 Mathematics entries (120 per shift).
+- All 600 Mathematics entries have populated readable `sol` fields; 559 have question HTML longer than 25 characters after basic tag stripping.
+- The separate `exams.json` catalogue still has 598 image-backed records. The original HTML question codes have not yet been reliably cross-linked to catalogue `m23-...` IDs. Do not assign Type labels or write back catalogue data until this mapping is verified.
+- Candidate Type patterns documented for Polynomials, Algebraic Identities & Factorisation, Quadratic Equations, and Linear Equations. They are proposals derived from readable solutions, not final classifications/counts.
+- Next: establish a reliable HTML-question ↔ catalogue-image-ID join; then classify one Topic at a time and compare PRE 2018 before freezing the common taxonomy.
+- Documentation only; no source question data, site, database or deployment changed.
