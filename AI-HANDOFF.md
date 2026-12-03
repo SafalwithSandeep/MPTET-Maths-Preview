@@ -89,3 +89,16 @@ Step 2 (PRE/MAINS dashboard structure) is complete as a specification only: docs
 
 
 Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard-preview.html (commit 7ecf777fcf7e6d209c82ce048d06774aa6f1616b). This is a standalone static mockup only: PRE/MAINS tab switch, PRE 12 section cards, and separate MAINS syllabus, Probability and 2025 paper groups. Cards are not wired to live routes; counts are not runtime-computed. Owner visual review is required before a separate preview-branch source implementation. Tracker updated in commit 4935e0f2c1d32fd4359b31c383315204494ad76c.
+
+
+## MPTST 2025 MAINS — corrected 20-unit dashboard flow (2026-12-03)
+- Owner reasserted that the previously supplied MPTST 2025 Mains syllabus and earlier discussion require all 20 Units to appear in the dashboard.
+- Binding subject split: Mathematics Units 1–10; Physics Units 11–15; Chemistry Units 16–20.
+- Canonical spec: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md. It records the recovered headings for all 20 units, maps existing mains.json IDs mn-C1–mn-C29 only to Maths Units 1–10, and specifies Subject → Unit → Topic → Type → Questions.
+- Topic-level actions: Practice, Test, Notes and topic-linked PYQ only where the real source/destination is verified. Reuse existing data/functions; do not duplicate question records. User chooses Type labels; assistant must not independently rename/merge/split/assign Types.
+- Probability belongs inside Maths Unit 8. pbq.json may be linked there as a separate data source; do not show it as a separate top-level syllabus subject or copy records.
+- v2m.json (MPESB Varg 2 Mains 2025 papers) stays in the separate PYQ/original-paper destination, not among the 20 syllabus units. PYQ Exam Test and Topic-wise PYQ Library remain distinct.
+- Physics/Chemistry units must be visible even where their practice data is not yet verified. Do not invent question banks, topics, counts or resource availability.
+- Updated files: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md; docs/MPTST-2025-MAINS-20-UNIT-MAPPING.md; docs/PRE-MAINS-DASHBOARD-FINAL-STRUCTURE.md; previews/pre-mains-dashboard-preview.html; docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md.
+- Preview is static only and not connected to live routes. No application source, question JSON, Supabase, Cloudflare or live site was changed. Step 2 still needs owner visual review before source implementation on a preview branch.
+- Source qualification: accessible corroborating PDF is hosted in 2025 but its footer names the 2024 rulebook. The exact original owner-supplied MPTST 2025 PDF is not currently retrievable from Library; do not claim the edition identity is fully verified.
