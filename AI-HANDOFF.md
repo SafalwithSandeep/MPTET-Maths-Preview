@@ -18,3 +18,12 @@ r.
 - Historical NCERT Class IX Number Systems chapter is a useful provisional reference, but topic-level alignment cannot be certified until image questions are reviewed. A proposed topic taxonomy is documented; nothing was applied to source data.
 - No app/source JSON/Supabase/Cloudflare/deployment changes.
 - Next: inspect accessible image assets for representative C1 questions by batch and validate existing topic assignments; if images are not retrievable in this environment, document that limitation rather than guess. Then proceed to C2 Polynomials.
+
+
+## C2 Polynomials preliminary audit and revised order (2026-12-03)
+- Preliminary audit saved at `docs/MAINS-C2-POLYNOMIALS-PRELIMINARY-AUDIT.md` (commit `9294001cbe62bd0b39c79534f87ff7e0cc515142`).
+- `mn-C2` has 185 records: बहुपद 68; बीजीय सर्वसमिकाएँ व गुणनखंड 53; broad “गणित · Algebra” 20; no topic metadata 44.
+- Source distribution: MPTET 2018 = 44; MPTET Varg 2 PRE 2023 = 121; MPESB Varg 2 MAINS 2025 = 20 (4 on 26 Apr, 11 on 27 Apr, 5 on 28 Apr).
+- All 185 have blank `q` text and image paths. GitHub connector binary-decode failure prevented direct WebP inspection; no question-level mapping was guessed or applied.
+- Owner-directed revised sequence: audit Varg 2 PRE question sets first to establish a consistent NCERT-aligned Topic → Type taxonomy from actual question patterns; then apply the same naming/structure to Mains C1/C2 and remaining types.
+- Preserve all records and existing type IDs. Do not modify source JSON, website, Supabase, Cloudflare, or deployment until questions are visually/readably verified and owner approves.
