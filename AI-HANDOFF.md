@@ -171,3 +171,13 @@ Important workflow:
 - After each completed stage, save a concise GitHub doc and update this handoff with commit SHA and next step.
 - Do not edit app code, question data, Supabase, Cloudflare, or deploy without explicit approval.
 - Do not claim browser testing unless it was actually performed.
+
+
+## MPTST 2025 Varg 2 Mains mapping — next session (2026-12-03)
+- Owner's next requested task: map all 29 existing `mains.json` types to the official 20 units in the Varg 2 Mains syllabus PDF, under the dashboard/work label **MPTST 2025**.
+- Exact PDF unit names and numbering must be transcribed from the owner's PDF. Do not infer units from generic subject headings or force uncertain mappings.
+- Preserve existing type IDs and question data; no merge, rename, deletion, duplication, live code edit, or deployment is authorized by this mapping request.
+- Detailed task, the 29 existing type IDs/names, source inventory, mapping workflow, and PDF retrieval note: `docs/MPTST-2025-MAINS-20-UNIT-MAPPING.md`.
+- A Library search did not locate the PDF under MPTST 2025 / Varg 2 Mains syllabus terms. It may have been uploaded in a different conversation or indexed under another title. If still unavailable next session, ask owner to attach it again; do not invent the 20 units.
+- The local PRE/MAINS HTML preview was **not** updated on 2026-12-03 because Data Analysis was unavailable due to its usage limit. The UI estimated approximately 23 hours 50 minutes until availability may return; this is not guaranteed. Resume preview correction only when available and use the official PDF mapping. Do not claim the file was edited.
+- User plans to resume from tomorrow; no automatic continuation or notification is scheduled.
