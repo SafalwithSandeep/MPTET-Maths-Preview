@@ -1,3 +1,9 @@
+## MEMO menu clarification (2026-12-04)
+
+- Owner clarified that opening MEMO from the new hamburger menu must retain the **entire existing MEMO dropdown/content**, not replace it with a simplified list of Saved Notes / Revision / Important Questions.
+- Current app source uses the full MEMO experience via `memo-v3.html`, loads its data from `memo.json`, and has existing MEMO progress rendering/route logic in `index.html`. Preserve all existing content, sections, parts, questions, features and progress behavior byte-for-byte where applicable.
+- Updated the menu prototype to make MEMO a doorway into the full existing MEMO experience. This prototype is still not wired to the real iframe/routes and is not deployed.
+
 ## Four-section hamburger menu preview (2026-12-04)
 
 - Added interactive static preview: `previews/four-section-hamburger-menu-preview.html`.
