@@ -4,7 +4,7 @@
 - Owner confirmed both presentations should coexist: desktop horizontal four-button dashboard menu and mobile hamburger drawer. They may be changed later.
 - Working branch: `feature/integrated-four-section-menu`, created from `preview/four-section-hamburger-menu`.
 - App source updated: `index.html` now contains the mobile drawer and desktop dashboard navigation. Menu routes connect to existing PRE, MAINS, full MEMO, Topic-wise PYQ, FLT Teaching, FLT No Teaching, LIVE TEST and original PYQ exam-paper routes.
-- PRE menu links are generated from existing 12-section data. MAINS menu shows all 20 units: Mathematics 1–10, Physics 11–15, Chemistry 16–20. Existing 29 `mains.json` entries are displayed under their existing Unit 1–10 labels. Preserve IDs, titles and all 913 question records; do not rename/merge/split/delete/duplicate them.
+- PRE menu links are generated from existing 12-section data. MAINS menu shows all 20 units: Mathematics 1–10, Physics 11–15, Chemistry 16–20. Existing 29 `mains.json` entries are displayed under Mathematics Units 1–10. `mn-C28` (Differential Equations) is assigned to Unit 10 alongside `mn-C29` (Vector Analysis and Geometry), matching the supplied syllabus. Preserve IDs, titles and all 913 question records; do not rename/merge/split/delete/duplicate them.
 - Unit-wise display grouping follows the owner instruction and the supplied syllabus. It is not a claim that every question has completed question-level NCERT classification.
 - MAINS reuses existing `ty()`, `startP()`, `startT()` handlers. Direct PRE/MAINS drawer navigation sets the correct `P.varg` context. Probability remains inside Unit 8 through the separate `pbq.json` source.
 - Drawer behavior: backdrop/close button, Escape-to-close, focus return, one expanded section at a time, background scroll lock, bottom nav remains unobstructed, and drawer does not open during an active timed test.
@@ -269,3 +269,10 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - **Static checks passed:** one inline app script parses; all inspected dashboard and bottom-navigation routes are registered; all four Home cards and their switch targets are present; exact five-item bottom navigation is preserved; mobile breakpoint and shared theme variables are present.
 - **Browser QA remains blocked/not performed:** the preview Worker URL listed in README could not be opened with the available browser viewer. The Worker URL is not evidence that the current GitHub preview branch is deployed. No Android/desktop visual check, click-through, console check, Supabase live-content check or deployment was performed.
 - Next: create/obtain an isolated preview build for this branch through the approved owner release workflow, then run mobile (360/393/430 px) and desktop click-through tests. Do not deploy to the shared Worker or merge to main without explicit approval; resolve the documented Wrangler/Worker-name mismatch first.
+
+
+## Superseding MAINS grouping note — 2026-12-04
+- Owner directed the 29 existing Maths entries to follow the supplied 20-unit syllabus.
+- `mn-C28` Differential Equations was moved from Unit 9 to Unit 10 in `mains.json` by changing only its Unit label. Unit 9 now has 5 entries; Unit 10 has 2.
+- The 29 type IDs/names and 913 question records are unchanged. Earlier audit notes describing the Unit 9/10 grouping as preliminary are historical and are superseded for dashboard display by this owner instruction.
+- Detailed question-level NCERT topic classification is still not certified.
