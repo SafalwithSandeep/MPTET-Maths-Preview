@@ -63,7 +63,7 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 | Step | Workstream | Deliverable / acceptance criteria | Status |
 |---:|---|---|---|
 | 1 | Mobile menu final design | Final desktop/mobile menu specification, drawer/submenu behavior, active states, touch/scroll/accessibility rules; retain exact bottom nav | **Source implemented** on `feature/integrated-four-section-menu` — desktop horizontal bar and mobile drawer wired; responsive/browser QA pending |
-| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | **20-unit dashboard source integrated** — all 20 units render; 29 existing Maths entries grouped by Unit 1–10; browser QA pending |
+| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | **20-unit dashboard source integrated** — all 20 units render; 29 existing Maths entries grouped by syllabus Units 1–10 (Unit 9: 5; Unit 10: 2, including Differential Equations); browser QA pending |
 | 3 | Shared Topic → Type → Questions | Reuse current tl/ls/ty data path; no duplicated question records; preserve Practice/Test behavior and existing IDs | **Source integrated** — existing `ty()`, `startP()` and `startT()` reused; browser regression pending |
 | 4 | PYQ dropdown/folders | Clear routes for original exam papers and topic-wise library; preserve exam groups; fix mapped topic linking only after source verification; no duplicate questions | **Source integrated** — Topic-wise, FLT Teaching/No Teaching, LIVE and original papers have distinct routes; data/browser QA pending |
 | 5 | Notes/PDF library | Standalone library/reader UX; define access, watermark, download/print handling and honest limitations; no claim of screenshot-proof | Pending |
@@ -280,3 +280,12 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Five bottom-nav source entries, Home quote/greeting code and full MEMO iframe references remain present. `memo-v3.html` and `memo.json` were not edited.
 - No Supabase changes, student-data writes, Cloudflare changes, merge to `main` or deployment were performed.
 - Owner requested live deployment. Pending before release: complete branch diff review, real desktop/Android browser QA, route checks, authorized test-flow regression, PYQ paper opening and Cloudflare live verification.
+
+
+### 2026-12-04 — MAINS Unit 9/10 syllabus alignment correction
+- Compared the 29 existing topic names with the owner's supplied 20-unit syllabus.
+- Corrected only the existing `mn-C28` label from Unit 9 to Unit 10 because Differential Equations is part of the supplied Unit 10 heading, “Differential Equations and Vector Analysis”.
+- Unit 9 now contains 5 existing entries; Unit 10 contains 2 (Differential Equations and Vector Analysis and Geometry).
+- All 29 IDs, topic names and 913 question records remain unchanged. No question record was added, deleted, duplicated or rewritten.
+- The MAINS dashboard and drawer compute counts from the updated labels automatically.
+- This is the owner's syllabus-directed unit grouping; question-level NCERT subtopic classification remains a separate pending audit.
