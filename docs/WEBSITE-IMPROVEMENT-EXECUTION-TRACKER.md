@@ -325,3 +325,18 @@ The owner approved the following refinement after reviewing the integrated menu 
 - Latest app source commit: `553608af440fef460c7d99577a55a9c87cfd444a`.
 - JavaScript syntax check was rerun after the PYQ nesting change: PASS.
 - Preview Worker URL previously referenced could not be verified in this session. Do not send it as a current working preview link. A browser-hosted preview and full interaction QA are still pending.
+
+
+### 2026-12-04 — Final source/PR review checkpoint (browser QA still blocked)
+- Reviewed draft PR #6 and its complete changed-file list. PR remains open, draft, unmerged; no review submissions or inline review threads are present.
+- Confirmed current owner-approved bottom navigation in `index.html`: exactly Home, Test, Revision, Profile. PYQ Exam Test is accessed inside the PYQ Dashboard and is not a bottom-nav item.
+- Confirmed PRE dashboard source has exactly the Advance Maths and Arithmetic Maths split. Existing AP and Mathematics Pedagogy sections remain under Advance Maths; existing Topic → Type → Practice/Test route handlers are reused.
+- Confirmed PYQ folder routes exist in source and original indexed papers are separate from Topic-wise PYQ.
+- Main inline application JavaScript (135,455 characters) passes a JavaScript syntax parse. This is source-level validation, not browser testing.
+- Compared `mains.json` between `main` and this branch: exactly one data-field change, `.section.types[27].label`, from Unit 9 to Unit 10. No question body, ID or array length changed. This remains the only MAINS JSON adjustment in the branch.
+- Compared `memo-v3.html` and `memo.json` against `main`: both are byte-for-byte identical.
+- Preview config `wrangler.preview.jsonc` names a distinct Worker, `mptet-maths-dashboard-preview`; it is not a deployed Preview and has no verified public URL.
+- Cloudflare account discovery found the existing `mptet-maths-preview` Worker under the Varg2math account. Access to the other linked Cloudflare account was declined; no retry was made. No Worker was created, updated or deployed.
+- Desktop/Android browser QA, actual route clicks, authentication, Practice/Test submission, timer/resume, results, and original PYQ paper launch remain unverified. Do not merge or deploy until these are actually tested.
+- No Supabase, student records, live Worker, or production data were changed.
+- Next release gate: obtain authorized isolated Preview access or a browser testing path, run desktop and Android student-flow regression, then review/merge/deploy only with the owner's explicit release approval.
