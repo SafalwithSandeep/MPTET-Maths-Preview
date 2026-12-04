@@ -197,3 +197,13 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Empty FLT/Live lists show an explicit not-yet-available message. The presence of FLT content in Supabase has not been verified; do not claim those tests are already uploaded.
 - JavaScript syntax validation passed. Application commits: `48c4aff208f87a41a96571f68d6ce593019dacd9`, `649f4659ecc7d27cc4b2fbcc3f0dcff0a7e42627`. Tracker commit: `0a14f93c6cdd3c05a8a0300ebdbb2eddcdabfbc1`.
 - Next: verify existing MEMO menu/data behavior; perform browser/mobile preview QA if available; reconcile the requested 20-unit MAINS structure with current source files before any regrouping. Keep all work on preview branch and do not deploy.
+
+
+## Latest verification checkpoint (2026-12-04)
+
+- Corrected the four-section switcher so the PYQ tab is the sole active tab while on any PYQ route.
+- Re-fetched final `index.html`; full inline JavaScript parse passed. Static checks confirm all new routes are registered and FLT upload categories exist.
+- MEMO iframe reference remains present; neither `memo-v3.html` nor `memo.json` was edited.
+- Application commit: `547acaf4b4117d5f2fa012b9f62ec2e9ea738bc7`. Tracker update commit: `b3193d288105030b80fad20292ca7cfcc9a3da50`.
+- No live browser/device testing or actual Supabase FLT inventory verification has been done. Do not claim visual QA or that FLT papers are uploaded.
+- Next session should start by reading this file and `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md`, then resolve MAINS source/unit mapping and test the preview in browser/mobile before any production release.
