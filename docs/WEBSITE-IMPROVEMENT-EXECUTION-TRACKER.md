@@ -225,3 +225,13 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Preserve and reuse existing mains.json Maths Type IDs/question records. Probability belongs inside Unit 8 via existing pbq.json if linked; no duplicate records.
 - Physics/Chemistry units must be visible, but must not be falsely populated from the Varg 3 science.json dataset. Mark unavailable Varg 2 question content clearly.
 - Next: implement Subject → Unit → Topic → existing Type → separate Practice/Test MAINS dashboard on this preview branch. Do not merge/deploy.
+
+
+### 2026-12-04 — MAINS 20-unit dashboard first implementation
+- Added mainsDashboard and mainsUnit routes in index.html; Varg 2 MAINS switch now opens the 20-unit dashboard.
+- Dashboard groups Mathematics Units 1–10, Physics Units 11–15, and Chemistry Units 16–20.
+- Mathematics Units reuse existing mains.json Type IDs filtered by their existing Unit labels. Unit 8 also exposes the existing Probability pbq.json Types without copying questions.
+- Physics/Chemistry unit pages show their syllabus topic headings and clearly report that verified Varg 2 question banks are not yet available. Varg 3 science.json was not repurposed.
+- Existing Maths Type cards use the current Practice/Test handlers and question IDs.
+- Detailed owner-supplied syllabus is saved in docs/VARG2-MAINS-20-UNIT-SYLLABUS-OWNER-SUPPLIED.md. Full subtopic coverage is not yet expanded in the UI.
+- Static JavaScript syntax validation passed. Browser/device QA remains pending. No main merge or live deployment.
