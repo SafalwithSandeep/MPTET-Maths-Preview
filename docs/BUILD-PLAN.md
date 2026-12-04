@@ -79,7 +79,7 @@
 - **Created:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md`, and root `AGENTS.md`.
 - **Updated:** documentation index, AI handoff and this build plan to point to the canonical files.
 - **Live schema inspection:** 10 public tables; all 10 report RLS enabled. The `test_attempts_one_rank_per_user_test` unique partial index is present. RPC definitions, grants, public bucket metadata and Storage policies were read-only inspected.
-- **Important discrepancies:** Wrangler config project name is `memo` while the observed deployed Worker name is `mptet-maths-preview`; source references `exam_questions` and `type_overrides` were not found in live public table listing.
+- **Owner clarification (2026-12-04):** current Worker name is `mptet-maths-preview`; `memo` was the old name. Root `wrangler.jsonc` is corrected accordingly. Source references `exam_questions` and `type_overrides` were not found in live public table listing.
 - **No production code, schema, student rows, storage objects or deployment were changed by this documentation pass.**
 - **Remaining:** owner review of drafts; trace unresolved table references; resolve Wrangler/deployment naming; browser E2E; complete security audit and backup/restore check.
 
@@ -97,3 +97,10 @@
 - **Residual:** `supabase_admin` default privileges could not be changed due permission denied; its future-table defaults still include these privileges. Existing SELECT/INSERT/UPDATE/DELETE grants also remain broad and need separate review.
 - No RLS, student data, questions, attempts, Storage or frontend/deployment changes were made.
 - **S-02 intentionally deferred by owner.** Do not change `live_tests` policy unless owner explicitly approves.
+
+
+### Cloudflare Worker name clarification — 2026-12-04
+- Owner confirmed the current Worker name is `mptet-maths-preview`; `memo` was its previous/old name.
+- Root `wrangler.jsonc` was updated to `name: mptet-maths-preview` on the preview branch.
+- This is a GitHub source/configuration correction only. No deployment or `main` merge was performed.
+- Root config points at the shared/current Worker. Isolated preview deployment must use a separate config with a distinct Worker name, reviewed before any deployment.
