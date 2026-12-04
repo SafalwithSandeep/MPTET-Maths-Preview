@@ -151,3 +151,17 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Do not create, rename, merge, split, or move Types/questions on the basis of the preliminary grouping alone. User retains final authority over Type decisions.
 - Canonical doc updated to make this explicit: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md.
 - Shared-bank rule remains: reuse question records with exam/subject/topic/type/source/year/shift mapping; never duplicate question bodies.
+
+
+## Owner approval — proceed with actual four-section website integration (2026-12-04)
+
+- Owner explicitly approved integrating **Varg 2 PRE, Varg 2 MAINS, MEMO and PYQ** into the actual website. Each must have its own dashboard; students can switch dashboards and open the corresponding topics, content and working functions.
+- This authorizes preview-branch implementation only. It does **not** authorize merging to `main`, changing Cloudflare Worker configuration, or deploying the live website.
+- Canonical implementation plan: `docs/FOUR-SECTION-LIVE-INTEGRATION-PLAN.md`.
+- Execution log updated: `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md`.
+- Latest documentation checkpoint commit: `a34d3361f8280afb78f286c72b2cef9e7438843d` on `preview/four-section-hamburger-menu` (plan file created immediately before it).
+- Actual `index.html` inspection confirms this is a single-page app. It already has a PRE/MAINS/MEMO selector, the exact five-item bottom navigation, `VW` route registry, reusable `tl()/ls()/ty()` topic/type flow, separate PYQ Exam Test and Topic-wise PYQ routes, and MEMO integration through `memo-v3.html` / `memo.json`.
+- The four-section menu and PRE/MAINS dashboard pages currently available are static previews only; actual app navigation/dashboard integration has not yet been coded.
+- Preserve existing Home welcome/quote verbatim; keep the five bottom navigation destinations; preserve `memo-v3.html` byte-for-byte and all MEMO data/features/progress; reuse existing question records and Type IDs; never invent Type labels or unverified topic mappings; maintain the same dark navy/blue/orange theme.
+- No app source, question data, Supabase, Cloudflare or live deployment was changed in this approval/documentation checkpoint.
+- **Exact next action for the next session:** implement the four-section navigation in the real app shell on `preview/four-section-hamburger-menu` only. Wire menu actions to existing routes safely; do not leave dead buttons. Inspect the diff and run available syntax/static checks. Then implement PRE dashboard, MAINS 20-unit dashboard, MEMO entry and PYQ dashboard in separate verified steps. Update this handoff and tracker after every step.
