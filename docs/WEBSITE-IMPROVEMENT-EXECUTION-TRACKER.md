@@ -151,3 +151,14 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Updated the interactive static prototype to display these two actions after a generic owner-defined Type placeholder. The buttons are illustrative only and clearly say real routes are not wired yet.
 - Preview commit: 205f518c1e11db0ce649c10c86e6776b23780db8 on preview/four-section-hamburger-menu.
 - No live source, question data, MEMO, database, Worker or deployment changed. Await owner review before source implementation.
+
+
+### 2026-12-04 — Owner approved four-section live integration
+- Owner confirmed that Varg 2 PRE, Varg 2 MAINS, MEMO and PYQ must be integrated into the actual website, with separate dashboards and working topic/content/functions; students must be able to switch dashboards.
+- This is approval to proceed with preview-branch implementation, not approval to merge/deploy the live site.
+- Added canonical implementation plan: `docs/FOUR-SECTION-LIVE-INTEGRATION-PLAN.md`.
+- Re-inspected the actual `index.html` on `preview/four-section-hamburger-menu`: it is a single-page app with an existing PRE/MAINS/MEMO selector, existing five-item bottom navigation, route registry, reusable `tl()/ls()/ty()` Topic → Type → Questions flow, separate PYQ Exam Test and Topic-wise PYQ routes, and existing MEMO iframe/data flow.
+- The existing four-section menu and dashboard pages are static previews only. They are not yet connected to the actual application.
+- Hard preservation rules reaffirmed: keep the five bottom-nav destinations; preserve Home welcome/quote; preserve `memo-v3.html` byte-for-byte and all MEMO content; keep the existing question bank and Type IDs; do not invent Type labels or unverified mappings; retain one navy/blue/orange theme; no live deployment or Worker rename.
+- No application source, question data, Supabase, Cloudflare or live site was changed in this checkpoint.
+- **Next coding step:** implement the real app-shell four-section navigation on this preview branch only, then inspect the diff and run available checks before wiring PRE dashboard content.
