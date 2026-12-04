@@ -305,3 +305,17 @@ Owner approved simplifying bottom navigation to **Home / Test / Revision / Profi
 ### PYQ nested hierarchy clarification — 2026-12-04
 
 The Teaching route now nests Varg 2 PRE and Varg 2 MAINS, with Maths and Science shown inside each. The current index has only PRE 2023 Maths; PRE Science is shown as unavailable (not fabricated). Mains 2025 Maths and Science are both available. Non-Teaching uses MP ASI 2026 and Group 2 Sub Group 4 2026. The existing index and original HTML shift-launch flow are reused. Latest source commit: `553608af440fef460c7d99577a55a9c87cfd444a`. Script syntax check passes. Browser preview URL could not be verified; do not present the earlier temporary Worker URL as confirmed.
+
+
+## Final source/PR review checkpoint — 2026-12-04
+- Draft PR #6 remains open, draft and unmerged; no submitted reviews or inline review threads.
+- Latest owner-approved bottom navigation in `index.html` is exactly Home / Test / Revision / Profile. PYQ Exam Test remains inside PYQ Dashboard, not the bottom bar.
+- PRE dashboard has Advance Maths and Arithmetic Maths; AP and Mathematics Pedagogy are under Advance Maths. Existing Topic → Type → Practice/Test handlers are reused.
+- PYQ folder route functions are present; Topic-wise PYQ and original indexed papers remain distinct.
+- Main inline app JavaScript parsed successfully (135,455 characters). This is not browser/E2E testing.
+- `mains.json` differs from main in one field only: `.section.types[27].label`, Unit 9 → Unit 10. No question content, ID or array length changed.
+- `memo-v3.html` and `memo.json` are byte-identical to main.
+- `wrangler.preview.jsonc` names a distinct isolated Worker, but it has not been deployed and no Preview URL is verified.
+- The existing `mptet-maths-preview` Worker is visible in the Varg2math Cloudflare account. Access to the other linked Cloudflare account was declined; no retry and no deployment were attempted.
+- Desktop/Android browser QA and student-flow regression (login, Practice/Test, submission, timer/resume, result, PYQ launch) remain outstanding. Do not merge/deploy until those are completed and owner release approval is reconfirmed.
+- No Supabase, student data, live Worker or production data was changed.
