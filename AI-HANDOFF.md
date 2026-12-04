@@ -237,3 +237,10 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Validation: inline JavaScript parse passed; static checks confirmed all four cards and their routes, existing greeting, bottom navigation and MEMO source reference. Browser/mobile visual QA has not yet been performed.
 - Application commit: `ee2c7025731284f4ffb944989dd3b8c73d5c5642` on `preview/four-section-hamburger-menu`.
 - Next: inspect the rendered Home/dashboard and menu at mobile and desktop sizes, then refine spacing/visual hierarchy and verify dashboard switching/navigation. Keep preview-only; no merge/deploy approval is implied.
+
+
+### 2026-12-04 — Navigation source audit after Main Home Dashboard
+- Re-fetched the latest `index.html` from `preview/four-section-hamburger-menu` (blob `b7c19a7e0564a69678265ee859c287f2f1675cc0`).
+- **Static checks passed:** one inline app script parses; all inspected dashboard and bottom-navigation routes are registered; all four Home cards and their switch targets are present; exact five-item bottom navigation is preserved; mobile breakpoint and shared theme variables are present.
+- **Browser QA remains blocked/not performed:** the preview Worker URL listed in README could not be opened with the available browser viewer. The Worker URL is not evidence that the current GitHub preview branch is deployed. No Android/desktop visual check, click-through, console check, Supabase live-content check or deployment was performed.
+- Next: create/obtain an isolated preview build for this branch through the approved owner release workflow, then run mobile (360/393/430 px) and desktop click-through tests. Do not deploy to the shared Worker or merge to main without explicit approval; resolve the documented Wrangler/Worker-name mismatch first.
