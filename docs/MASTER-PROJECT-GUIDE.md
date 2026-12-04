@@ -4,7 +4,16 @@
 >
 > Repository: `SafalwithSandeep/MPTET-Maths-Preview` · Branch: `main`  
 > Website: https://mptet-maths-preview.varg2math.workers.dev/  
-> Last guide update: 2026-12-02
+> Last guide update: 2026-12-04
+
+## Latest navigation implementation checkpoint — 2026-12-04
+
+- Implementation branch: `feature/integrated-four-section-menu` (not yet merged/deployed).
+- Desktop has four horizontal dashboard buttons: PRE, MAINS, MƎMO and PYQ. Mobile has a hamburger drawer with the same four groups.
+- MAINS uses all 20 units: Mathematics 1–10, Physics 11–15, Chemistry 16–20. The 29 existing `mains.json` Maths entries remain grouped by existing Unit labels; do not change IDs or question records.
+- Five fixed bottom-navigation destinations remain Home, Test, PYQ EXAM TEST, Revision and Profile.
+- The drawer reuses existing routes and content. Full MEMO and distinct PYQ destinations are preserved.
+- Source syntax check passed; real browser/device QA and live deployment remain pending. No Supabase or student data was changed.
 
 ## 1. What this website is
 
