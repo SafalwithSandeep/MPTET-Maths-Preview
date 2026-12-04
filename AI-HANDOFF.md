@@ -5,7 +5,7 @@
 - Working branch: `feature/integrated-four-section-menu`, created from `preview/four-section-hamburger-menu`.
 - App source updated: `index.html` now contains the mobile drawer and desktop dashboard navigation. Menu routes connect to existing PRE, MAINS, full MEMO, Topic-wise PYQ, FLT Teaching, FLT No Teaching, LIVE TEST and original PYQ exam-paper routes.
 - PRE menu links are generated from existing 12-section data. MAINS menu shows all 20 units: Mathematics 1–10, Physics 11–15, Chemistry 16–20. Existing 29 `mains.json` entries are displayed under their existing Unit 1–10 labels. Preserve IDs, titles and all 913 question records; do not rename/merge/split/delete/duplicate them.
-- Unit-wise display grouping follows the owner instruction and existing labels. It is not a claim that every question has completed question-level NCERT classification.
+- Unit-wise display grouping follows the owner instruction and the supplied syllabus. It is not a claim that every question has completed question-level NCERT classification.
 - MAINS reuses existing `ty()`, `startP()`, `startT()` handlers. Direct PRE/MAINS drawer navigation sets the correct `P.varg` context. Probability remains inside Unit 8 through the separate `pbq.json` source.
 - Drawer behavior: backdrop/close button, Escape-to-close, focus return, one expanded section at a time, background scroll lock, bottom nav remains unobstructed, and drawer does not open during an active timed test.
 - PYQ category shortcuts are distinct; Topic-wise library and original exam papers remain separate.
