@@ -1,3 +1,15 @@
+## Technical audit — current app baseline (2026-12-04)
+
+- Read-only audit saved at `docs/TECHNICAL-AUDIT-2026-12-04.md`.
+- Current `main/index.html` (554 lines; blob `1742ba0c9df935f7da7a0eb789b9ad66d5060e80`) has the existing top selector/header, fixed five-destination bottom nav, and shared `tl()/ls()/ty()` flow.
+- No hamburger/drawer or dedicated PRE/MAINS dashboard routes were found in the current app source. The PRE/MAINS dashboard is only a static, unconnected HTML preview at `previews/pre-mains-dashboard-preview.html`.
+- Existing PYQ Exam Test and Topic-wise PYQ destinations remain separate. Topic notes exist, but a standalone Notes/PDF library/reader was not verified.
+- PR #2 (new-tab indexed PYQ tests) remains open, draft and unmerged; its recorded Cloudflare preview deployment is for commit `1c79d61` only.
+- Wrangler discrepancy remains: `wrangler.jsonc` says `memo`, while prior deployment records/docs name `mptet-maths-preview`. Do not deploy or rename until owner/release workflow confirms.
+- Audit was documentation/source inspection only: no app code, question data, Supabase, Cloudflare or live site changed. No current browser/device QA or current deployment provenance was verified.
+- Next: owner review of dashboard preview, then one scoped source change at a time on a preview branch; inspect diff, run checks, update tracker and this handoff. Keep all existing owner constraints.
+
+
 r.
 
 ## Mains 29 Maths Types — NCERT topic audit (2026-12-03)
