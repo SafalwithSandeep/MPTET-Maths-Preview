@@ -217,3 +217,12 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Reuse existing mains.json Maths Type IDs and question records only where mapping is supported. Probability remains inside Unit 8 and may link to existing pbq.json without copying questions.
 - Physics/Chemistry units must appear even if their Varg 2 question banks are not populated. Do not relabel science.json (Varg 3 Science) as Varg 2 Physics/Chemistry.
 - Next coding task: MAINS Subject → Unit → syllabus Topic → existing Type → separate Practice/Test dashboard on this preview branch. Preserve existing routes/data/theme. No merge/deploy without separate approval.
+
+
+## MAINS 20-unit dashboard — first implementation checkpoint (2026-12-04)
+- Added real application routes mainsDashboard and mainsUnit to index.html and wired the Varg 2 MAINS dashboard switch to mainsDashboard.
+- Dashboard displays Mathematics Units 1–10, Physics Units 11–15 and Chemistry Units 16–20 using the owner-confirmed grouping. Maths units reuse the existing mains section Types filtered by their existing Unit labels. Unit 8 also links the existing Probability pbq types without duplicating question records.
+- Physics/Chemistry unit pages display their syllabus topic headings and explicitly state that verified Varg 2 question banks are not yet available; no Varg 3 science data was relabelled.
+- Each available Maths Type uses the existing ty() renderer, which provides separate Practice and Test actions using the same existing Type ID/question records.
+- Exact detailed syllabus coverage remains saved in docs/VARG2-MAINS-20-UNIT-SYLLABUS-OWNER-SUPPLIED.md. The first UI pass currently displays chapter/topic headings; the full subtopic coverage is not yet expanded in the UI.
+- Static inline JavaScript parse validation passed after this change. Browser/device functional QA is still pending. Preview branch only; no merge/deploy.
