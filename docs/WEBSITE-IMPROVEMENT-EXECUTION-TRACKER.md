@@ -289,3 +289,28 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - All 29 IDs, topic names and 913 question records remain unchanged. No question record was added, deleted, duplicated or rewritten.
 - The MAINS dashboard and drawer compute counts from the updated labels automatically.
 - This is the owner's syllabus-directed unit grouping; question-level NCERT subtopic classification remains a separate pending audit.
+
+
+## Owner-approved UI refinement checkpoint — 2026-12-04
+
+The owner approved the following refinement after reviewing the integrated menu proposal:
+
+- Bottom navigation is now four items: Home, Test, Revision, Profile. PYQ EXAM TEST remains accessible inside the PYQ Dashboard and through the top menu; it is no longer duplicated in bottom navigation.
+- Varg 2 PRE entry is two choices: Advance Maths and Arithmetic Maths.
+- Advance Maths contains the existing PRE syllabus sections except the dedicated Arithmetic Maths section. This includes Arithmetic Progression (AP) and Mathematics Pedagogy. Both retain the same existing Topic → Type → Practice/Test handlers and source IDs.
+- Arithmetic Maths opens its existing syllabus section and existing child topics/types.
+- PYQ Dashboard now has separate Topic-wise PYQ, FLT Teaching, FLT Non-Teaching, LIVE TEST and Original PYQ Exam Papers destinations. Teaching folders are derived from the existing indexed Varg 2 PRE/MAINS Maths/Science paths; Non-Teaching folders are derived from existing MP ASI and Group 2 Sub Group 4 paths. No paper files or question bodies are copied.
+- Shared dashboard card polish uses the existing dark navy/blue/orange theme and existing card/button components.
+
+### Current source verification
+
+- `index.html` JavaScript script block parses successfully using a JavaScript syntax check.
+- New PRE routes `preAdvanced` and `preDashboard` are registered.
+- New PYQ route `pyqFolder` is registered and uses `PYQ-EXAM-TEST/exam-index.json`.
+- Four bottom-navigation entries are present.
+- This is source-level verification only. Actual browser/mobile rendering, click-through tests, login, test submission, timer/resume and PYQ paper opening remain pending.
+- No Supabase schema/data/student records, MEMO files, root Worker config, main branch or live deployment were changed.
+
+**Latest app source commit:** `210ee7eb7ee558ec769d6f4e0fa03f75da860405` (PYQ classification; includes prior PRE/nav commit `83d3169a0f895d957c4a12a51cb6825325624b6f`).
+**Current branch:** `feature/integrated-four-section-menu`.
+**Release state:** Preview source only; not ready to merge/deploy until browser QA and diff review.
