@@ -269,3 +269,23 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Updated `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/MASTER-PROJECT-GUIDE.md`, `docs/BUILD-PLAN.md`, `AI-HANDOFF.md` and the website execution tracker so future AI/developers do not treat `memo` as the current Worker name.
 - **Source/configuration only:** no Cloudflare deployment, `main` merge, Cloudflare settings change, Supabase operation or student-data change was performed.
 - The root Wrangler config now points to the shared/current Worker. Isolated preview deployment still requires a separate config with a distinct Worker name and release-workflow verification.
+
+
+## 2026-12-04 — Four-section navigation and 20-unit MAINS source integration
+
+### GitHub implementation
+- Working branch: `feature/integrated-four-section-menu`, based on `preview/four-section-hamburger-menu`.
+- Updated `index.html` with desktop horizontal navigation and a responsive mobile hamburger drawer.
+- PRE links use the existing 12 syllabus sections and `preDashboard`/`preSection` routes.
+- MAINS links use all 20 unit entries and existing `mainsUnit` route. Mathematics Units 1–10 display the 29 existing `mains.json` entries according to their stored Unit labels; Physics Units 11–15 and Chemistry Units 16–20 remain visible without inventing Varg 2 question banks.
+- The 29 IDs and 913 question records were preserved. Probability remains under Unit 8 through the separate `pbq.json` source.
+- MEMO opens the complete existing experience. PYQ routes separate Topic-wise Library, Teaching FLT, No-Teaching FLT, LIVE TEST and original indexed exam papers.
+- Five bottom navigation destinations, Home greeting/quote code and existing MEMO iframe references remain in source.
+- Source-level JavaScript syntax check passed. Data inspection confirmed 20 units (10 Maths, 5 Physics, 5 Chemistry), 29 unique Maths entries and 913 questions.
+
+### Change boundary and release status
+- No Supabase schema/data or student rows were changed.
+- `memo-v3.html` and `memo.json` were not edited.
+- No merge to `main`, Cloudflare configuration change or live deployment was performed.
+- Owner explicitly requested deployment; release remains pending complete diff review, desktop/Android browser QA, route and authorized test-flow regression, and Cloudflare deployment verification.
+- Source-level checks must not be described as live/browser verification.
