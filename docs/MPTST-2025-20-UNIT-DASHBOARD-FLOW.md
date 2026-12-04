@@ -2,7 +2,7 @@
 
 **Dashboard rule:** MPTST 2025 MAINS is organized by the full syllabus hierarchy: **Subject → Unit (1–20) → Topic → Type → Questions**. All three subjects and all 20 units must be visible. The 29 existing Mains types are Maths-only and belong under Maths Units 1–10.
 
-**Status:** Unit headings and a preliminary Unit-to-existing-Type grouping are documented; detailed topic-wise classification is NOT complete or approved. The 29-Type grouping below is a first-pass proposal based on Type titles and broad syllabus headings, pending the user's earlier topic-placement rules and NCERT/topic-level verification. Do not implement this as final classification. No app source, question data, Supabase, Cloudflare, or live deployment changed.
+**Status:** Owner-directed unit-wise grouping of all 29 existing Maths entries is now implemented in the dashboard and source labels. Detailed question-level NCERT subtopic classification is NOT complete or approved. The 29-Type grouping below is a first-pass proposal based on Type titles and broad syllabus headings, pending the user's earlier topic-placement rules and NCERT/topic-level verification. Do not implement this as final classification. No app source, question data, Supabase, Cloudflare, or live deployment changed.
 
 ## Owner-confirmed structure
 
