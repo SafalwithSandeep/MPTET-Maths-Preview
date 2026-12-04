@@ -241,3 +241,15 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Preserve all original question records and original type IDs for traceability.
 - **Only documentation is authorized.** No syllabus/question JSON, application code/UI, Supabase, Cloudflare or deployment changes were made.
 - Before any implementation, re-fetch current source and re-verify type membership and counts.
+
+
+## 2026-12-04 — Website technical baseline audit (read-only)
+
+- Added [Technical Audit — Website Improvement Baseline](./TECHNICAL-AUDIT-2026-12-04.md).
+- Current `main/index.html` contains the top selector/header, five bottom destinations and reusable `tl()/ls()/ty()` topic/type flow.
+- No mobile hamburger/drawer or dedicated PRE/MAINS dashboard entry pages were found in current application source. The dashboard exists only as a static, unconnected preview.
+- Existing PYQ Exam Test and Topic-wise PYQ routes are separate; existing topic notes do not prove a standalone Notes/PDF library.
+- PR #2 remains draft/open/unmerged. Its recorded Cloudflare preview belongs to commit `1c79d61`; it is not evidence that current `main` is deployed.
+- Wrangler config/deployment name mismatch (`memo` vs prior `mptet-maths-preview`) remains unresolved. No deploy or rename performed.
+- Audit was source/documentation inspection only. No app code, data, Supabase, Cloudflare or live website changed. No browser/device QA performed.
+- Next: owner visual review of PRE/MAINS preview; then one approved application change at a time on a preview branch with checks and evidence.
