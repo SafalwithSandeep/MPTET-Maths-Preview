@@ -290,3 +290,9 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - No merge to `main`, Cloudflare configuration change or live deployment was performed.
 - Owner explicitly requested deployment; release remains pending complete diff review, desktop/Android browser QA, route and authorized test-flow regression, and Cloudflare deployment verification.
 - Source-level checks must not be described as live/browser verification.
+
+
+### Unit 9/10 MAINS grouping correction — 2026-12-04
+- Updated only `mains.json` label for `mn-C28`: Unit 9 → Unit 10, matching the owner-supplied Unit 10 heading.
+- Unit distribution is now Unit 9 = 5 entries and Unit 10 = 2 entries.
+- Verified by comparing the `questions` arrays: all 913 question records are byte-equivalent after JSON parsing; all 29 IDs and Hindi/English names are unchanged.
