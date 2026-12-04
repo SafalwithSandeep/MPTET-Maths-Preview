@@ -252,3 +252,9 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - **Static checks passed:** one inline app script parses; all inspected dashboard and bottom-navigation routes are registered; all four Home cards and their switch targets are present; exact five-item bottom navigation is preserved; mobile breakpoint and shared theme variables are present.
 - **Browser QA remains blocked/not performed:** the preview Worker URL listed in README could not be opened with the available browser viewer. The Worker URL is not evidence that the current GitHub preview branch is deployed. No Android/desktop visual check, click-through, console check, Supabase live-content check or deployment was performed.
 - Next: create/obtain an isolated preview build for this branch through the approved owner release workflow, then run mobile (360/393/430 px) and desktop click-through tests. Do not deploy to the shared Worker or merge to main without explicit approval; resolve the documented Wrangler/Worker-name mismatch first.
+
+
+### 2026-12-04 — Owner confirmed current Cloudflare Worker name
+- Owner clarified: `mptet-maths-preview` is the current Worker name; `memo` was the previous/old name.
+- Corrected root `wrangler.jsonc` and aligned `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/MASTER-PROJECT-GUIDE.md`, `docs/BUILD-PLAN.md`, `docs/PROJECT-STATUS.md` and `AI-HANDOFF.md` so future AI sessions can resume with the correct naming.
+- Safety note: root config targets the shared/current Worker. The isolated preview branch must use a separate config with a distinct Worker name. No deployment, `main` merge, Cloudflare settings, Supabase or student data was changed.
