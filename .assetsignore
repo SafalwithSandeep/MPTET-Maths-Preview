@@ -11,7 +11,7 @@ AI-HANDOFF.md
 README.md
 *.md
 docs
- docs/**
+docs/**
 supabase
 supabase/**
 previews
