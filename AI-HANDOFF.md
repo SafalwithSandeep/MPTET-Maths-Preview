@@ -207,3 +207,13 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Application commit: `547acaf4b4117d5f2fa012b9f62ec2e9ea738bc7`. Tracker update commit: `b3193d288105030b80fad20292ca7cfcc9a3da50`.
 - No live browser/device testing or actual Supabase FLT inventory verification has been done. Do not claim visual QA or that FLT papers are uploaded.
 - Next session should start by reading this file and `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md`, then resolve MAINS source/unit mapping and test the preview in browser/mobile before any production release.
+
+
+## Owner supplied exact Varg 2 MAINS syllabus — 2026-12-04
+- Owner supplied detailed syllabus coverage for all 20 Units, including topic/chapter headings and subtopics.
+- Canonical saved source: docs/VARG2-MAINS-20-UNIT-SYLLABUS-OWNER-SUPPLIED.md.
+- Confirmed split: Mathematics Units 1–10; Physics Units 11–15; Chemistry Units 16–20.
+- Supplied coverage lists are syllabus subtopics, not permission to invent/rename/assign Types.
+- Reuse existing mains.json Maths Type IDs and question records only where mapping is supported. Probability remains inside Unit 8 and may link to existing pbq.json without copying questions.
+- Physics/Chemistry units must appear even if their Varg 2 question banks are not populated. Do not relabel science.json (Varg 3 Science) as Varg 2 Physics/Chemistry.
+- Next coding task: MAINS Subject → Unit → syllabus Topic → existing Type → separate Practice/Test dashboard on this preview branch. Preserve existing routes/data/theme. No merge/deploy without separate approval.
