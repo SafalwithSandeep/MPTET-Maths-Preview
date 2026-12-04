@@ -3,7 +3,7 @@
 Date: 2026-12-04
 Repository: SafalwithSandeep/MPTET-Maths-Preview
 Working branch: preview/four-section-hamburger-menu
-Status: Approved to proceed with preview-branch implementation; no live deployment approval.
+Status: Source implementation committed to `feature/integrated-four-section-menu`. Owner explicitly requested live deployment on 2026-12-04; release remains gated on full browser/regression QA and final diff review.
 
 ## Owner's confirmed target
 
@@ -78,10 +78,17 @@ Keep the same dark navy/blue/orange visual identity, typography, cards, buttons 
 - No duplicate question bank or question bodies.
 - No invented Type labels, unit/topic mappings, question counts or unavailable resources.
 - No changes to Supabase schema/data unless a documented requirement is approved.
-- Keep application changes on `preview/four-section-hamburger-menu` until reviewed.
+- Keep the implementation on `feature/integrated-four-section-menu` until its PR/diff and regression checks are reviewed.
 
 ## Current checkpoint
 
 - Owner has now explicitly confirmed that all four sections must be integrated into the live website and their topics/content/functions must work from their respective dashboards.
-- Current work in this checkpoint is source inspection and implementation planning. The real app's `index.html` has not yet been modified for the four-section integration.
-- Next coding action: implement only the actual app-shell navigation switch/drawer, then inspect the diff and run checks before proceeding to PRE dashboard wiring.
+- Implemented in `index.html` on `feature/integrated-four-section-menu`: desktop four-button horizontal navigation; mobile hamburger drawer; route links for PRE, MAINS, complete MEMO, Topic-wise PYQ, FLT Teaching/No Teaching, LIVE TEST and original PYQ papers.
+- PRE drawer entries are generated from the existing 12-section syllabus. MAINS drawer entries are generated from the 20-unit metadata and existing `mains.json` Unit labels.
+- The existing 29 Maths entries remain under Mathematics Units 1–10. All 29 IDs and 913 question records are preserved. The user-directed display grouping is structural; it does not claim question-level NCERT classification is complete.
+- MAINS direct drawer navigation sets `P.varg=3`; PRE navigation sets `P.varg=2`, so existing Practice/Test handlers retain the correct mode.
+- PYQ drawer shortcuts use existing routes and category filters; original papers and Topic-wise PYQ remain separate.
+- Source-level JavaScript syntax check passed. Source checks confirm 20 unit metadata entries (10 Maths, 5 Physics, 5 Chemistry), 29 unique Maths topic/type IDs and the 913 existing question records.
+- No Supabase schema/data, student records, `memo-v3.html`, `memo.json`, root Worker config or Cloudflare deployment was changed.
+- Not yet verified: actual browser rendering, Android widths, keyboard/focus behavior, live OAuth, test submission, PYQ file opening and full student regression.
+- Next: review the complete branch diff, run browser/device regression from an authorized browser, then merge/deploy only if all checks pass. The owner has requested deployment, but do not describe it as complete until Cloudflare confirms the new version and live smoke tests pass.
