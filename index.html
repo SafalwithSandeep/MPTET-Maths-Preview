@@ -7,7 +7,23 @@
 :root[data-theme="light"]{--bg:#f4f6fb;--cd:#fff;--tx:#14213d;--mu:#5b6478;--bd:#dde3ee}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,"Noto Sans Devanagari",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 #m{max-width:720px;margin:0 auto;padding:10px 14px}
-.top{position:sticky;top:0;z-index:9;display:flex;gap:8px;align-items:center;background:var(--bg);padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--bd)}.top b{flex:1}
+.top{position:sticky;top:0;z-index:9;display:flex;gap:8px;align-items:center;background:var(--bg);padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--bd)}.top b{flex:1;min-width:70px}
+.menu-toggle{display:none;min-width:42px;width:42px;padding:6px;font-size:22px;line-height:1;background:#ffffff18!important;border:1px solid #ffffff55!important;color:#fff!important}
+.menu-backdrop{display:none}.mobile-drawer{display:none}
+.drawer-group{border:1px solid var(--bd);border-radius:12px;background:var(--cd);margin:9px 0;overflow:hidden}
+.drawer-group>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;font-weight:750;cursor:pointer}
+.drawer-group>summary::-webkit-details-marker{display:none}.drawer-group>summary:after{content:'⌄';margin-left:auto;color:var(--mu);font-size:18px}.drawer-group[open]>summary:after{content:'⌃'}
+.drawer-number{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#1e3a8a;color:#bfdbfe;font-size:12px}
+.drawer-links{display:grid;gap:6px;padding:0 10px 10px}.drawer-links button{width:100%;text-align:left;min-height:44px;border-radius:10px;background:var(--bg);font-size:14px}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 14px;border-bottom:1px solid var(--bd);margin-bottom:10px}
+.drawer-head small{display:block;color:#93c5fd;font-size:10px;letter-spacing:1.2px;font-weight:800}.drawer-head b{font-size:19px}
+.drawer-subhead{font-size:12px;color:#93c5fd;font-weight:800;letter-spacing:.4px;padding:8px 4px 2px}.drawer-foot{font-size:12px;color:var(--mu);padding:12px 4px;border-top:1px solid var(--bd);margin-top:10px}
+.mobile-drawer button:focus-visible,.menu-toggle:focus-visible,.drawer-group summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(max-width:767px){#dashnav{display:none}.menu-toggle{display:block}.top{gap:6px;padding-left:10px;padding-right:10px}.top b{font-size:14px;min-width:55px}.top select{display:none}.top button:not(.menu-toggle){min-width:36px;padding:6px 8px}.logo{width:32px;height:32px}
+.menu-backdrop{display:block;position:fixed;inset:0;background:#020617b8;z-index:49;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.mobile-drawer{display:flex;flex-direction:column;position:fixed;z-index:50;top:0;bottom:0;left:0;width:min(88vw,380px);padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-right:1px solid var(--bd);box-shadow:18px 0 55px #0008;transform:translateX(-105%);transition:transform .22s ease}
+#mobileMenuContent{overflow-y:auto;overscroll-behavior:contain;flex:1;padding-bottom:12px}body.menu-open{overflow:hidden}body.menu-open .menu-backdrop{opacity:1;visibility:visible}body.menu-open .mobile-drawer{transform:translateX(0)}}
+@media(min-width:768px){.mobile-drawer,.menu-backdrop{display:none!important}}
 #dashnav{position:sticky;top:58px;z-index:8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--bd)}
 #dashnav button{min-width:0;min-height:42px;padding:8px 4px;border-radius:11px;font-size:13px;font-weight:650;line-height:1.2;background:var(--cd);border:1px solid var(--bd);color:var(--tx);white-space:normal}
 #dashnav button.active{background:var(--pr);border-color:var(--pr);color:#fff;box-shadow:0 2px 8px #0002}
@@ -76,7 +92,7 @@ button.p{background:linear-gradient(135deg,#e8772e,#f59e0b)!important}
 .weekly-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:5px 2px 12px;border-bottom:1px solid var(--bd)}
 .weekly-modal-head h2{margin:3px 0;font-size:21px}.weekly-kicker{font-size:11px;letter-spacing:1.4px;color:#c084fc;font-weight:800}.weekly-close{min-height:36px;padding:5px 10px;border-radius:10px}.weekly-popup-rows{display:grid;gap:7px;padding:12px 0}.weekly-note{padding:11px;border-radius:12px;background:linear-gradient(100deg,#4f46e533,#ec489933);font-size:13px}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script></head><body>
-<div class="top" id="top"></div><div id="dashnav" aria-label="मुख्य डैशबोर्ड"></div><div id="m"><div class="cd mu">लोड हो रहा है…</div></div><nav id="nv"></nav>
+<div class="top" id="top"></div><div id="dashnav" aria-label="मुख्य डैशबोर्ड"></div><div class="menu-backdrop" id="menuBackdrop" onclick="closeMobileMenu()" aria-hidden="true"></div><aside class="mobile-drawer" id="mobileDrawer" aria-label="मुख्य मेनू" aria-hidden="true" tabindex="-1"><div class="drawer-head"><div><small>SAFAL WITH SANDEEP</small><b>मुख्य Menu</b></div><button id="menuClose" type="button" aria-label="मेनू बंद करें" onclick="closeMobileMenu()">✕</button></div><div id="mobileMenuContent"></div><div class="drawer-foot">चार मुख्य सेक्शन · मौजूदा student data और progress सुरक्षित</div></aside><div id="m"><div class="cd mu">लोड हो रहा है…</div></div><nav id="nv"></nav>
 <script>
 const D={att:{},bm:[],gd:[],ts:{},hist:[],name:'',tgt:'',lang:'hi',varg:2,theme:'dark',st:[0,''],last:''};
 let P=Object.assign({},D);try{Object.assign(P,JSON.parse(localStorage.getItem('mp5')||'{}'))}catch(e){}
@@ -106,11 +122,38 @@ function switchDashboard(key){
  if(key==='memo'){P.varg=4;sv();go('home');memoPop();return}
  if(key==='pyq'){go('pyqDashboard');return}
 }
+function toggleMobileMenu(force){
+ const drawer=$('#mobileDrawer'),button=$('#menuToggle');
+ const open=typeof force==='boolean'?force:!document.body.classList.contains('menu-open');
+ if(open&&V==='tt'&&S&&S.m==='ts'){alert('टेस्ट के दौरान मेनू नहीं खुलेगा। आपका Timer और Test सुरक्षित रहेगा।');return}
+ document.body.classList.toggle('menu-open',open);
+ if(drawer)drawer.setAttribute('aria-hidden',open?'false':'true');
+ if(button)button.setAttribute('aria-expanded',open?'true':'false');
+ if(open){const close=$('#menuClose');if(close)close.focus()}else if(button)button.focus();
+}
+function closeMobileMenu(){if(document.body.classList.contains('menu-open'))toggleMobileMenu(false)}
+function openMenuRoute(route,args){closeMobileMenu();go(route,args||{})}
+function openMenuDashboard(key){closeMobileMenu();switchDashboard(key)}
+function renderMobileMenu(){
+ const root=$('#mobileMenuContent');if(!root)return;
+ const pre=vsec(2)||[],mains=MAINS_UNIT_META||[],mainsSec=SY?.extra?.sections?.find(c=>c.id==='mains');
+ const groups=[{title:'Mathematics · Units 1–10',from:1,to:10},{title:'Physics · Units 11–15',from:11,to:15},{title:'Chemistry · Units 16–20',from:16,to:20}];
+ const preLinks=pre.map(c=>'<button type="button" data-route="preSection" data-args=\''+E(JSON.stringify({id:c.id}))+'\'>'+E(nm(c))+'</button>').join('');
+ const unitLinks=groups.map(g=>'<div class="drawer-subhead">'+g.title+'</div>'+mains.filter(u=>u.n>=g.from&&u.n<=g.to).map(u=>{const count=u.subject==='Maths'?(mainsSec?.types||[]).filter(t=>t.label==='Unit '+u.n).length:0;return '<button type="button" data-route="mainsUnit" data-args=\''+E(JSON.stringify({unit:u.n}))+'\'>Unit '+u.n+' · '+E(u.title)+(u.subject==='Maths'?' · '+count+' Topics':'')+'</button>'}).join('')).join('');
+ const active=k=>(k==='pre'&&(V==='preDashboard'||V==='preSection'))||(k==='mains'&&(V==='mainsDashboard'||V==='mainsUnit'))||(k==='memo'&&P.varg===4&&V==='home')||(k==='pyq'&&String(V).startsWith('pyq'));
+ root.innerHTML='<button type="button" data-route="home">🏠 Home</button>'+
+ '<details class="drawer-group" '+(active('pre')?'open':'')+'><summary><span class="drawer-number">01</span> Varg 2 PRE</summary><div class="drawer-links"><button type="button" data-route="preDashboard">PRE Dashboard · 12 Sections</button><div class="drawer-subhead">Syllabus Sections</div>'+preLinks+'</div></details>'+
+ '<details class="drawer-group" '+(active('mains')?'open':'')+'><summary><span class="drawer-number">02</span> Varg 2 MAINS · 20 Units</summary><div class="drawer-links"><button type="button" data-route="mainsDashboard">MAINS Dashboard · All 20 Units</button>'+unitLinks+'</div></details>'+
+ '<details class="drawer-group" '+(active('memo')?'open':'')+'><summary><span class="drawer-number">03</span> MƎMO</summary><div class="drawer-links"><button type="button" data-dashboard="memo">पूरा मौजूदा MEMO खोलें</button><div class="mu">सभी पुराने sections, parts, questions और progress सुरक्षित रहेंगे।</div></div></details>'+
+ '<details class="drawer-group" '+(active('pyq')?'open':'')+'><summary><span class="drawer-number">04</span> PYQ</summary><div class="drawer-links"><button type="button" data-route="pyqDashboard">PYQ Dashboard</button><button type="button" data-route="pyqall">Topic-wise PYQ Library</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"flt-teaching"}\'>FLT Test · Teaching</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"flt-no-teaching"}\'>FLT Test · No Teaching</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"live"}\'>LIVE TEST</button><button type="button" data-route="pyqtests">Original PYQ Exam Papers</button></div></details>'+
+ '<button type="button" data-route="te">📝 Test</button><button type="button" data-route="rv">🔁 Revision</button><button type="button" data-route="pf">👤 Profile</button>';
+ root.onclick=e=>{const b=e.target.closest('[data-route],[data-dashboard]');if(!b)return;if(b.dataset.dashboard){openMenuDashboard(b.dataset.dashboard);return}let args={};try{args=JSON.parse(b.dataset.args||'{}')}catch(_){}openMenuRoute(b.dataset.route,args)};
+}
 function go(v,x){if(v==='home'&&V!=='home')weeklyHomeShown=false;V=v;X=x||{};try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}render()}
 function render(){if(V==='tt'&&!U){clearInterval(tk);V='login';S=null}document.documentElement.dataset.theme=P.theme;if(S&&S.m==='ts')saveTestProgress();try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}if(!P.varg)P.varg=2;
-$('#top').innerHTML=`<img class="logo" src="logo.jpg" alt="logo"><b>MPTET Maths</b><select style="width:auto" onchange="P.varg=+this.value;sv();go(V);if(P.varg==4)memoPop()"><option value="2" ${P.varg!=3?'selected':''}>Varg 2 · PRE</option><option value="3" ${P.varg==3?'selected':''}>Varg 2 · MAINS</option><option value="4" ${P.varg==4?'selected':''}>MƎMO</option></select><button onclick="P.lang=hi()?'en':'hi';sv();render()">${hi()?'A':'अ'}</button><button onclick="P.theme=P.theme=='dark'?'light':'dark';sv();render()">${P.theme=='dark'?'☀':'☾'}</button>`;
+$('#top').innerHTML=`<button id="menuToggle" class="menu-toggle" type="button" aria-label="मुख्य मेनू खोलें" aria-controls="mobileDrawer" aria-expanded="false" onclick="toggleMobileMenu()">☰</button><img class="logo" src="logo.jpg" alt="logo"><b>MPTET Maths</b><select style="width:auto" onchange="P.varg=+this.value;sv();go(V);if(P.varg==4)memoPop()"><option value="2" ${P.varg!=3?'selected':''}>Varg 2 · PRE</option><option value="3" ${P.varg==3?'selected':''}>Varg 2 · MAINS</option><option value="4" ${P.varg==4?'selected':''}>MƎMO</option></select><button aria-label="भाषा बदलें" onclick="P.lang=hi()?'en':'hi';sv();render()">${hi()?'A':'अ'}</button><button aria-label="थीम बदलें" onclick="P.theme=P.theme=='dark'?'light':'dark';sv();render()">${P.theme=='dark'?'☀':'☾'}</button>`;
 $('#dashnav').innerHTML=[['pre','VARG 2<br>PRE',P.varg==2&&!V.startsWith('pyq')],['mains','VARG 2<br>MAINS',P.varg==3&&!V.startsWith('pyq')],['memo','MƎMO',P.varg==4&&!V.startsWith('pyq')],['pyq','PYQ',V==='pyqDashboard'||V==='pyqtests'||V==='pyqall'||V==='pyqex']].map(d=>'<button type="button" class="'+(d[2]?'active ':'')+(d[0]==='pyq'?'pyq':'')+'" onclick="switchDashboard(\''+d[0]+'\')">'+d[1]+'</button>').join('');
-$('#nv').innerHTML=[['home','🏠','होम'],['te','📝','टेस्ट'],['pyqtests','📚','PYQ EXAM TEST'],['rv','🔁','रिवीज़न'],['pf','👤','प्रोफ़ाइल']].map(t=>`<a class="${V==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</a>`).join('');
+renderMobileMenu();$('#nv').innerHTML=[['home','🏠','होम'],['te','📝','टेस्ट'],['pyqtests','📚','PYQ EXAM TEST'],['rv','🔁','रिवीज़न'],['pf','👤','प्रोफ़ाइल']].map(t=>`<a class="${V==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</a>`).join('');
 document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();if(V!=='tt'&&V!=='rs'&&V!=='ta'){const rp=readTestProgress();if(rp&&rp.state&&rp.state.m==='ts')$('#m').insertAdjacentHTML('afterbegin','<div class="cd" style="--c:#10b981"><b>⏸ आपका एक टेस्ट अधूरा है</b><div class="mu">'+E(rp.state.ti||'टेस्ट')+' · प्रश्न '+(Number(rp.state.i||0)+1)+'/'+rp.state.L.length+'</div><button class="g w" onclick="resumeSavedTest()">Resume Test जारी रखें</button><button class="w" onclick="if(confirm(\'अधूरा टेस्ट हटाकर नया शुरू करें?\')){clearTestProgress();render()}">पुरानी प्रोग्रेस हटाएँ</button></div>')}scrollTo(0,0);mth();if(V=='lb')loadLeaderboard();if(V==='home'){loadWeeklyHomeBoard();if(!weeklyHomeShown){weeklyHomeShown=true;showWeeklyPopup(null,false)}}}
 const imgs2=(q,full)=>((full?[q.img]:[q.imgTest||q.img]).filter(Boolean)).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 const imgs=q=>((S&&S.m=='ts'&&q.imgTest)?[q.imgTest]:(q.imgs||(q.img?[q.img]:[]))).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
@@ -219,12 +262,15 @@ function pyqDashboard(){
  const teaching=HTMLT.filter(t=>t.category==='flt-teaching'),noTeaching=HTMLT.filter(t=>t.category==='flt-no-teaching');
  const flt=(title,items)=>'<div class="cd" style="--c:#0ea5e9"><b>'+title+'</b>'+ (items.length?items.map(htmlTestCard).join(''):'<div class="mu" style="margin-top:8px">अभी कोई टेस्ट उपलब्ध नहीं है। Admin Panel से इस श्रेणी का CBT HTML टेस्ट अपलोड किया जा सकता है।</div>')+'</div>';
  const live=LV.length?LV.map(t=>'<div class="cd in"><b>🔴 '+E(t.name)+'</b><div class="mu">'+t.qs.length+' प्रश्न · '+t.mins+' मिनट</div><button class="p w" onclick="startLive('+t.id+')">LIVE TEST शुरू करें</button></div>').join(''):'<div class="mu">अभी कोई Live Test चालू नहीं है।</div>';
+ const filter=X.category||'all',back='<button class="w" onclick="go(\\'pyqDashboard\\')">← PYQ Dashboard</button>';
+ if(filter==='flt-teaching')return '<h1>🧑‍🏫 FLT Test · Teaching</h1>'+flt('उपलब्ध Teaching FLT',teaching)+back;
+ if(filter==='flt-no-teaching')return '<h1>📝 FLT Test · No Teaching</h1>'+flt('उपलब्ध No Teaching FLT',noTeaching)+back;
+ if(filter==='live')return '<h1>🔴 LIVE TEST</h1><div class="cd">'+live+'</div>'+back;
  return '<h1>📚 PYQ Dashboard</h1><div class="mu">PYQ अभ्यास, FLT और Live Test के लिए अपना सेक्शन चुनें।</div>'+
- '<div class="cd" style="--c:#f59e0b"><b>📖 Topic-wise Questions</b><div class="mu">'+EX.length+' Exam collections उपलब्ध</div><button class="p w" onclick="go(\'pyqall\')">Topic-wise PYQ खोलें</button></div>'+
- flt('🧑‍🏫 FLT Test · Teaching',teaching)+
- flt('📝 FLT Test · No Teaching',noTeaching)+
+ '<div class="cd" style="--c:#f59e0b"><b>📖 Topic-wise Questions</b><div class="mu">'+EX.length+' Exam collections उपलब्ध</div><button class="p w" onclick="go(\\'pyqall\\')">Topic-wise PYQ खोलें</button></div>'+
+ flt('🧑‍🏫 FLT Test · Teaching',teaching)+flt('📝 FLT Test · No Teaching',noTeaching)+
  '<div class="cd" style="--c:#ef4444"><b>🔴 LIVE TEST</b>'+live+'</div>'+
- '<div class="cd" style="--c:#6366f1"><b>📄 Original PYQ Exam Papers</b><div class="mu">Original HTML papers और indexed shifts</div><button class="p w" onclick="go(\'pyqtests\')">PYQ Exam Papers खोलें</button></div>';
+ '<div class="cd" style="--c:#6366f1"><b>📄 Original PYQ Exam Papers</b><div class="mu">Original HTML papers और indexed shifts</div><button class="p w" onclick="go(\\'pyqtests\\')">PYQ Exam Papers खोलें</button></div>';
 }
 function pyqFileSortKey(f){const m=String(f.filename||f.path||'').match(/_(\d{1,2})(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i);const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};const d=m?(months[m[2].toLowerCase()]*100+Number(m[1])):999999;const sh=Number((String(f.filename||'').match(/Shift(\d+)/i)||[])[1]||0);return d*10+sh}
 function resumeBridgeScript(key){return '<script>(function(){var K='+JSON.stringify(key)+';function save(){try{if(done)return;parent.postMessage({type:"memo-resume-save",key:K,state:{st:st,cur:cur,left:left}},"*")}catch(e){}}var R=render;render=function(){R.apply(this,arguments);save()};var G=go;go=function(){G.apply(this,arguments);save()};var T=tick;tick=function(){T.apply(this,arguments);save()};var U=submit;submit=function(){try{parent.postMessage({type:"memo-resume-clear",key:K},"*")}catch(e){}return U.apply(this,arguments)};window.addEventListener("beforeunload",save);window.addEventListener("message",function(e){if(e.source!==parent||!e.data||e.data.type!=="memo-resume-data"||e.data.key!==K||!e.data.state)return;if(confirm("आपका पिछला टेस्ट अधूरा है। वहीं से Resume करना चाहते हैं?")){try{st=e.data.state.st;cur=e.data.state.cur;left=e.data.state.left;done=false;render()}catch(x){}}else{parent.postMessage({type:"memo-resume-clear",key:K},"*")}});parent.postMessage({type:"memo-resume-ready",key:K},"*")})();<\/script>'}
