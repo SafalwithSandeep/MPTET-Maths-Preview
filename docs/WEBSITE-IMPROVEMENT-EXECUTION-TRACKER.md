@@ -162,3 +162,16 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Hard preservation rules reaffirmed: keep the five bottom-nav destinations; preserve Home welcome/quote; preserve `memo-v3.html` byte-for-byte and all MEMO content; keep the existing question bank and Type IDs; do not invent Type labels or unverified mappings; retain one navy/blue/orange theme; no live deployment or Worker rename.
 - No application source, question data, Supabase, Cloudflare or live site was changed in this checkpoint.
 - **Next coding step:** implement the real app-shell four-section navigation on this preview branch only, then inspect the diff and run available checks before wiring PRE dashboard content.
+
+
+### 2026-12-04 — Step 1 complete: actual app-shell dashboard switcher
+- Modified the real `index.html` on `preview/four-section-hamburger-menu`; this is no longer only a static preview.
+- Added a four-button dashboard switcher below the existing header: VARG 2 PRE, VARG 2 MAINS, MƎMO and PYQ. It uses the existing CSS theme variables, responsive four-column layout and active-state highlighting.
+- PRE and MAINS selections update the existing `P.varg` setting and open the existing Home route. The existing top selector, language/theme controls and five-item bottom navigation were preserved.
+- MƎMO selection updates the existing mode and opens the existing MEMO popup/iframe. `memo-v3.html` and `memo.json` were not edited.
+- PYQ selection opens the existing `pyqtests` route. Existing Topic-wise PYQ route remains accessible from that section.
+- Static JavaScript syntax validation passed for the inline application script using a JavaScript parser (`new Function`); source checks confirmed the switcher container, handler and render code are present.
+- Commit: `dc42b14cab7bd1b251371174b4e9c85f2ff97ae6`.
+- This is **navigation-shell integration only**. PRE/MAINS subject/unit/topic dashboards and the four PYQ sub-destinations are not yet fully implemented/verified. No live browser/mobile QA has been claimed.
+- No main-branch merge, Cloudflare change, live deployment, Supabase schema/data change, question-bank edit or MEMO source edit occurred.
+- **Next step:** implement and verify the PRE dashboard using the existing 12 syllabus sections and existing topic/type/question/practice/test routes; then separately implement MAINS 20-unit dashboard, MEMO navigation verification and PYQ dashboard destinations. Keep changes preview-only and update this tracker after each checkpoint.
