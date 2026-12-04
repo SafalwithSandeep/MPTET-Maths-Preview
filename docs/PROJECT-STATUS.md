@@ -277,7 +277,7 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Working branch: `feature/integrated-four-section-menu`, based on `preview/four-section-hamburger-menu`.
 - Updated `index.html` with desktop horizontal navigation and a responsive mobile hamburger drawer.
 - PRE links use the existing 12 syllabus sections and `preDashboard`/`preSection` routes.
-- MAINS links use all 20 unit entries and existing `mainsUnit` route. Mathematics Units 1–10 display the 29 existing `mains.json` entries according to their stored Unit labels; Physics Units 11–15 and Chemistry Units 16–20 remain visible without inventing Varg 2 question banks.
+- MAINS links use all 20 unit entries and existing `mainsUnit` route. Mathematics Units 1–10 display all 29 existing `mains.json` entries; `mn-C28` Differential Equations is grouped in Unit 10 with `mn-C29` Vector Analysis and Geometry. Physics Units 11–15 and Chemistry Units 16–20 remain visible without inventing Varg 2 question banks.
 - The 29 IDs and 913 question records were preserved. Probability remains under Unit 8 through the separate `pbq.json` source.
 - MEMO opens the complete existing experience. PYQ routes separate Topic-wise Library, Teaching FLT, No-Teaching FLT, LIVE TEST and original indexed exam papers.
 - Five bottom navigation destinations, Home greeting/quote code and existing MEMO iframe references remain in source.
