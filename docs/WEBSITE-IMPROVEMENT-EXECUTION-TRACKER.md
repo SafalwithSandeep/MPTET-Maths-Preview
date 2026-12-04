@@ -314,3 +314,14 @@ The owner approved the following refinement after reviewing the integrated menu 
 **Latest app source commit:** `210ee7eb7ee558ec769d6f4e0fa03f75da860405` (PYQ classification; includes prior PRE/nav commit `83d3169a0f895d957c4a12a51cb6825325624b6f`).
 **Current branch:** `feature/integrated-four-section-menu`.
 **Release state:** Preview source only; not ready to merge/deploy until browser QA and diff review.
+
+
+### PYQ hierarchy detail — 2026-12-04 follow-up
+
+- Teaching route is nested as Varg 2 PRE → Maths / Science and Varg 2 MAINS → Maths / Science.
+- The current `exam-index.json` contains Varg 2 PRE 2023 Maths only; the Science tile is intentionally shown as unavailable rather than inventing a paper. Varg 2 MAINS 2025 has both Maths and Science folders.
+- Non-Teaching route uses the existing MP ASI 2026 and Group 2 Sub Group 4 2026 indexed folders.
+- PYQ folder cards open the existing indexed shift list and original HTML launch behavior.
+- Latest app source commit: `553608af440fef460c7d99577a55a9c87cfd444a`.
+- JavaScript syntax check was rerun after the PYQ nesting change: PASS.
+- Preview Worker URL previously referenced could not be verified in this session. Do not send it as a current working preview link. A browser-hosted preview and full interaction QA are still pending.
