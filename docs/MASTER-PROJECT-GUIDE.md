@@ -163,7 +163,7 @@ Student / Admin browser
 - Supabase project reference and internal service details are documented in [ARCHITECTURE.md](./ARCHITECTURE.md) and [DATABASE.md](./DATABASE.md). Do not copy credentials or secret keys into GitHub.
 
 ### Important discrepancies to remember
-- `wrangler.jsonc` has `name = "memo"`, while the previously observed deployed Worker is `mptet-maths-preview`. Do not deploy or rename until release workflow is confirmed.
+- Owner confirmed on 2026-12-04: current Cloudflare Worker name is `mptet-maths-preview`; `memo` was the previous/old name. Root `wrangler.jsonc` targets the current/shared Worker. For branch previews, use a separately reviewed config with a different Worker name; never deploy preview code to the shared Worker.
 - Source references `exam_questions` and `type_overrides`, but these were not present in the public table listing during the recorded schema audit. Trace these code paths; do not create tables automatically.
 - Exact GitHub commit-to-Cloudflare deployed-asset equality has not been proven.
 - Public Storage buckets expose object reads independently of metadata active flags; verify content is intended to be public.
