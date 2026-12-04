@@ -118,3 +118,14 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - No Types/questions are to be renamed, merged, split, or moved based on the rough grouping alone. Owner retains final Type decisions.
 - Canonical document updated: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md.
 - Shared question-bank principle: reuse existing records with appropriate exam/subject/topic/type/source/year/shift metadata; do not duplicate question bodies.
+
+
+### 2026-12-04 — Read-only technical audit completed
+- Added `docs/TECHNICAL-AUDIT-2026-12-04.md` with source-level findings, PR/deployment caveats, and recommended next order.
+- Confirmed from current `main/index.html`: existing header selector and five bottom destinations; shared `tl()/ls()/ty()` flow; separate PYQ Exam Test and Topic-wise PYQ destinations.
+- Confirmed missing from current app source: hamburger/drawer and dedicated PRE/MAINS dashboard entry pages. The PRE/MAINS page is currently only a static preview; cards are not wired to live routes.
+- Topic-linked notes exist, but standalone Notes/PDF library/reader was not verified.
+- PR #2 remains open, draft and unmerged. Its Cloudflare preview record is tied to commit `1c79d61`, not current `main`.
+- Wrangler Worker-name discrepancy (`memo` in config vs `mptet-maths-preview` in prior deployment records) remains unresolved. No deployment or rename is authorized.
+- Documentation-only audit. No application source, question data, Supabase, Cloudflare or live site changed. No live browser/device QA was performed.
+- Next: owner reviews the dashboard mockup; then implement one approved source change on a preview branch and verify it before moving to the next workstream.
