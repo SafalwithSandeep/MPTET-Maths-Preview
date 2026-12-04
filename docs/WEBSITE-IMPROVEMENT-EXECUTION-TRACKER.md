@@ -206,3 +206,13 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - **Content limitation:** current code now supports FLT categories, but no claim is made that teaching/no-teaching papers are already uploaded; the live HTML test records are read from Supabase and were not inspected or changed in this checkpoint. The user-provided PDF question inventory still needs to be matched/imported before claiming all PYQ content is present.
 - No main merge, live deployment, Cloudflare/Worker changes, Supabase schema/data mutation or MEMO source changes.
 - **Next step:** verify the existing MEMO menu behavior and data loading, then inspect the current preview page in a browser/device if available. Afterwards reconcile the requested MAINS 20-unit subject map with the repository's actual source files before restructuring.
+
+
+### 2026-12-04 — Integration verification checkpoint
+- Corrected dashboard active-state logic so opening PYQ highlights only PYQ, not the previously selected PRE/MAINS/MEMO mode.
+- Re-fetched the final `index.html` from the working branch and parsed the full inline JavaScript successfully.
+- Static checks confirm `preDashboard`, `preSection`, `pyqDashboard`, `pyqtests` and `pyqall` are registered; four-section switcher container and both FLT upload categories are present.
+- Existing MEMO iframe reference remains in the application; `memo-v3.html` and `memo.json` were not edited.
+- No browser-based, Android-device, desktop, live Supabase content, or deployed-preview QA has been performed. Static syntax checks are not a substitute for those tests.
+- Latest application commit: `547acaf4b4117d5f2fa012b9f62ec2e9ea738bc7`.
+- Latest docs checkpoint is pending this entry. Continue on preview branch only.
