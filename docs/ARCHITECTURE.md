@@ -30,9 +30,9 @@ There is no separately verified application server/API backend in the current so
 
 ## 3. Hosting/runtime
 - Config file: `wrangler.jsonc`.
-- Current config content: `name: memo`, compatibility date `2025-01-01`, assets directory `./`.
-- Previously observed deployed Worker name: `mptet-maths-preview`.
-- **Configuration discrepancy:** the Wrangler config name and deployed Worker name differ. Do not rename or deploy until the owner confirms the intended deployment workflow and the actual CI/CD command.
+- Current config content: `name: mptet-maths-preview`, compatibility date `2025-01-01`, assets directory `./`.
+- Owner confirmed that `mptet-maths-preview` is the current Worker name and `memo` was its previous/old name (2026-12-04).
+- Root `wrangler.jsonc` therefore targets the existing/shared Worker. Do not use it for preview-branch deployment; create and verify a separate config with a distinct Worker name and approved release workflow.
 - Root asset directory means deployment inclusion/exclusion rules must be reviewed; `.assetsignore` is present.
 - Deployment metadata previously showed a live Worker, but exact GitHub commit-to-deployed-asset equality has not been proven.
 

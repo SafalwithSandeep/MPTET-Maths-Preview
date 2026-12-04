@@ -4,7 +4,16 @@
 >
 > Repository: `SafalwithSandeep/MPTET-Maths-Preview` · Branch: `main`  
 > Website: https://mptet-maths-preview.varg2math.workers.dev/  
-> Last guide update: 2026-12-02
+> Last guide update: 2026-12-04
+
+## Latest navigation implementation checkpoint — 2026-12-04
+
+- Implementation branch: `feature/integrated-four-section-menu` (not yet merged/deployed).
+- Desktop has four horizontal dashboard buttons: PRE, MAINS, MƎMO and PYQ. Mobile has a hamburger drawer with the same four groups.
+- MAINS uses all 20 units: Mathematics 1–10, Physics 11–15, Chemistry 16–20. The 29 existing `mains.json` Maths entries remain grouped by existing Unit labels; do not change IDs or question records.
+- Five fixed bottom-navigation destinations remain Home, Test, PYQ EXAM TEST, Revision and Profile.
+- The drawer reuses existing routes and content. Full MEMO and distinct PYQ destinations are preserved.
+- Source syntax check passed; real browser/device QA and live deployment remain pending. No Supabase or student data was changed.
 
 ## 1. What this website is
 
@@ -163,7 +172,7 @@ Student / Admin browser
 - Supabase project reference and internal service details are documented in [ARCHITECTURE.md](./ARCHITECTURE.md) and [DATABASE.md](./DATABASE.md). Do not copy credentials or secret keys into GitHub.
 
 ### Important discrepancies to remember
-- `wrangler.jsonc` has `name = "memo"`, while the previously observed deployed Worker is `mptet-maths-preview`. Do not deploy or rename until release workflow is confirmed.
+- Owner confirmed on 2026-12-04: current Cloudflare Worker name is `mptet-maths-preview`; `memo` was the previous/old name. Root `wrangler.jsonc` targets the current/shared Worker. For branch previews, use a separately reviewed config with a different Worker name; never deploy preview code to the shared Worker.
 - Source references `exam_questions` and `type_overrides`, but these were not present in the public table listing during the recorded schema audit. Trace these code paths; do not create tables automatically.
 - Exact GitHub commit-to-Cloudflare deployed-asset equality has not been proven.
 - Public Storage buckets expose object reads independently of metadata active flags; verify content is intended to be public.

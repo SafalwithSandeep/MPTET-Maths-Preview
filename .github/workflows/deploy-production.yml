@@ -1,0 +1,31 @@
+name: Deploy existing Cloudflare Worker
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy mptet-maths-preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout production source
+        uses: actions/checkout@v4
+
+      - name: Deploy static assets to existing Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 11a39e21e1706c22f6d15bbec052a4f9
+          wranglerVersion: "4.34.0"
+          command: deploy --config wrangler.jsonc

@@ -51,7 +51,7 @@ These instructions apply to AI coding agents and contributors working in this re
 
 ## 7. Deployment
 - Do not deploy automatically as part of a documentation-only or code-review task.
-- Current Wrangler config says `name = "memo"`, while the previously observed deployed Worker is `mptet-maths-preview`. Resolve this discrepancy with the owner/release workflow before running Wrangler deploy.
+- Owner-confirmed current/shared Cloudflare Worker name is `mptet-maths-preview`; `memo` was the old name. Root `wrangler.jsonc` targets the current/shared Worker. Never use it for an isolated preview deployment. The isolated preview config is `wrangler.preview.jsonc` and targets `mptet-maths-dashboard-preview`; after separate owner approval and Cloudflare account access are confirmed, use only `npx wrangler deploy --config wrangler.preview.jsonc`. Never use root `wrangler.jsonc` for preview deployment. A GitHub config edit does not deploy anything.
 - Do not claim GitHub source is live unless the deployed asset contents or build provenance are verified.
 
 ## 8. Documentation

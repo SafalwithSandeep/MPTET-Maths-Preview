@@ -1,3 +1,57 @@
+## Latest implementation checkpoint — Four-section navigation (2026-12-04)
+
+- Owner's latest instruction: implement the four-section navigation, connect all existing integrations/routes, arrange the 29 existing MAINS Maths entries unit-wise under the 20-unit syllabus, save all work in GitHub and deploy after checks.
+- Owner confirmed both presentations should coexist: desktop horizontal four-button dashboard menu and mobile hamburger drawer. They may be changed later.
+- Working branch: `feature/integrated-four-section-menu`, created from `preview/four-section-hamburger-menu`.
+- App source updated: `index.html` now contains the mobile drawer and desktop dashboard navigation. Menu routes connect to existing PRE, MAINS, full MEMO, Topic-wise PYQ, FLT Teaching, FLT No Teaching, LIVE TEST and original PYQ exam-paper routes.
+- PRE menu links are generated from existing 12-section data. MAINS menu shows all 20 units: Mathematics 1–10, Physics 11–15, Chemistry 16–20. Existing 29 `mains.json` entries are displayed under Mathematics Units 1–10. `mn-C28` (Differential Equations) is assigned to Unit 10 alongside `mn-C29` (Vector Analysis and Geometry), matching the supplied syllabus. Preserve IDs, titles and all 913 question records; do not rename/merge/split/delete/duplicate them.
+- Unit-wise display grouping follows the owner instruction and the supplied syllabus. It is not a claim that every question has completed question-level NCERT classification.
+- MAINS reuses existing `ty()`, `startP()`, `startT()` handlers. Direct PRE/MAINS drawer navigation sets the correct `P.varg` context. Probability remains inside Unit 8 through the separate `pbq.json` source.
+- Drawer behavior: backdrop/close button, Escape-to-close, focus return, one expanded section at a time, background scroll lock, bottom nav remains unobstructed, and drawer does not open during an active timed test.
+- PYQ category shortcuts are distinct; Topic-wise library and original exam papers remain separate.
+- Source-level JavaScript syntax check passed. Source inspection confirms 20 unit metadata entries, 29 unique Maths IDs, 913 questions and the five existing bottom-nav labels. This is not browser/E2E verification.
+- No Supabase schema/data/student records, `memo-v3.html`, `memo.json`, root Worker config or Cloudflare deployment changed.
+- Owner explicitly requested deployment. **Deployment is still pending** until full branch diff review, desktop/mobile browser QA, authorized test-flow regression and safe release checks complete. Do not claim the live site has changed.
+- Draft PR: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6 (open draft PR; not merged).
+
+## Owner clarification — Cloudflare Worker name (2026-12-04)
+
+- The correct/current Cloudflare Worker name for the existing website is **`mptet-maths-preview`**.
+- **`memo` was the previous/old Worker name**; it is not the current deployment target name.
+- The owner has explicitly confirmed this naming in chat. Use `mptet-maths-preview` in current deployment documentation and the root `wrangler.jsonc` configuration.
+- The public website URL remains `https://mptet-maths-preview.varg2math.workers.dev/`.
+- This clarification updates GitHub source/configuration only. It does **not** authorize or perform a deployment, merge to `main`, change Cloudflare settings, or touch Supabase/student data.
+- For isolated branch previews, do **not** deploy using the root config as-is: it now identifies the shared/current Worker. First prepare a separate preview config with a distinct Worker name and verify the approved release workflow. Never point a preview deployment at `mptet-maths-preview`.
+
+## Owner-approved visual consistency and MAINS Type actions (2026-12-04)
+
+- Owner confirmed the menu design direction and requested one consistent colour theme/UI pattern throughout the student website so students are not confused when moving between PRE, MAINS, MEMO and PYQ.
+- Keep the existing dark navy/blue/orange visual identity consistent across all sections: same typography hierarchy, card treatment, spacing, navigation states and button language. Section identity may use labels/icons, not unrelated colour themes.
+- Varg 2 MAINS student flow: Subject → Unit → Topic → owner-defined Type. Immediately after each Type, show two distinct actions: **Practice** and **Test**. Both must use that same Type's existing question records; Practice is for untimed/learning-oriented solving and Test is a test-mode attempt with submission/result flow, subject to existing app capabilities.
+- Do not invent or assign Type names. Keep the owner's Type taxonomy unchanged. Do not duplicate question records or create disconnected demo question banks.
+- Updated previews/four-section-hamburger-menu-preview.html on branch preview/four-section-hamburger-menu, commit 205f518c1e11db0ce649c10c86e6776b23780db8. The MAINS detail panel now shows separate Practice and Test buttons after an owner-defined Type placeholder; buttons explicitly state that real routes are not wired in this static mockup.
+- This remains design-only. No live index.html, question data, MEMO files, database, Worker or deployment changed. Next: owner reviews the full student-view preview; only after approval plan source implementation on a preview branch.
+
+## MEMO menu clarification (2026-12-04)
+
+- Owner clarified that opening MEMO from the new hamburger menu must retain the **entire existing MEMO dropdown/content**, not replace it with a simplified list of Saved Notes / Revision / Important Questions.
+- Current app source uses the full MEMO experience via `memo-v3.html`, loads its data from `memo.json`, and has existing MEMO progress rendering/route logic in `index.html`. Preserve all existing content, sections, parts, questions, features and progress behavior byte-for-byte where applicable.
+- Updated the menu prototype to make MEMO a doorway into the full existing MEMO experience. This prototype is still not wired to the real iframe/routes and is not deployed.
+
+## Four-section hamburger menu preview (2026-12-04)
+
+- Added interactive static preview: `previews/four-section-hamburger-menu-preview.html`.
+- Dedicated branch: `preview/four-section-hamburger-menu`; preview commit: `e28a52ce901e27ad86de4ceb3a951099930a11f7`.
+- Proposed top-level hamburger menu has exactly four expandable sections: `Varg 2 PRE`, `Varg 2 MAINS`, `MEMO`, `PYQ`.
+- PRE flow reflects owner's handwritten sitemap: Syllabus → Advanced Maths / Arithmetic Maths → Topic → owner-defined Type → Practice / Test. Arithmetic examples include Percentage, Profit & Loss, SI/CI, Ratio & Proportion, Mixture & Alligation, Partnership, Average, Age, Time & Work, Pipes & Cistern, Speed/Distance, Boat & Stream, Train. Advanced Maths examples include Number System, Algebra, Geometry, Trigonometry, Mensuration, Quadratic and Statistics.
+- MAINS submenu reflects 20-unit grouping: Mathematics Units 1–10, Physics 11–15, Chemistry 16–20; intended flow Unit → Topic → Type → Practice/Test.
+- MEMO includes saved notes/revision list/important questions as proposed navigation.
+- PYQ includes Topic-wise PYQ, MPTET 2018/2023, MPST 2025, FLT Teaching and FLT Non-teaching as proposed categories. Verify actual data availability before connecting.
+- Preview is responsive and interactive (hamburger opens drawer, four sections expand, items update a flow panel). It is a static mockup, not wired to real routes/data and is not deployed/live.
+- Based on uploaded `site map acche se karna hai.pdf` (pages 1–3). No existing application source, question bank, memo data or live website changed.
+- Owner review required before source implementation. Preserve existing five bottom-navigation destinations unless owner approves a change. Do not invent/assign Type labels; owner retains taxonomy authority.
+
+
 ## Technical audit — current app baseline (2026-12-04)
 
 - Read-only audit saved at `docs/TECHNICAL-AUDIT-2026-12-04.md`.
@@ -122,3 +176,146 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Do not create, rename, merge, split, or move Types/questions on the basis of the preliminary grouping alone. User retains final authority over Type decisions.
 - Canonical doc updated to make this explicit: docs/MPTST-2025-20-UNIT-DASHBOARD-FLOW.md.
 - Shared-bank rule remains: reuse question records with exam/subject/topic/type/source/year/shift mapping; never duplicate question bodies.
+
+
+## Owner approval — proceed with actual four-section website integration (2026-12-04)
+
+- Owner explicitly approved integrating **Varg 2 PRE, Varg 2 MAINS, MEMO and PYQ** into the actual website. Each must have its own dashboard; students can switch dashboards and open the corresponding topics, content and working functions.
+- This authorizes preview-branch implementation only. It does **not** authorize merging to `main`, changing Cloudflare Worker configuration, or deploying the live website.
+- Canonical implementation plan: `docs/FOUR-SECTION-LIVE-INTEGRATION-PLAN.md`.
+- Execution log updated: `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md`.
+- Latest documentation checkpoint commit: `a34d3361f8280afb78f286c72b2cef9e7438843d` on `preview/four-section-hamburger-menu` (plan file created immediately before it).
+- Actual `index.html` inspection confirms this is a single-page app. It already has a PRE/MAINS/MEMO selector, the exact five-item bottom navigation, `VW` route registry, reusable `tl()/ls()/ty()` topic/type flow, separate PYQ Exam Test and Topic-wise PYQ routes, and MEMO integration through `memo-v3.html` / `memo.json`.
+- The four-section menu and PRE/MAINS dashboard pages currently available are static previews only; actual app navigation/dashboard integration has not yet been coded.
+- Preserve existing Home welcome/quote verbatim; keep the five bottom navigation destinations; preserve `memo-v3.html` byte-for-byte and all MEMO data/features/progress; reuse existing question records and Type IDs; never invent Type labels or unverified topic mappings; maintain the same dark navy/blue/orange theme.
+- No app source, question data, Supabase, Cloudflare or live deployment was changed in this approval/documentation checkpoint.
+- **Exact next action for the next session:** implement the four-section navigation in the real app shell on `preview/four-section-hamburger-menu` only. Wire menu actions to existing routes safely; do not leave dead buttons. Inspect the diff and run available syntax/static checks. Then implement PRE dashboard, MAINS 20-unit dashboard, MEMO entry and PYQ dashboard in separate verified steps. Update this handoff and tracker after every step.
+
+
+## Progress update — actual four-section switcher committed (2026-12-04)
+
+- Implemented the first real integration step in `index.html` on `preview/four-section-hamburger-menu`.
+- Four dashboard switcher buttons now render below the header: VARG 2 PRE, VARG 2 MAINS, MƎMO and PYQ. Active dashboard state is highlighted; layout adapts to narrow mobile widths and uses existing theme CSS variables.
+- PRE/MAINS update the existing `P.varg` mode and route to Home; MEMO opens the existing MEMO popup/iframe; PYQ opens the existing `pyqtests` route. Existing header controls and five-item bottom navigation remain in place.
+- JavaScript parse check passed for the inline app script. Commit: `dc42b14cab7bd1b251371174b4e9c85f2ff97ae6`.
+- Tracker checkpoint commit: `d7622614b66fa4f11ed7aa297ddeb55340cebf6b`.
+- Important scope: this is only the navigation shell. It does not yet deliver the fully redesigned PRE/MAINS dashboards or all requested PYQ modes (Topic-wise, FLT Teaching, FLT No Teaching, LIVE TEST). Do not describe those as complete.
+- No live deployment, main merge, Worker changes, Supabase schema/data changes, question edits or MEMO source edits.
+- **Next exact task:** build the actual PRE dashboard using existing 12-section syllabus data and existing topic/type/question/practice/test handlers; preserve existing data IDs. Validate and commit it, then update tracker and handoff.
+
+
+## Progress update — PRE dashboard and MAINS topic actions (2026-12-04)
+
+- Added a real `preDashboard` route from the verified `syllabus.json` Varg 2 data. It shows the 12 PRE syllabus sections; selecting a section opens its Topics/Types with both Practice and Test actions, using existing question IDs and `startP()` / `startT()`.
+- PRE dashboard switch now opens this route.
+- MAINS switch opens the existing MAINS Practice listing. For MAINS (`P.varg==3`), each Type now shows separate Practice and Test buttons, both wired to existing handlers.
+- JavaScript parse validation passed. Application commit: `d60468a85243212543770307cd628a555bc1786e`. Tracker commit: `aa70558fb6b58da62028323f96f7033e7473f93e`.
+- **Important source mismatch:** actual `mains.json` contains 29 Maths chapter/topic entries; `pbq.json` contains 9 Probability types; `science.json` is labelled “MPESB Varg 3 Mains 2025 · Science” and contains 21 types. This does not verify the requested Varg 2 20-unit grouping (Maths 1–10, Physics 11–15, Chemistry 16–20). Do not relabel Varg 3 Science as Varg 2 Physics/Chemistry or invent a 20-unit mapping. Ask owner for the correct source/index before restructuring.
+- Next task: audit PYQ data and routes to map Topic-wise Questions, FLT Test Teaching, FLT Test No Teaching, LIVE TEST and original indexed papers to existing verified content. No dead controls.
+
+
+## Progress update — PYQ dashboard and FLT upload support (2026-12-04)
+
+- Added `pyqDashboard` and wired the top PYQ switch to it.
+- Dashboard destinations: Topic-wise Questions (`pyqall` / `EX`), FLT Teaching (`flt-teaching`), FLT No Teaching (`flt-no-teaching`), active LIVE TEST records (`LV` / `startLive()`), and Original PYQ Exam Papers (`pyqtests` / indexed HTML files).
+- Admin HTML-test upload selector now supports the two FLT categories. The existing HTML-test player/storage flow is reused.
+- Empty FLT/Live lists show an explicit not-yet-available message. The presence of FLT content in Supabase has not been verified; do not claim those tests are already uploaded.
+- JavaScript syntax validation passed. Application commits: `48c4aff208f87a41a96571f68d6ce593019dacd9`, `649f4659ecc7d27cc4b2fbcc3f0dcff0a7e42627`. Tracker commit: `0a14f93c6cdd3c05a8a0300ebdbb2eddcdabfbc1`.
+- Next: verify existing MEMO menu/data behavior; perform browser/mobile preview QA if available; reconcile the requested 20-unit MAINS structure with current source files before any regrouping. Keep all work on preview branch and do not deploy.
+
+
+## Latest verification checkpoint (2026-12-04)
+
+- Corrected the four-section switcher so the PYQ tab is the sole active tab while on any PYQ route.
+- Re-fetched final `index.html`; full inline JavaScript parse passed. Static checks confirm all new routes are registered and FLT upload categories exist.
+- MEMO iframe reference remains present; neither `memo-v3.html` nor `memo.json` was edited.
+- Application commit: `547acaf4b4117d5f2fa012b9f62ec2e9ea738bc7`. Tracker update commit: `b3193d288105030b80fad20292ca7cfcc9a3da50`.
+- No live browser/device testing or actual Supabase FLT inventory verification has been done. Do not claim visual QA or that FLT papers are uploaded.
+- Next session should start by reading this file and `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md`, then resolve MAINS source/unit mapping and test the preview in browser/mobile before any production release.
+
+
+## Owner supplied exact Varg 2 MAINS syllabus — 2026-12-04
+- Owner supplied detailed syllabus coverage for all 20 Units, including topic/chapter headings and subtopics.
+- Canonical saved source: docs/VARG2-MAINS-20-UNIT-SYLLABUS-OWNER-SUPPLIED.md.
+- Confirmed split: Mathematics Units 1–10; Physics Units 11–15; Chemistry Units 16–20.
+- Supplied coverage lists are syllabus subtopics, not permission to invent/rename/assign Types.
+- Reuse existing mains.json Maths Type IDs and question records only where mapping is supported. Probability remains inside Unit 8 and may link to existing pbq.json without copying questions.
+- Physics/Chemistry units must appear even if their Varg 2 question banks are not populated. Do not relabel science.json (Varg 3 Science) as Varg 2 Physics/Chemistry.
+- Next coding task: MAINS Subject → Unit → syllabus Topic → existing Type → separate Practice/Test dashboard on this preview branch. Preserve existing routes/data/theme. No merge/deploy without separate approval.
+
+
+## MAINS 20-unit dashboard — first implementation checkpoint (2026-12-04)
+- Added real application routes mainsDashboard and mainsUnit to index.html and wired the Varg 2 MAINS dashboard switch to mainsDashboard.
+- Dashboard displays Mathematics Units 1–10, Physics Units 11–15 and Chemistry Units 16–20 using the owner-confirmed grouping. Maths units reuse the existing mains section Types filtered by their existing Unit labels. Unit 8 also links the existing Probability pbq types without duplicating question records.
+- Physics/Chemistry unit pages display their syllabus topic headings and explicitly state that verified Varg 2 question banks are not yet available; no Varg 3 science data was relabelled.
+- Each available Maths Type uses the existing ty() renderer, which provides separate Practice and Test actions using the same existing Type ID/question records.
+- Exact detailed syllabus coverage remains saved in docs/VARG2-MAINS-20-UNIT-SYLLABUS-OWNER-SUPPLIED.md. The first UI pass currently displays chapter/topic headings; the full subtopic coverage is not yet expanded in the UI.
+- Static inline JavaScript parse validation passed after this change. Browser/device functional QA is still pending. Preview branch only; no merge/deploy.
+
+
+## Owner-selected Main Home Dashboard — first implementation (2026-12-04)
+
+- Owner selected **Option 1 — Main Home Dashboard**: retain the existing Home welcome/quote and place four clear dashboard cards directly below it.
+- Added four responsive Home cards: Varg 2 PRE → `preDashboard`; Varg 2 MAINS → `mainsDashboard`; MEMO → existing `memoPop()`/MEMO experience; PYQ → `pyqDashboard`.
+- Cards use the existing navy/blue/orange theme tokens and consistent typography/button treatment; compact-screen CSS keeps a two-column layout with tighter spacing.
+- The existing Home greeting/quote, target/progress/leaderboard/history areas, header controls, four-section switcher, and exact five-item bottom navigation remain in place. No question data, MEMO source/data, Supabase, Worker or deployment changes.
+- Validation: inline JavaScript parse passed; static checks confirmed all four cards and their routes, existing greeting, bottom navigation and MEMO source reference. Browser/mobile visual QA has not yet been performed.
+- Application commit: `ee2c7025731284f4ffb944989dd3b8c73d5c5642` on `preview/four-section-hamburger-menu`.
+- Next: inspect the rendered Home/dashboard and menu at mobile and desktop sizes, then refine spacing/visual hierarchy and verify dashboard switching/navigation. Keep preview-only; no merge/deploy approval is implied.
+
+
+### 2026-12-04 — Navigation source audit after Main Home Dashboard
+- Re-fetched the latest `index.html` from `preview/four-section-hamburger-menu` (blob `b7c19a7e0564a69678265ee859c287f2f1675cc0`).
+- **Static checks passed:** one inline app script parses; all inspected dashboard and bottom-navigation routes are registered; all four Home cards and their switch targets are present; exact five-item bottom navigation is preserved; mobile breakpoint and shared theme variables are present.
+- **Browser QA remains blocked/not performed:** the preview Worker URL listed in README could not be opened with the available browser viewer. The Worker URL is not evidence that the current GitHub preview branch is deployed. No Android/desktop visual check, click-through, console check, Supabase live-content check or deployment was performed.
+- Next: create/obtain an isolated preview build for this branch through the approved owner release workflow, then run mobile (360/393/430 px) and desktop click-through tests. Do not deploy to the shared Worker or merge to main without explicit approval; resolve the documented Wrangler/Worker-name mismatch first.
+
+
+## Superseding MAINS grouping note — 2026-12-04
+- Owner directed the 29 existing Maths entries to follow the supplied 20-unit syllabus.
+- `mn-C28` Differential Equations was moved from Unit 9 to Unit 10 in `mains.json` by changing only its Unit label. Unit 9 now has 5 entries; Unit 10 has 2.
+- The 29 type IDs/names and 913 question records are unchanged. Earlier audit notes describing the Unit 9/10 grouping as preliminary are historical and are superseded for dashboard display by this owner instruction.
+- Detailed question-level NCERT topic classification is still not certified.
+
+
+## Latest owner-approved UI refinement — 2026-12-04
+
+Owner approved simplifying bottom navigation to **Home / Test / Revision / Profile**. PYQ EXAM TEST remains inside the PYQ Dashboard/top menu, not in bottom navigation.
+
+### Source changes on `feature/integrated-four-section-menu`
+
+- `index.html`: PRE now opens two cards, Advance Maths and Arithmetic Maths.
+- Advance Maths displays the existing 11 PRE sections (all except `varg2-s12` Arithmetic Maths), including AP (`varg2-s08`) and Mathematics Pedagogy (`varg2-s11`). Existing section IDs, question records, and Practice/Test handlers are reused.
+- Arithmetic Maths opens its existing section and its existing Topic/Type records.
+- `index.html`: bottom nav now contains exactly Home, Test, Revision, Profile.
+- `index.html`: PYQ Dashboard separates Topic-wise PYQ, FLT Teaching, FLT Non-Teaching, LIVE TEST and Original PYQ Exam Papers. Teaching folders are sourced from the existing indexed Varg 2 PRE/MAINS Maths/Science folders; Non-Teaching folders are sourced from existing MP ASI and Group 2 Sub Group 4 folders. Folder cards and shifts reuse `PYQ-EXAM-TEST/exam-index.json` and existing indexed-paper launch behavior. No question body or HTML paper is duplicated.
+- Existing dark navy/blue/orange theme and shared card/button classes are reused; a small responsive card polish was added.
+
+### Verification and remaining work
+
+- JavaScript script block syntax check: PASS.
+- PRE and PYQ route registrations: source-inspected.
+- Four-item bottom nav: source-inspected.
+- Real browser/device preview and click-through QA have **not** yet been performed. Login, Practice/Test, timer/resume, analysis/rank and original HTML paper launch must be regression-tested before release.
+- No Supabase changes, student-data changes, MEMO changes, main-branch changes, Worker config changes or live deployment were made.
+- Latest source commit: `210ee7eb7ee558ec769d6f4e0fa03f75da860405`; previous PRE/nav commit: `83d3169a0f895d957c4a12a51cb6825325624b6f`.
+- Draft PR #6 remains open and unmerged: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6.
+
+
+### PYQ nested hierarchy clarification — 2026-12-04
+
+The Teaching route now nests Varg 2 PRE and Varg 2 MAINS, with Maths and Science shown inside each. The current index has only PRE 2023 Maths; PRE Science is shown as unavailable (not fabricated). Mains 2025 Maths and Science are both available. Non-Teaching uses MP ASI 2026 and Group 2 Sub Group 4 2026. The existing index and original HTML shift-launch flow are reused. Latest source commit: `553608af440fef460c7d99577a55a9c87cfd444a`. Script syntax check passes. Browser preview URL could not be verified; do not present the earlier temporary Worker URL as confirmed.
+
+
+## Final source/PR review checkpoint — 2026-12-04
+- Draft PR #6 remains open, draft and unmerged; no submitted reviews or inline review threads.
+- Latest owner-approved bottom navigation in `index.html` is exactly Home / Test / Revision / Profile. PYQ Exam Test remains inside PYQ Dashboard, not the bottom bar.
+- PRE dashboard has Advance Maths and Arithmetic Maths; AP and Mathematics Pedagogy are under Advance Maths. Existing Topic → Type → Practice/Test handlers are reused.
+- PYQ folder route functions are present; Topic-wise PYQ and original indexed papers remain distinct.
+- Main inline app JavaScript parsed successfully (135,455 characters). This is not browser/E2E testing.
+- `mains.json` differs from main in one field only: `.section.types[27].label`, Unit 9 → Unit 10. No question content, ID or array length changed.
+- `memo-v3.html` and `memo.json` are byte-identical to main.
+- `wrangler.preview.jsonc` names a distinct isolated Worker, but it has not been deployed and no Preview URL is verified.
+- The existing `mptet-maths-preview` Worker is visible in the Varg2math Cloudflare account. Access to the other linked Cloudflare account was declined; no retry and no deployment were attempted.
+- Desktop/Android browser QA and student-flow regression (login, Practice/Test, submission, timer/resume, result, PYQ launch) remain outstanding. Do not merge/deploy until those are completed and owner release approval is reconfirmed.
+- No Supabase, student data, live Worker or production data was changed.

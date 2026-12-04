@@ -253,3 +253,46 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Wrangler config/deployment name mismatch (`memo` vs prior `mptet-maths-preview`) remains unresolved. No deploy or rename performed.
 - Audit was source/documentation inspection only. No app code, data, Supabase, Cloudflare or live website changed. No browser/device QA performed.
 - Next: owner visual review of PRE/MAINS preview; then one approved application change at a time on a preview branch with checks and evidence.
+
+
+## Owner clarification — Cloudflare Worker name (2026-12-04)
+
+- The correct/current Cloudflare Worker name for the existing website is **`mptet-maths-preview`**.
+- **`memo` was the previous/old Worker name**; it is not the current deployment target name.
+- The owner has explicitly confirmed this naming in chat. Use `mptet-maths-preview` in current deployment documentation and the root `wrangler.jsonc` configuration.
+- The public website URL remains `https://mptet-maths-preview.varg2math.workers.dev/`.
+- This clarification updates GitHub source/configuration only. It does **not** authorize or perform a deployment, merge to `main`, change Cloudflare settings, or touch Supabase/student data.
+- For isolated branch previews, do **not** deploy using the root config as-is: it now identifies the shared/current Worker. First prepare a separate preview config with a distinct Worker name and verify the approved release workflow. Never point a preview deployment at `mptet-maths-preview`.
+
+### GitHub changes
+- Updated `wrangler.jsonc` from `name: memo` to `name: mptet-maths-preview` to match the owner's clarification.
+- Updated `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/MASTER-PROJECT-GUIDE.md`, `docs/BUILD-PLAN.md`, `AI-HANDOFF.md` and the website execution tracker so future AI/developers do not treat `memo` as the current Worker name.
+- **Source/configuration only:** no Cloudflare deployment, `main` merge, Cloudflare settings change, Supabase operation or student-data change was performed.
+- The root Wrangler config now points to the shared/current Worker. Isolated preview deployment still requires a separate config with a distinct Worker name and release-workflow verification.
+
+
+## 2026-12-04 — Four-section navigation and 20-unit MAINS source integration
+
+### GitHub implementation
+- Working branch: `feature/integrated-four-section-menu`, based on `preview/four-section-hamburger-menu`.
+- Updated `index.html` with desktop horizontal navigation and a responsive mobile hamburger drawer.
+- PRE links use the existing 12 syllabus sections and `preDashboard`/`preSection` routes.
+- MAINS links use all 20 unit entries and existing `mainsUnit` route. Mathematics Units 1–10 display all 29 existing `mains.json` entries; `mn-C28` Differential Equations is grouped in Unit 10 with `mn-C29` Vector Analysis and Geometry. Physics Units 11–15 and Chemistry Units 16–20 remain visible without inventing Varg 2 question banks.
+- The 29 IDs and 913 question records were preserved. Probability remains under Unit 8 through the separate `pbq.json` source.
+- MEMO opens the complete existing experience. PYQ routes separate Topic-wise Library, Teaching FLT, No-Teaching FLT, LIVE TEST and original indexed exam papers.
+- Five bottom navigation destinations, Home greeting/quote code and existing MEMO iframe references remain in source.
+- Source-level JavaScript syntax check passed. Data inspection confirmed 20 units (10 Maths, 5 Physics, 5 Chemistry), 29 unique Maths entries and 913 questions.
+
+### Change boundary and release status
+- No Supabase schema/data or student rows were changed.
+- `memo-v3.html` and `memo.json` were not edited.
+- Draft PR #6 opened against `main`: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6 (open draft PR; not merged).
+- No merge to `main`, Cloudflare configuration change or live deployment was performed.
+- Owner explicitly requested deployment; release remains pending complete diff review, desktop/Android browser QA, route and authorized test-flow regression, and Cloudflare deployment verification.
+- Source-level checks must not be described as live/browser verification.
+
+
+### Unit 9/10 MAINS grouping correction — 2026-12-04
+- Updated only `mains.json` label for `mn-C28`: Unit 9 → Unit 10, matching the owner-supplied Unit 10 heading.
+- Unit distribution is now Unit 9 = 5 entries and Unit 10 = 2 entries.
+- Verified by comparing the `questions` arrays: all 913 question records are byte-equivalent after JSON parsing; all 29 IDs and Hindi/English names are unchanged.

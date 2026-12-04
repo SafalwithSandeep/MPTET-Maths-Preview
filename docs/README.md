@@ -12,6 +12,8 @@ Documentation baseline audited on 2026-12-02 against the current `main` branch a
 
 ## Documents
 
+- [Four-section live integration plan and latest implementation checkpoint](./FOUR-SECTION-LIVE-INTEGRATION-PLAN.md)
+- [Four-section navigation implementation specification](./MOBILE-MENU-FINAL-DESIGN.md)
 - [Website Technical Audit — 2026-12-04 source baseline and next steps](./TECHNICAL-AUDIT-2026-12-04.md)
 - [PRD — canonical current baseline](./PRD.md)
 - [PRD / Product Specs — legacy detailed notes (DOC 04)](./PRD-DOC-04.md)

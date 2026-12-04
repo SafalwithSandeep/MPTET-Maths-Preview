@@ -79,7 +79,7 @@
 - **Created:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md`, and root `AGENTS.md`.
 - **Updated:** documentation index, AI handoff and this build plan to point to the canonical files.
 - **Live schema inspection:** 10 public tables; all 10 report RLS enabled. The `test_attempts_one_rank_per_user_test` unique partial index is present. RPC definitions, grants, public bucket metadata and Storage policies were read-only inspected.
-- **Important discrepancies:** Wrangler config project name is `memo` while the observed deployed Worker name is `mptet-maths-preview`; source references `exam_questions` and `type_overrides` were not found in live public table listing.
+- **Owner clarification (2026-12-04):** current Worker name is `mptet-maths-preview`; `memo` was the old name. Root `wrangler.jsonc` is corrected accordingly. Source references `exam_questions` and `type_overrides` were not found in live public table listing.
 - **No production code, schema, student rows, storage objects or deployment were changed by this documentation pass.**
 - **Remaining:** owner review of drafts; trace unresolved table references; resolve Wrangler/deployment naming; browser E2E; complete security audit and backup/restore check.
 
@@ -97,3 +97,19 @@
 - **Residual:** `supabase_admin` default privileges could not be changed due permission denied; its future-table defaults still include these privileges. Existing SELECT/INSERT/UPDATE/DELETE grants also remain broad and need separate review.
 - No RLS, student data, questions, attempts, Storage or frontend/deployment changes were made.
 - **S-02 intentionally deferred by owner.** Do not change `live_tests` policy unless owner explicitly approves.
+
+
+### Cloudflare Worker name clarification — 2026-12-04
+- Owner confirmed the current Worker name is `mptet-maths-preview`; `memo` was its previous/old name.
+- Root `wrangler.jsonc` was updated to `name: mptet-maths-preview` on the preview branch.
+- This is a GitHub source/configuration correction only. No deployment or `main` merge was performed.
+- Root config points at the shared/current Worker. Isolated preview deployment must use a separate config with a distinct Worker name, reviewed before any deployment.
+
+
+## 2026-12-04 — Four-section navigation implementation checkpoint
+- Implemented on `feature/integrated-four-section-menu`: desktop four-button dashboard bar and mobile hamburger drawer.
+- Wired PRE (12 existing sections), MAINS (all 20 units), full existing MEMO, Topic-wise PYQ, FLT Teaching/No Teaching, LIVE TEST and original PYQ exam papers to existing app routes.
+- Preserved all 29 existing Maths IDs and 913 question records; their existing Unit labels group them under Mathematics Units 1–10. Physics 11–15 and Chemistry 16–20 remain visible without invented question banks.
+- Reused existing topic/type/practice/test handlers. No new question bank or duplicate records were created.
+- Source-level inline JavaScript syntax check passed. Browser/device QA and full student regression remain pending.
+- No Supabase, student data, MEMO source, Worker config, merge or live deployment change. Owner requested deployment; perform only after release checks and record Cloudflare version plus live smoke-test evidence.

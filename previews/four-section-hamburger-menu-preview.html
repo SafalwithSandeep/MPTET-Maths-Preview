@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Varg 2 Learning Portal — Menu Preview</title>
+<style>
+:root{--bg:#071426;--panel:#0e2038;--panel2:#132b49;--line:#294461;--text:#edf4ff;--muted:#a9bdd4;--blue:#2787e8;--orange:#ff9d35;--green:#55c69a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071426,#0a1b30 60%,#102947);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}.topbar{height:72px;display:flex;align-items:center;gap:16px;padding:0 max(18px,calc((100vw - 1120px)/2));border-bottom:1px solid #203b58;background:#08172aeF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.hamb{width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:var(--panel);display:grid;place-content:center;gap:5px}.hamb span{display:block;width:19px;height:2px;background:#fff;border-radius:4px}
+.brand{font-weight:800;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:1.6px}.top-right{margin-left:auto;color:var(--muted);font-size:12px}
+.wrap{max-width:1120px;margin:auto;padding:34px 22px 70px}.eyebrow{color:var(--orange);font-weight:700;letter-spacing:1.8px;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:10px 0 12px}.intro{max-width:690px;color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tile{background:linear-gradient(145deg,#102642,#0c1e34);border:1px solid var(--line);border-radius:19px;padding:22px;text-align:left;min-height:155px;transition:.18s}.tile:hover{border-color:var(--blue);transform:translateY(-2px)}.tile .num{font-size:11px;color:var(--orange);font-weight:800;letter-spacing:1px}.tile h2{margin:10px 0 4px;font-size:21px}.tile p{margin:0;color:var(--muted);font-size:13px}.arrow{float:right;color:var(--orange);font-size:21px}
+.panel{margin-top:22px;background:#0d2037;border:1px solid var(--line);border-radius:18px;padding:22px}.panel h3{margin:0 0 8px}.panel p{color:var(--muted);margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{border:1px solid #315170;border-radius:99px;padding:6px 11px;color:#d5e6f8;font-size:12px}
+.backdrop{position:fixed;inset:0;background:#020914b8;z-index:9;opacity:0;pointer-events:none;transition:.2s}.backdrop.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:10;inset:0 auto 0 0;width:min(370px,88vw);background:#091a2e;border-right:1px solid var(--line);transform:translateX(-102%);transition:.24s ease;display:flex;flex-direction:column;box-shadow:18px 0 50px #0006}.drawer.open{transform:translateX(0)}
+.drawer-head{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.drawer-head strong{font-size:17px}.drawer-head small{display:block;color:var(--muted);font-size:11px}.close{margin-left:auto;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.menu-list{padding:14px;overflow:auto}.menu-section{border:1px solid #203d5b;border-radius:14px;margin-bottom:10px;overflow:hidden;background:#0d2139}.section-btn{width:100%;border:0;background:transparent;padding:15px;display:flex;align-items:center;gap:12px;text-align:left;font-weight:750}.section-btn .icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#173657;color:#ffb65f}.section-btn .chev{margin-left:auto;color:var(--muted);transition:.2s}.menu-section.active .chev{transform:rotate(180deg)}.subnav{display:none;padding:0 13px 13px 59px}.menu-section.active .subnav{display:block}.subnav button{display:block;width:100%;text-align:left;padding:9px 10px;border:0;border-left:1px solid #3a5a78;background:transparent;color:#c3d5e8;font-size:13px;border-radius:0 8px 8px 0}.subnav button:hover{background:#173657;color:white}.drawer-foot{margin-top:auto;padding:15px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.path{font-size:12px;color:var(--orange);margin-bottom:7px}.detail-title{font-size:22px;margin:0 0 8px}.detail-copy{color:var(--muted);margin:0}.step-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.step{padding:9px 12px;border-radius:10px;background:#142e4b;border:1px solid #315170;font-size:12px}.step b{color:var(--orange);margin-right:5px}
+.notice{margin-top:18px;color:#9fb4ca;font-size:11px}
+@media(max-width:650px){.topbar{height:64px;padding:0 15px}.top-right{display:none}.wrap{padding:27px 16px 50px}.grid{grid-template-columns:1fr}.tile{min-height:128px;padding:18px}.panel{padding:18px}}
+</style></head>
+<body>
+<header class="topbar"><button class="hamb" id="openMenu" aria-label="Open menu"><span></span><span></span><span></span></button><div class="brand">VARG 2 LEARNING PORTAL<small>STUDY • PRACTICE • TEST • ANALYSIS</small></div><div class="top-right">MENU PREVIEW · NOT LIVE APP</div></header>
+<main class="wrap">
+<div class="eyebrow">Student dashboard</div><h1>अपनी तैयारी का सही रास्ता चुनें</h1><p class="intro">तीन लाइन वाले menu में चार मुख्य sections रखे गए हैं। किसी section को खोलकर उसके अंदर के syllabus, topics, tests और resources तक पहुँचा जा सकता है।</p>
+<div class="grid">
+<button class="tile" data-open="pre"><span class="num">01 · PREPARATION</span><span class="arrow">↗</span><h2>Varg 2 PRE</h2><p>Syllabus → Advanced Maths / Arithmetic Maths → Topic → Type → Practice / Test</p></button>
+<button class="tile" data-open="mains"><span class="num">02 · PREPARATION</span><span class="arrow">↗</span><h2>Varg 2 MAINS</h2><p>Subject → Unit → Topic → Type → Practice / Test</p></button>
+<button class="tile" data-open="memo"><span class="num">03 · PERSONAL NOTES</span><span class="arrow">↗</span><h2>MEMO</h2><p>आपके saved notes, revision points और महत्वपूर्ण सामग्री</p></button>
+<button class="tile" data-open="pyq"><span class="num">04 · PREVIOUS PAPERS</span><span class="arrow">↗</span><h2>PYQ</h2><p>Topic-wise previous questions और Full Length Tests</p></button>
+</div>
+<section class="panel" id="detail" aria-live="polite"><div class="path">WELCOME / MENU OVERVIEW</div><h3 class="detail-title">Menu खोलने के लिए ऊपर ☰ दबाएँ</h3><p class="detail-copy">हर section के अंदर expandable sub-menu होगा। MAINS में Type चुनने के बाद Practice और Test के दो साफ़-साफ़ अलग buttons दिखेंगे।</p><div class="step-row"><span class="step"><b>1</b> Section</span><span class="step"><b>2</b> Subject / Unit</span><span class="step"><b>3</b> Topic</span><span class="step"><b>4</b> Type</span><span class="step"><b>5</b> Practice / Test</span></div></section>
+<p class="notice">यह केवल navigation और student-flow का interactive design preview है। MEMO का पूरा मौजूदा content जस-का-तस रखना है; यह prototype अभी memo-v3.html या live routes से जुड़ा नहीं है।</p>
+</main>
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Main menu">
+<div class="drawer-head"><div class="hamb" aria-hidden="true"><span></span><span></span><span></span></div><div><strong>मुख्य मेन्यू</strong><small>अपना section चुनें</small></div><button class="close" id="closeMenu" aria-label="Close menu">✕</button></div>
+<nav class="menu-list">
+<div class="menu-section" data-section="pre"><button class="section-btn"><span class="icon">01</span> Varg 2 PRE <span class="chev">⌄</span></button><div class="subnav">
+<button data-view="PRE / Syllabus">Syllabus overview</button><button data-view="PRE / Advanced Maths">Advanced Maths</button><button data-view="PRE / Arithmetic Maths">Arithmetic Maths</button><button data-view="PRE / Topic-wise practice">Topic-wise practice & tests</button>
+</div></div>
+<div class="menu-section" data-section="mains"><button class="section-btn"><span class="icon">02</span> Varg 2 MAINS <span class="chev">⌄</span></button><div class="subnav">
+<button data-view="MAINS / Mathematics">Mathematics · Units 1–10</button><button data-view="MAINS / Physics">Physics · Units 11–15</button><button data-view="MAINS / Chemistry">Chemistry · Units 16–20</button><button data-view="MAINS / Topic-wise practice">Unit → Topic → Type → Test</button>
+</div></div>
+<div class="menu-section" data-section="memo"><button class="section-btn"><span class="icon">03</span> MEMO <span class="chev">⌄</span></button><div class="subnav">
+<button data-view="MEMO / Full existing MEMO">पूरा मौजूदा MEMO खोलें</button><button data-view="MEMO / Full existing MEMO">सभी पुराने sections, parts और questions</button><button data-view="MEMO / Full existing MEMO">मौजूदा MEMO features और progress</button>
+</div></div>
+<div class="menu-section" data-section="pyq"><button class="section-btn"><span class="icon">04</span> PYQ <span class="chev">⌄</span></button><div class="subnav">
+<button data-view="PYQ / Topic-wise">Topic-wise PYQ</button><button data-view="PYQ / MPTET papers">MPTET papers · 2018 / 2023</button><button data-view="PYQ / MPST papers">MPST papers · 2025</button><button data-view="PYQ / FLT Teaching">FLT · Teaching</button><button data-view="PYQ / FLT Non-teaching">FLT · Non-teaching</button>
+</div></div>
+</nav>
+<div class="drawer-foot">Varg 2 Learning Portal · Menu structure preview</div>
+</aside>
+<script>
+const drawer=document.getElementById('drawer'),backdrop=document.getElementById('backdrop');
+function openDrawer(){drawer.classList.add('open');backdrop.classList.add('show')}
+function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('show')}
+document.getElementById('openMenu').addEventListener('click',openDrawer);
+document.getElementById('closeMenu').addEventListener('click',closeDrawer);
+backdrop.addEventListener('click',closeDrawer);
+document.querySelectorAll('.section-btn').forEach(btn=>btn.addEventListener('click',()=>{const parent=btn.closest('.menu-section');document.querySelectorAll('.menu-section').forEach(s=>{if(s!==parent)s.classList.remove('active')});parent.classList.toggle('active')}));
+function showView(name){const [group,...rest]=name.split(' / ');const item=rest.join(' / ');const d=document.getElementById('detail');
+let flow='Section → Syllabus / Subject → Topic → Type → Practice / Test';
+if(name.includes('Topic-wise'))flow='PYQ section → Exam / Year → Subject → Topic → Questions';
+if(group==='MEMO')flow='MEMO → पूरा मौजूदा MEMO content → वही पुराने sections / parts / questions / features';
+if(group==='PYQ'&&item.includes('FLT'))flow='FLT category → Exam → Full test → Submit → Result & analysis';
+let actions='';
+if(group==='MAINS')actions='<div class="panel" style="margin-top:16px;background:#102944"><div class="path">TYPE ACTIONS · VISUAL EXAMPLE</div><h3 class="detail-title">Selected Type (owner-defined)</h3><p class="detail-copy">हर Type के ठीक बाद दोनों विकल्प एक ही Type के questions से जुड़ेंगे। Type का नाम/वर्गीकरण owner तय करेंगे।</p><div class="step-row"><button class="step" data-action="Practice"><b>▶</b> Practice</button><button class="step" data-action="Test"><b>✓</b> Test</button></div><p class="notice" id="actionNotice">ये buttons अभी केवल design preview हैं; वास्तविक question/test route implementation के बाद जुड़ेगा।</p></div>';
+d.innerHTML='<div class="path">'+group.toUpperCase()+' / '+item.toUpperCase()+'</div><h3 class="detail-title">'+item+'</h3><p class="detail-copy">'+(group==='MEMO'?'पूरा मौजूदा MEMO उसी content और structure के साथ खुलेगा। कोई section, part, question या feature हटाया/छोटा नहीं जाएगा; इसे नए menu में केवल entry point मिलेगा।':'यह navigation flow student को एक ही consistent theme में अगले step तक ले जाएगा।')+'</p><div class="step-row">'+flow.split(' → ').map((x,i)=>'<span class="step"><b>'+(i+1)+'</b> '+x+'</span>').join('')+'</div>'+actions;
+d.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('actionNotice').textContent=b.dataset.action+' button का वास्तविक link अभी preview में नहीं है; इसे selected Type के existing question records से जोड़ा जाएगा।'}));
+closeDrawer()}
+document.querySelectorAll('.subnav button').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
+document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{openDrawer();const key=btn.dataset.open;const section=document.querySelector('[data-section="'+key+'"]');document.querySelectorAll('.menu-section').forEach(s=>s.classList.remove('active'));section.classList.add('active')}));
+</script></body></html>
