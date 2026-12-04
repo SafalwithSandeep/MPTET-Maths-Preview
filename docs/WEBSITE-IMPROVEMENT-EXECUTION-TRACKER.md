@@ -175,3 +175,16 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - This is **navigation-shell integration only**. PRE/MAINS subject/unit/topic dashboards and the four PYQ sub-destinations are not yet fully implemented/verified. No live browser/mobile QA has been claimed.
 - No main-branch merge, Cloudflare change, live deployment, Supabase schema/data change, question-bank edit or MEMO source edit occurred.
 - **Next step:** implement and verify the PRE dashboard using the existing 12 syllabus sections and existing topic/type/question/practice/test routes; then separately implement MAINS 20-unit dashboard, MEMO navigation verification and PYQ dashboard destinations. Keep changes preview-only and update this tracker after each checkpoint.
+
+
+### 2026-12-04 — Step 2 complete: PRE syllabus dashboard + Mains topic actions
+- Added a dedicated `preDashboard` route that reads the existing `syllabus.json` Varg 2 syllabus and displays the verified 12 sections. Each section opens a dedicated topic list using the existing Type/question records.
+- PRE topic cards show both Practice and Test actions and call the existing `startP()` / `startT()` handlers; existing IDs/data are reused.
+- The PRE dashboard switch now opens this dedicated 12-section dashboard.
+- MAINS switch now opens the existing MAINS Practice listing. MAINS topic cards show separate Practice and Test buttons after each Type, wired to existing handlers.
+- Existing Home greeting/quote, bottom navigation, theme/language controls, question data and MEMO source remain untouched.
+- Static JavaScript parse validation passed after the changes. Confirmed source data counts: PRE has 12 syllabus sections; current `mains.json` has 29 chapter/topic entries; `pbq.json` has 9 Probability entries.
+- Commit: `d60468a85243212543770307cd628a555bc1786e`.
+- **Data reconciliation required before claiming the requested 20-unit MAINS subject structure:** the repository's current MAINS sources do not match the earlier proposed Maths 1–10 / Physics 11–15 / Chemistry 16–20 outline. `mains.json` contains 29 Maths chapter categories; `pbq.json` contains 9 Probability types; `science.json` is explicitly labelled “MPESB Varg 3 Mains 2025 · Science” and has 21 types, so it must not be silently treated as Varg 2 Physics/Chemistry. Do not invent or relabel this mapping. Keep current verified source content available and ask the owner to confirm/provide the intended 20-unit source before regrouping.
+- Browser/device QA has not yet been performed. No main merge, live deployment, Worker change, Supabase schema/data change, question-bank content edit or MEMO source edit.
+- **Next step:** audit the current PYQ data and route definitions to map Topic-wise Questions, FLT Teaching, FLT No Teaching, LIVE TEST and indexed original papers to verified existing content/functions. Keep any unavailable category clearly identified rather than showing a dead button.
