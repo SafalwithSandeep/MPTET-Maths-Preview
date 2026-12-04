@@ -1,3 +1,12 @@
+## Owner clarification — Cloudflare Worker name (2026-12-04)
+
+- The correct/current Cloudflare Worker name for the existing website is **`mptet-maths-preview`**.
+- **`memo` was the previous/old Worker name**; it is not the current deployment target name.
+- The owner has explicitly confirmed this naming in chat. Use `mptet-maths-preview` in current deployment documentation and the root `wrangler.jsonc` configuration.
+- The public website URL remains `https://mptet-maths-preview.varg2math.workers.dev/`.
+- This clarification updates GitHub source/configuration only. It does **not** authorize or perform a deployment, merge to `main`, change Cloudflare settings, or touch Supabase/student data.
+- For isolated branch previews, do **not** deploy using the root config as-is: it now identifies the shared/current Worker. First prepare a separate preview config with a distinct Worker name and verify the approved release workflow. Never point a preview deployment at `mptet-maths-preview`.
+
 ## Owner-approved visual consistency and MAINS Type actions (2026-12-04)
 
 - Owner confirmed the menu design direction and requested one consistent colour theme/UI pattern throughout the student website so students are not confused when moving between PRE, MAINS, MEMO and PYQ.
