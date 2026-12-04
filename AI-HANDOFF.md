@@ -187,3 +187,13 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - JavaScript parse validation passed. Application commit: `d60468a85243212543770307cd628a555bc1786e`. Tracker commit: `aa70558fb6b58da62028323f96f7033e7473f93e`.
 - **Important source mismatch:** actual `mains.json` contains 29 Maths chapter/topic entries; `pbq.json` contains 9 Probability types; `science.json` is labelled “MPESB Varg 3 Mains 2025 · Science” and contains 21 types. This does not verify the requested Varg 2 20-unit grouping (Maths 1–10, Physics 11–15, Chemistry 16–20). Do not relabel Varg 3 Science as Varg 2 Physics/Chemistry or invent a 20-unit mapping. Ask owner for the correct source/index before restructuring.
 - Next task: audit PYQ data and routes to map Topic-wise Questions, FLT Test Teaching, FLT Test No Teaching, LIVE TEST and original indexed papers to existing verified content. No dead controls.
+
+
+## Progress update — PYQ dashboard and FLT upload support (2026-12-04)
+
+- Added `pyqDashboard` and wired the top PYQ switch to it.
+- Dashboard destinations: Topic-wise Questions (`pyqall` / `EX`), FLT Teaching (`flt-teaching`), FLT No Teaching (`flt-no-teaching`), active LIVE TEST records (`LV` / `startLive()`), and Original PYQ Exam Papers (`pyqtests` / indexed HTML files).
+- Admin HTML-test upload selector now supports the two FLT categories. The existing HTML-test player/storage flow is reused.
+- Empty FLT/Live lists show an explicit not-yet-available message. The presence of FLT content in Supabase has not been verified; do not claim those tests are already uploaded.
+- JavaScript syntax validation passed. Application commits: `48c4aff208f87a41a96571f68d6ce593019dacd9`, `649f4659ecc7d27cc4b2fbcc3f0dcff0a7e42627`. Tracker commit: `0a14f93c6cdd3c05a8a0300ebdbb2eddcdabfbc1`.
+- Next: verify existing MEMO menu/data behavior; perform browser/mobile preview QA if available; reconcile the requested 20-unit MAINS structure with current source files before any regrouping. Keep all work on preview branch and do not deploy.
