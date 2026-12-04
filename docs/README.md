@@ -11,6 +11,8 @@ Documentation baseline audited on 2026-12-02 against the current `main` branch a
 - [Security Audit — findings and remediation order](./SECURITY-AUDIT.md)
 
 ## Documents
+
+- [Website Technical Audit — 2026-12-04 source baseline and next steps](./TECHNICAL-AUDIT-2026-12-04.md)
 - [PRD — canonical current baseline](./PRD.md)
 - [PRD / Product Specs — legacy detailed notes (DOC 04)](./PRD-DOC-04.md)
 - [App Flow / User Journey — DOC 02](./APP-FLOW-DOC-02.md)
