@@ -33,8 +33,8 @@ Source: https://mpcareer.in/wp-content/uploads/2025/01/MS_PS_TST_Syllabus.pdf �
 | 6 | Complex Numbers and Quadratic Equations; Sequences and Series | mn-C15 Complex Numbers and Quadratic Equations; mn-C16 Sequences and Series |
 | 7 | Coordinate Geometry (2D); Coordinate Geometry (3D); Vector Algebra | mn-C17 Coordinate Geometry (2D); mn-C18 Coordinate Geometry (3D); mn-C19 Vector Algebra |
 | 8 | Statistics; Probability | mn-C20 Statistics; mn-C21 Measures of Dispersion; mn-C22 Probability; related separate practice source pbq.json |
-| 9 | Limits and Derivatives; Continuity and Differentiability; Applications of Derivatives; Integrals; Applications of Integrals; Differential Equations | mn-C23 Limits and Derivatives; mn-C24 Continuity and Differentiability; mn-C25 Application of Derivatives; mn-C26 Integrals; mn-C27 Application of Integrals; mn-C28 Differential Equations |
-| 10 | Vector Analysis and Geometry | mn-C29 Vector Analysis and Geometry |
+| 9 | Limits and Derivatives; Continuity and Differentiability; Applications of Derivatives; Integrals; Applications of Integrals | mn-C23 Limits and Derivatives; mn-C24 Continuity and Differentiability; mn-C25 Application of Derivatives; mn-C26 Integrals; mn-C27 Application of Integrals |
+| 10 | Differential Equations; Vector Analysis and Geometry | mn-C28 Differential Equations; mn-C29 Vector Analysis and Geometry |
 
 ### Physics — Units 11–15
 
@@ -82,7 +82,7 @@ The table above only groups existing Type IDs under broad Units. It does **not**
 
 - Preserve all 29 existing mains.json type IDs and question records. No rename, merge, deletion, or duplication.
 - mn-C4 belongs to Unit 2 (school-level Quadratic Equations). mn-C15 belongs to Unit 6 (Complex Numbers and Quadratic Equations); keep both distinct.
-- mn-C19 Vector Algebra belongs to Unit 7; mn-C29 Vector Analysis and Geometry belongs to Unit 10; do not merge.
+- mn-C19 Vector Algebra belongs to Unit 7; mn-C28 Differential Equations and mn-C29 Vector Analysis and Geometry belong to Unit 10; do not merge.
 - mn-C20 Statistics and mn-C21 Measures of Dispersion both belong to Unit 8.
 - The 29 Maths types do not map to Physics or Chemistry.
 - Do not invent Physics/Chemistry question banks or claim those units are populated unless actual data is verified.
@@ -114,8 +114,8 @@ The owner explicitly instructed that the 29 existing MAINS Maths topic names be 
 | 6 | 2 |
 | 7 | 3 |
 | 8 | 3 |
-| 9 | 6 |
-| 10 | 1 |
+| 9 | 5 |
+| 10 | 2 |
 | **Total** | **29** |
 
 This is the owner-directed dashboard arrangement of the existing entries. It does not change any Type ID/title/question record and does not claim that every question has undergone detailed NCERT subtopic-level classification. Preserve the 29 entries and their 913 question records. The remaining Physics and Chemistry units stay visible but must not use unrelated Varg 3 question data.
