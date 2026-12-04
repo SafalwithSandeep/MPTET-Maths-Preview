@@ -12,7 +12,7 @@
 - Source-level JavaScript syntax check passed. Source inspection confirms 20 unit metadata entries, 29 unique Maths IDs, 913 questions and the five existing bottom-nav labels. This is not browser/E2E verification.
 - No Supabase schema/data/student records, `memo-v3.html`, `memo.json`, root Worker config or Cloudflare deployment changed.
 - Owner explicitly requested deployment. **Deployment is still pending** until full branch diff review, desktop/mobile browser QA, authorized test-flow regression and safe release checks complete. Do not claim the live site has changed.
-- Draft PR: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6 (64 commits, 17 changed files; not merged).
+- Draft PR: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6 (67 commits, 18 changed files; not merged).
 
 ## Owner clarification — Cloudflare Worker name (2026-12-04)
 
