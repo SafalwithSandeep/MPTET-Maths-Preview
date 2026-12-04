@@ -137,3 +137,7 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Preview includes expandable sections and proposed nested flows. PRE/Mains use owner-defined Type placeholders/steps; PYQ categories are proposals to verify against actual source data.
 - Not connected to live app routes/data and not deployed. No app code or question bank changed.
 - Await owner review before implementing. Preserve existing bottom nav and other documented constraints.
+
+
+### MEMO clarification from owner — 2026-12-04
+- MEMO in the new hamburger menu must open/retain the complete existing MEMO dropdown/content, not a simplified replacement menu. Preserve all sections, parts, questions, features and progress behavior. The current app source references `memo-v3.html` and `memo.json`; do not modify or truncate that content. Prototype updated to communicate this requirement; integration is pending.
