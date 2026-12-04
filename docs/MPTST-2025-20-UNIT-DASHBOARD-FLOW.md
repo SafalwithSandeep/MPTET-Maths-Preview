@@ -98,3 +98,24 @@ The table above only groups existing Type IDs under broad Units. It does **not**
 ## Approval and implementation boundary
 
 This mapping and the updated static preview document the intended structure. They do not authorize editing application source, source JSON, database, Cloudflare, or the live website. First owner reviews the corrected 20-unit dashboard preview. Only after approval should implementation be planned on a separate preview branch, with diff review and available checks. Deployment requires separate explicit approval.
+
+
+## Owner clarification — unit-wise display of the 29 existing Maths entries (2026-12-04)
+
+The owner explicitly instructed that the 29 existing MAINS Maths topic names be arranged according to the 20-unit syllabus. The application now displays them under Mathematics Units 1–10 using the existing `mains.json` `label` values. The current distribution is:
+
+| Unit | Existing entries |
+|---:|---:|
+| 1 | 1 |
+| 2 | 3 |
+| 3 | 5 |
+| 4 | 3 |
+| 5 | 2 |
+| 6 | 2 |
+| 7 | 3 |
+| 8 | 3 |
+| 9 | 6 |
+| 10 | 1 |
+| **Total** | **29** |
+
+This is the owner-directed dashboard arrangement of the existing entries. It does not change any Type ID/title/question record and does not claim that every question has undergone detailed NCERT subtopic-level classification. Preserve the 29 entries and their 913 question records. The remaining Physics and Chemistry units stay visible but must not use unrelated Varg 3 question data.
