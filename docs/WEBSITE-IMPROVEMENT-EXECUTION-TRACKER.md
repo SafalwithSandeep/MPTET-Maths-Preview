@@ -188,3 +188,21 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - **Data reconciliation required before claiming the requested 20-unit MAINS subject structure:** the repository's current MAINS sources do not match the earlier proposed Maths 1–10 / Physics 11–15 / Chemistry 16–20 outline. `mains.json` contains 29 Maths chapter categories; `pbq.json` contains 9 Probability types; `science.json` is explicitly labelled “MPESB Varg 3 Mains 2025 · Science” and has 21 types, so it must not be silently treated as Varg 2 Physics/Chemistry. Do not invent or relabel this mapping. Keep current verified source content available and ask the owner to confirm/provide the intended 20-unit source before regrouping.
 - Browser/device QA has not yet been performed. No main merge, live deployment, Worker change, Supabase schema/data change, question-bank content edit or MEMO source edit.
 - **Next step:** audit the current PYQ data and route definitions to map Topic-wise Questions, FLT Teaching, FLT No Teaching, LIVE TEST and indexed original papers to verified existing content/functions. Keep any unavailable category clearly identified rather than showing a dead button.
+
+
+### 2026-12-04 — Step 3 complete: PYQ dashboard routes and FLT categories
+- Added an actual `pyqDashboard` route and changed the top PYQ switch to open it.
+- PYQ dashboard now links to:
+  - Topic-wise Questions via the existing `pyqall` / `EX` question collections.
+  - FLT Test Teaching via HTML tests stored with category `flt-teaching`.
+  - FLT Test No Teaching via HTML tests stored with category `flt-no-teaching`.
+  - LIVE TEST via the existing active `live_tests` records and `startLive()`.
+  - Original PYQ Exam Papers via the existing `pyqtests` route and indexed HTML exam papers.
+- Admin HTML-test upload category selector now includes both FLT Teaching and FLT No Teaching, so these test types can be added without changing the existing HTML test engine.
+- Empty FLT/Live categories show a clear “not available yet” message rather than a dead/false button. Existing HTML tests remain unchanged.
+- PYQ switch active-state now remains highlighted on the PYQ dashboard, topic-wise route and original paper routes.
+- JavaScript parse validation passed after the code changes.
+- Application commits: `48c4aff208f87a41a96571f68d6ce593019dacd9` and `649f4659ecc7d27cc4b2fbcc3f0dcff0a7e42627`.
+- **Content limitation:** current code now supports FLT categories, but no claim is made that teaching/no-teaching papers are already uploaded; the live HTML test records are read from Supabase and were not inspected or changed in this checkpoint. The user-provided PDF question inventory still needs to be matched/imported before claiming all PYQ content is present.
+- No main merge, live deployment, Cloudflare/Worker changes, Supabase schema/data mutation or MEMO source changes.
+- **Next step:** verify the existing MEMO menu behavior and data loading, then inspect the current preview page in a browser/device if available. Afterwards reconcile the requested MAINS 20-unit subject map with the repository's actual source files before restructuring.
