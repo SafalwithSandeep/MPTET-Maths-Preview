@@ -20,8 +20,8 @@
 .drawer-subhead{font-size:12px;color:#93c5fd;font-weight:800;letter-spacing:.4px;padding:8px 4px 2px}.drawer-foot{font-size:12px;color:var(--mu);padding:12px 4px;border-top:1px solid var(--bd);margin-top:10px}
 .mobile-drawer button:focus-visible,.menu-toggle:focus-visible,.drawer-group summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 @media(max-width:767px){#dashnav{display:none}.menu-toggle{display:block}.top{gap:6px;padding-left:10px;padding-right:10px}.top b{font-size:14px;min-width:55px}.top select{display:none}.top button:not(.menu-toggle){min-width:36px;padding:6px 8px}.logo{width:32px;height:32px}
-.menu-backdrop{display:block;position:fixed;inset:0;background:#020617b8;z-index:49;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-.mobile-drawer{display:flex;flex-direction:column;position:fixed;z-index:50;top:0;bottom:0;left:0;width:min(88vw,380px);padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-right:1px solid var(--bd);box-shadow:18px 0 55px #0008;transform:translateX(-105%);transition:transform .22s ease}
+.menu-backdrop{display:block;position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:#020617b8;z-index:49;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.mobile-drawer{display:flex;flex-direction:column;position:fixed;z-index:50;top:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:0;width:min(88vw,380px);padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-right:1px solid var(--bd);box-shadow:18px 0 55px #0008;transform:translateX(-105%);transition:transform .22s ease}
 #mobileMenuContent{overflow-y:auto;overscroll-behavior:contain;flex:1;padding-bottom:12px}body.menu-open{overflow:hidden}body.menu-open .menu-backdrop{opacity:1;visibility:visible}body.menu-open .mobile-drawer{transform:translateX(0)}}
 @media(min-width:768px){.mobile-drawer,.menu-backdrop{display:none!important}}
 #dashnav{position:sticky;top:58px;z-index:8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--bd)}
@@ -127,13 +127,13 @@ function toggleMobileMenu(force){
  const open=typeof force==='boolean'?force:!document.body.classList.contains('menu-open');
  if(open&&V==='tt'&&S&&S.m==='ts'){alert('टेस्ट के दौरान मेनू नहीं खुलेगा। आपका Timer और Test सुरक्षित रहेगा।');return}
  document.body.classList.toggle('menu-open',open);
- if(drawer)drawer.setAttribute('aria-hidden',open?'false':'true');
+ if(drawer)drawer.setAttribute('aria-hidden',open?'false':'true');const backdrop=$('#menuBackdrop');if(backdrop)backdrop.setAttribute('aria-hidden',open?'false':'true');
  if(button)button.setAttribute('aria-expanded',open?'true':'false');
  if(open){const close=$('#menuClose');if(close)close.focus()}else if(button)button.focus();
 }
 function closeMobileMenu(){if(document.body.classList.contains('menu-open'))toggleMobileMenu(false)}
-function openMenuRoute(route,args){closeMobileMenu();go(route,args||{})}
-function openMenuDashboard(key){closeMobileMenu();switchDashboard(key)}
+function openMenuRoute(route,args){closeMobileMenu();go(route,args||{});const b=$('#menuToggle');if(b&&window.matchMedia('(max-width: 767px)').matches)b.focus()}
+function openMenuDashboard(key){closeMobileMenu();switchDashboard(key);const b=$('#menuToggle');if(b&&window.matchMedia('(max-width: 767px)').matches)b.focus()}
 function renderMobileMenu(){
  const root=$('#mobileMenuContent');if(!root)return;
  const pre=vsec(2)||[],mains=MAINS_UNIT_META||[],mainsSec=SY?.extra?.sections?.find(c=>c.id==='mains');
@@ -147,7 +147,7 @@ function renderMobileMenu(){
  '<details class="drawer-group" '+(active('memo')?'open':'')+'><summary><span class="drawer-number">03</span> MƎMO</summary><div class="drawer-links"><button type="button" data-dashboard="memo">पूरा मौजूदा MEMO खोलें</button><div class="mu">सभी पुराने sections, parts, questions और progress सुरक्षित रहेंगे।</div></div></details>'+
  '<details class="drawer-group" '+(active('pyq')?'open':'')+'><summary><span class="drawer-number">04</span> PYQ</summary><div class="drawer-links"><button type="button" data-route="pyqDashboard">PYQ Dashboard</button><button type="button" data-route="pyqall">Topic-wise PYQ Library</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"flt-teaching"}\'>FLT Test · Teaching</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"flt-no-teaching"}\'>FLT Test · No Teaching</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"live"}\'>LIVE TEST</button><button type="button" data-route="pyqtests">Original PYQ Exam Papers</button></div></details>'+
  '<button type="button" data-route="te">📝 Test</button><button type="button" data-route="rv">🔁 Revision</button><button type="button" data-route="pf">👤 Profile</button>';
- root.onclick=e=>{const b=e.target.closest('[data-route],[data-dashboard]');if(!b)return;if(b.dataset.dashboard){openMenuDashboard(b.dataset.dashboard);return}let args={};try{args=JSON.parse(b.dataset.args||'{}')}catch(_){}openMenuRoute(b.dataset.route,args)};
+ root.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)root.querySelectorAll('details').forEach(other=>{if(other!==d)other.open=false})}));root.onclick=e=>{const b=e.target.closest('[data-route],[data-dashboard]');if(!b)return;if(b.dataset.dashboard){openMenuDashboard(b.dataset.dashboard);return}let args={};try{args=JSON.parse(b.dataset.args||'{}')}catch(_){}openMenuRoute(b.dataset.route,args)};
 }
 function go(v,x){if(v==='home'&&V!=='home')weeklyHomeShown=false;V=v;X=x||{};try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}render()}
 function render(){if(V==='tt'&&!U){clearInterval(tk);V='login';S=null}document.documentElement.dataset.theme=P.theme;if(S&&S.m==='ts')saveTestProgress();try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}if(!P.varg)P.varg=2;
@@ -224,8 +224,8 @@ const MAINS_UNIT_META=[
  {n:13,subject:'Physics',title:'Magnetism and Electricity',topics:['Electrostatics','Current Electricity','Magnetism and Electromagnetism','Electromagnetic Induction and Magnetic Materials']},
  {n:14,subject:'Physics',title:'Optics and Sound',topics:['Ray Optics','Wave Optics','Sound']},
  {n:15,subject:'Physics',title:'Dual Nature of Light and Electronics',topics:['Semiconductors and Devices','Dual Nature of Radiation']},
- {n:16,subject:'Chemistry',title:'States of Matter and Chemical Thermodynamics',topics:['Gaseous State','Chemical Thermodynamics']},
- {n:17,subject:'Chemistry',title:'Periodicity and Chemical Bonding',topics:['Periodic Table','Chemical Bonding and Molecular Structure']},
+ {n:16,subject:'Chemistry',title:'States of Matter and Chemical Kinetics (Thermodynamics)',topics:['Gaseous State','Chemical Thermodynamics']},
+ {n:17,subject:'Chemistry',title:'Periodicity, Classification of Elements and Chemical Bonding',topics:['Periodic Table','Chemical Bonding and Molecular Structure']},
  {n:18,subject:'Chemistry',title:'Solutions and Equilibrium',topics:['Solutions','Chemical and Ionic Equilibrium']},
  {n:19,subject:'Chemistry',title:'Organic Chemistry',topics:['Core Concepts','Hydrocarbons','Functional Groups','Polymers','Biomolecules']},
  {n:20,subject:'Chemistry',title:'Environmental and Daily Life Chemistry',topics:['Environmental Chemistry','Chemistry in Everyday Life']}
@@ -251,8 +251,8 @@ function mainsUnit(){
  }
  const sec=SY.extra.sections.find(c=>c.id==='mains'),prob=SY.extra.sections.find(c=>c.id==='pbq');
  const types=(sec?.types||[]).filter(t=>t.label==='Unit '+u.n);
- return '<h1>Unit '+u.n+' · '+u.title+'</h1><div class="mu">Mathematics · '+types.length+' existing Types</div>'+
- (types.length?types.map(t=>ty(t,'pr')).join(''):'<div class="cd mu">इस Unit के Types अभी उपलब्ध नहीं हैं।</div>')+
+ return '<h1>Unit '+u.n+' · '+u.title+'</h1><div class="mu">Mathematics · '+types.length+' Topics · existing question records</div>'+
+ (types.length?types.map(t=>ty(t,'mainsTopic')).join(''):'<div class="cd mu">इस Unit के Topics अभी उपलब्ध नहीं हैं।</div>')+
  (u.n===8&&prob?'<div class="cd"><b>Probability · Additional Practice Bank</b><div class="mu">Existing pbq.json records — no question duplication</div>'+prob.types.map(t=>ty(t,'pr')).join('')+'</div>':'')+
  '<button class="w" onclick="go(\'mainsDashboard\')">← सभी 20 Units</button>';
 }
@@ -340,7 +340,7 @@ Promise.all([fetch('ncert.json').then(r=>r.json()).catch(()=>({sections:{}})),fe
  if(typeof render==='function')render();});
 function ls(m){const f=(X.f||'').toLowerCase();return secs().map((c,ci)=>{const okT=t=>!(/MPTET PYQ|Previous QUESTION|PYQ Topic/i.test(nm(t))&&!/^varg2-s12/.test(t.id))&&t.id!='varg2-s01-t09';const Ty=c.types.filter(t=>okT(t)&&(!f||(nm(c)+nm(t)).toLowerCase().includes(f))),all=c.types.filter(okT).flatMap(ids);if(!Ty.length)return'';const s=stat(all),o=X.o==c.id||f;
 return`<div class="cd" style="--c:${PAL[ci%8]}"><div class="row sp" onclick="X.o=X.o=='${c.id}'?'':'${c.id}';$('#ls').innerHTML=ls('${m}')"><b>${E(nm(c))}</b><span class="mu">${c.types.length} types · ${all.length} Qs</span></div>${bar(s.n?s.a*100/s.n:0)}${o?Ty.map(t=>ty(t,m)).join('')+secExtra(c,m):''}</div>`}).join('')}
-function ty(t,m){const L=ids(t),s=stat(L),[b,col]=status(t);const actions=P.varg==3?(L.length?`<button class="p" onclick="startP('${t.id}')">📖 प्रैक्टिस</button><button class="g" onclick="startT('${t.id}')">📝 टेस्ट</button>`:'<span class="mu">जल्द आएगा</span>'):(L.length?(m=='pr'?`<button class="p" onclick="startP('${t.id}')">प्रैक्टिस</button>`:`<button class="g" onclick="startT('${t.id}')">टेस्ट</button>`):'<span class="mu">जल्द आएगा</span>');return`<div class="cd in"><div class="row sp"><b>${t.label?t.label+' · ':''}${E(nm(t))}</b><span class="chip" style="color:var(--${col})">${b}</span></div><div class="mu">${L.length} Qs · ${s.a}/${L.length} कवर · ${s.acc}%</div>${bar(L.length?s.a*100/L.length:0)}<div class="row">${actions}${NT[t.id]?`<button onclick="go('nt',{id:'${t.id}'})">📄 नोट्स ${NT[t.id].length}</button>`:''}</div></div>`}
+function ty(t,m){const L=ids(t),s=stat(L),[b,col]=status(t);const actions=P.varg==3?(L.length?`<button class="p" onclick="startP('${t.id}')">📖 प्रैक्टिस</button><button class="g" onclick="startT('${t.id}')">📝 टेस्ट</button>`:'<span class="mu">जल्द आएगा</span>'):(L.length?(m=='pr'?`<button class="p" onclick="startP('${t.id}')">प्रैक्टिस</button>`:`<button class="g" onclick="startT('${t.id}')">टेस्ट</button>`):'<span class="mu">जल्द आएगा</span>');return`<div class="cd in"><div class="row sp"><b>${t.label&&m!=='mainsTopic'?t.label+' · ':''}${E(nm(t))}</b><span class="chip" style="color:var(--${col})">${b}</span></div><div class="mu">${L.length} Qs · ${s.a}/${L.length} कवर · ${s.acc}%</div>${bar(L.length?s.a*100/L.length:0)}<div class="row">${actions}${NT[t.id]?`<button onclick="go('nt',{id:'${t.id}'})">📄 नोट्स ${NT[t.id].length}</button>`:''}</div></div>`}
 function memoType(id){if(TY[id])return TY[id].t;for(const c of MEMOSEC){const t=c.types.find(x=>x.id===id);if(t){TY[id]={t,c};return t}}return null}
 function startP(id){const t=memoType(id);if(!t)return alert('यह भाग अभी लोड नहीं हुआ। कृपया दोबारा प्रयास करें।');P.last=id;sv();startPL(ids(t),nm(t))}
 function startT(id){const t=memoType(id);if(!t)return alert('यह भाग अभी लोड नहीं हुआ। कृपया दोबारा प्रयास करें।');const L=ids(t);if(!L.length)return alert('इस भाग के प्रश्न उपलब्ध नहीं हैं।');L.length<=50?startTest(shuffleQ(L),nm(t),id):go('sp',{id})}
@@ -527,7 +527,7 @@ function pfBase(){return`<h1>प्रोफ़ाइल</h1>${stBox()}<div clas
 ${U&&U.email==ADMIN?`<button class="w" style="margin-top:8px" onclick="db.auth.signOut()">Admin लॉगआउट</button>`:`<details class="cd"><summary class="mu">Admin लॉगिन</summary><input id="ae" placeholder="Admin email"><input id="ap" type="password" placeholder="पासवर्ड"><button class="p w" onclick="adL()">लॉगिन</button></details>`}
 <button class="w" style="margin-top:8px;border-color:var(--bad);color:var(--bad)" onclick="if(confirm('सारा डेटा हटाएँ?')){localStorage.removeItem('mp5');location.reload()}">Reset Progress</button>${foot()}`}
 const VW={preDashboard,preSection,mainsDashboard,mainsUnit,pyqDashboard,pyqtests,lb,login:()=>`<h1>MPTET Maths</h1><div class="mu">Varg 1 और Varg 2 · मॉक टेस्ट और रैंक</div><div class="cd"><p>रैंक, प्रोग्रेस और लीडरबोर्ड के लिए Google से लॉगिन करें।</p><button class="p w" onclick="gl()">Google से लॉगिन करें</button></div>`,home,pr:()=>tl('pr'),te:()=>tl('te'),rv,pf,pl,tt,rs,ta,an,sp,nt,ad,wl,ed,fl,st,pyqall,pyqex};
-async function boot(){if(!P.did){P.did=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();sv()}try{const saved=JSON.parse(sessionStorage.getItem('mp5_route')||'null');if(saved&&saved.V){V=saved.V;X=saved.X||{};S=saved.S||null}}catch(e){}const{data}=await db.auth.getSession();U=data.session?.user||null;
+async function boot(){document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});if(!P.did){P.did=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();sv()}try{const saved=JSON.parse(sessionStorage.getItem('mp5_route')||'null');if(saved&&saved.V){V=saved.V;X=saved.X||{};S=saved.S||null}}catch(e){}const{data}=await db.auth.getSession();U=data.session?.user||null;
 db.auth.onAuthStateChange((e,ses)=>{const u=ses?.user||null;if((u?.id||null)!=(U?.id||null)){U=u;loadAll()}});
 loadAll()}
 async function loadAll(){
