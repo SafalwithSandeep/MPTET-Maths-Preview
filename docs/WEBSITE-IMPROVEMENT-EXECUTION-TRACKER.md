@@ -62,10 +62,10 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 
 | Step | Workstream | Deliverable / acceptance criteria | Status |
 |---:|---|---|---|
-| 1 | Mobile menu final design | Final desktop/mobile menu specification, drawer/submenu behavior, active states, touch/scroll/accessibility rules; retain exact bottom nav | **Design complete** — source preview/implementation and responsive QA pending |
-| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | **Corrected 20-unit structure + static HTML preview complete** — owner visual review/source implementation/QA pending |
-| 3 | Shared Topic → Type → Questions | Reuse current tl/ls/ty data path; no duplicated question records; preserve Practice/Test behavior and existing IDs | Pending |
-| 4 | PYQ dropdown/folders | Clear routes for original exam papers and topic-wise library; preserve exam groups; fix mapped topic linking only after source verification; no duplicate questions | Pending |
+| 1 | Mobile menu final design | Final desktop/mobile menu specification, drawer/submenu behavior, active states, touch/scroll/accessibility rules; retain exact bottom nav | **Source implemented** on `feature/integrated-four-section-menu` — desktop horizontal bar and mobile drawer wired; responsive/browser QA pending |
+| 2 | PRE/MAINS entry dashboards | Page-by-page dashboard spec and preview; runtime counts; PRE 12 sections; MAINS 29 syllabus types + separate Probability group; preserve separate 2025 past-paper set | **20-unit dashboard source integrated** — all 20 units render; 29 existing Maths entries grouped by Unit 1–10; browser QA pending |
+| 3 | Shared Topic → Type → Questions | Reuse current tl/ls/ty data path; no duplicated question records; preserve Practice/Test behavior and existing IDs | **Source integrated** — existing `ty()`, `startP()` and `startT()` reused; browser regression pending |
+| 4 | PYQ dropdown/folders | Clear routes for original exam papers and topic-wise library; preserve exam groups; fix mapped topic linking only after source verification; no duplicate questions | **Source integrated** — Topic-wise, FLT Teaching/No Teaching, LIVE and original papers have distinct routes; data/browser QA pending |
 | 5 | Notes/PDF library | Standalone library/reader UX; define access, watermark, download/print handling and honest limitations; no claim of screenshot-proof | Pending |
 | 6 | Student usability review | Desktop/mobile journey checklist, observed issues, evidence, prioritized fixes and regression checklist | Pending |
 
@@ -267,3 +267,16 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Updated `AGENTS.md` with the safe preview-only deployment command: `npx wrangler deploy --config wrangler.preview.jsonc`.
 - No Cloudflare deployment was run. No Worker was created or modified, no secrets were accessed, and no live website was changed.
 - Remaining: confirm Cloudflare account access/credentials and owner approval for the isolated preview deployment; then deploy using only the separate config and verify the resulting preview URL.
+
+
+### 2026-12-04 — Four-section menu and dashboard source integration
+- Owner confirmed that desktop horizontal navigation and mobile hamburger navigation should both coexist and may be revised later.
+- Implemented the desktop four-section dashboard bar and mobile drawer in `index.html` on branch `feature/integrated-four-section-menu`.
+- Drawer connects PRE's 12 sections, MAINS's 20 units, the complete existing MEMO, Topic-wise PYQ, FLT Teaching, FLT No Teaching, LIVE TEST and original PYQ exam papers to existing app routes.
+- MAINS displays the 20-unit subject split. The 29 existing `mains.json` Maths entries remain grouped by their existing Unit 1–10 labels; no IDs/questions were renamed, merged, split, deleted or duplicated. All 913 question records remain in place.
+- Reused existing question/practice/test handlers. Direct PRE/MAINS menu routes set the correct `P.varg` context before opening a section/unit.
+- Added drawer close/backdrop, Escape handling, focus return, single-expanded-group behavior, scroll locking and bottom-navigation clearance. Drawer opening is blocked during an active timed test.
+- Source-level JS syntax check passed. Verified 20 unit metadata entries (10 Maths, 5 Physics, 5 Chemistry), 29 unique Maths IDs and 913 questions.
+- Five bottom-nav source entries, Home quote/greeting code and full MEMO iframe references remain present. `memo-v3.html` and `memo.json` were not edited.
+- No Supabase changes, student-data writes, Cloudflare changes, merge to `main` or deployment were performed.
+- Owner requested live deployment. Pending before release: complete branch diff review, real desktop/Android browser QA, route checks, authorized test-flow regression, PYQ paper opening and Cloudflare live verification.
