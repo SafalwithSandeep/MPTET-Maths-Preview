@@ -258,3 +258,12 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Owner clarified: `mptet-maths-preview` is the current Worker name; `memo` was the previous/old name.
 - Corrected root `wrangler.jsonc` and aligned `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/MASTER-PROJECT-GUIDE.md`, `docs/BUILD-PLAN.md`, `docs/PROJECT-STATUS.md` and `AI-HANDOFF.md` so future AI sessions can resume with the correct naming.
 - Safety note: root config targets the shared/current Worker. The isolated preview branch must use a separate config with a distinct Worker name. No deployment, `main` merge, Cloudflare settings, Supabase or student data was changed.
+
+## 2026-12-04 — Isolated preview deployment preparation
+
+- Added `wrangler.preview.jsonc` for a separate Cloudflare Worker named `mptet-maths-dashboard-preview`.
+- Kept root `wrangler.jsonc` unchanged; it continues to target the owner-confirmed shared Worker `mptet-maths-preview`.
+- Added `wrangler.preview.jsonc` to `.assetsignore` so deployment configuration is not served as a public asset.
+- Updated `AGENTS.md` with the safe preview-only deployment command: `npx wrangler deploy --config wrangler.preview.jsonc`.
+- No Cloudflare deployment was run. No Worker was created or modified, no secrets were accessed, and no live website was changed.
+- Remaining: confirm Cloudflare account access/credentials and owner approval for the isolated preview deployment; then deploy using only the separate config and verify the resulting preview URL.
