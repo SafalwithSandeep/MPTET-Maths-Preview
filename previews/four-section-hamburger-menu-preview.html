@@ -32,7 +32,7 @@ h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:10px 0 12px}.intro{max
 <button class="tile" data-open="pyq"><span class="num">04 · PREVIOUS PAPERS</span><span class="arrow">↗</span><h2>PYQ</h2><p>Topic-wise previous questions और Full Length Tests</p></button>
 </div>
 <section class="panel" id="detail" aria-live="polite"><div class="path">WELCOME / MENU OVERVIEW</div><h3 class="detail-title">Menu खोलने के लिए ऊपर ☰ दबाएँ</h3><p class="detail-copy">हर section के अंदर expandable sub-menu होगा। किसी sub-menu item को चुनने पर यहाँ उसका अगला step preview दिखाई देगा।</p><div class="step-row"><span class="step"><b>1</b> Section</span><span class="step"><b>2</b> Subject / Syllabus</span><span class="step"><b>3</b> Topic</span><span class="step"><b>4</b> Type</span><span class="step"><b>5</b> Practice / Test</span></div></section>
-<p class="notice">यह केवल navigation और student-flow का interactive design preview है। यह मौजूदा question database या live website routes से अभी जुड़ा नहीं है।</p>
+<p class="notice">यह केवल navigation और student-flow का interactive design preview है। MEMO का पूरा मौजूदा content जस-का-तस रखना है; यह prototype अभी memo-v3.html या live routes से जुड़ा नहीं है।</p>
 </main>
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Main menu">
@@ -45,7 +45,7 @@ h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:10px 0 12px}.intro{max
 <button data-view="MAINS / Mathematics">Mathematics · Units 1–10</button><button data-view="MAINS / Physics">Physics · Units 11–15</button><button data-view="MAINS / Chemistry">Chemistry · Units 16–20</button><button data-view="MAINS / Topic-wise practice">Unit → Topic → Type → Test</button>
 </div></div>
 <div class="menu-section" data-section="memo"><button class="section-btn"><span class="icon">03</span> MEMO <span class="chev">⌄</span></button><div class="subnav">
-<button data-view="MEMO / Saved notes">Saved notes</button><button data-view="MEMO / Revision list">Revision list</button><button data-view="MEMO / Important questions">Important questions</button>
+<button data-view="MEMO / Full existing MEMO">पूरा मौजूदा MEMO खोलें</button><button data-view="MEMO / Full existing MEMO">सभी पुराने sections, parts और questions</button><button data-view="MEMO / Full existing MEMO">मौजूदा MEMO features और progress</button>
 </div></div>
 <div class="menu-section" data-section="pyq"><button class="section-btn"><span class="icon">04</span> PYQ <span class="chev">⌄</span></button><div class="subnav">
 <button data-view="PYQ / Topic-wise">Topic-wise PYQ</button><button data-view="PYQ / MPTET papers">MPTET papers · 2018 / 2023</button><button data-view="PYQ / MPST papers">MPST papers · 2025</button><button data-view="PYQ / FLT Teaching">FLT · Teaching</button><button data-view="PYQ / FLT Non-teaching">FLT · Non-teaching</button>
@@ -64,9 +64,9 @@ document.querySelectorAll('.section-btn').forEach(btn=>btn.addEventListener('cli
 function showView(name){const [group,...rest]=name.split(' / ');const item=rest.join(' / ');const d=document.getElementById('detail');
 let flow='Section → Syllabus / Subject → Topic → Type → Practice / Test';
 if(name.includes('Topic-wise'))flow='PYQ section → Exam / Year → Subject → Topic → Questions';
-if(group==='MEMO')flow='MEMO → Saved item → Read / Revise / Mark for revision';
+if(group==='MEMO')flow='MEMO → पूरा मौजूदा MEMO content → वही पुराने sections / parts / questions / features';
 if(group==='PYQ'&&item.includes('FLT'))flow='FLT category → Exam → Full test → Submit → Result & analysis';
-d.innerHTML='<div class="path">'+group.toUpperCase()+' / '+item.toUpperCase()+'</div><h3 class="detail-title">'+item+'</h3><p class="detail-copy">यहाँ '+item+' की सूची खुलेगी। आगे का navigation मौजूदा content और data से जोड़ा जाएगा; प्रश्नों की duplicate copy नहीं बनेगी।</p><div class="step-row">'+flow.split(' → ').map((x,i)=>'<span class="step"><b>'+(i+1)+'</b> '+x+'</span>').join('')+'</div>';
+d.innerHTML='<div class="path">'+group.toUpperCase()+' / '+item.toUpperCase()+'</div><h3 class="detail-title">'+item+'</h3><p class="detail-copy">यहाँ पूरा मौजूदा MEMO उसी content और structure के साथ खुलेगा। कोई section, part, question या feature हटाया/छोटा नहीं जाएगा; इसे नए menu में केवल entry point मिलेगा।</p><div class="step-row">'+flow.split(' → ').map((x,i)=>'<span class="step"><b>'+(i+1)+'</b> '+x+'</span>').join('')+'</div>';
 closeDrawer()}
 document.querySelectorAll('.subnav button').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
 document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{openDrawer();const key=btn.dataset.open;const section=document.querySelector('[data-section="'+key+'"]');document.querySelectorAll('.menu-section').forEach(s=>s.classList.remove('active'));section.classList.add('active')}));
