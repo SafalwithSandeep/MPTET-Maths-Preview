@@ -1,3 +1,12 @@
+## Owner-approved visual consistency and MAINS Type actions (2026-12-04)
+
+- Owner confirmed the menu design direction and requested one consistent colour theme/UI pattern throughout the student website so students are not confused when moving between PRE, MAINS, MEMO and PYQ.
+- Keep the existing dark navy/blue/orange visual identity consistent across all sections: same typography hierarchy, card treatment, spacing, navigation states and button language. Section identity may use labels/icons, not unrelated colour themes.
+- Varg 2 MAINS student flow: Subject → Unit → Topic → owner-defined Type. Immediately after each Type, show two distinct actions: **Practice** and **Test**. Both must use that same Type's existing question records; Practice is for untimed/learning-oriented solving and Test is a test-mode attempt with submission/result flow, subject to existing app capabilities.
+- Do not invent or assign Type names. Keep the owner's Type taxonomy unchanged. Do not duplicate question records or create disconnected demo question banks.
+- Updated previews/four-section-hamburger-menu-preview.html on branch preview/four-section-hamburger-menu, commit 205f518c1e11db0ce649c10c86e6776b23780db8. The MAINS detail panel now shows separate Practice and Test buttons after an owner-defined Type placeholder; buttons explicitly state that real routes are not wired in this static mockup.
+- This remains design-only. No live index.html, question data, MEMO files, database, Worker or deployment changed. Next: owner reviews the full student-view preview; only after approval plan source implementation on a preview branch.
+
 ## MEMO menu clarification (2026-12-04)
 
 - Owner clarified that opening MEMO from the new hamburger menu must retain the **entire existing MEMO dropdown/content**, not replace it with a simplified list of Saved Notes / Revision / Important Questions.
