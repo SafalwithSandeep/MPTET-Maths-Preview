@@ -216,3 +216,12 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - No browser-based, Android-device, desktop, live Supabase content, or deployed-preview QA has been performed. Static syntax checks are not a substitute for those tests.
 - Latest application commit: `547acaf4b4117d5f2fa012b9f62ec2e9ea738bc7`.
 - Latest docs checkpoint is pending this entry. Continue on preview branch only.
+
+
+### 2026-12-04 — Owner supplied exact Varg 2 MAINS 20-unit syllabus
+- Saved the complete owner-provided Unit 1–20 syllabus, including topic headings and subtopic coverage, at docs/VARG2-MAINS-20-UNIT-SYLLABUS-OWNER-SUPPLIED.md.
+- Confirmed split: Mathematics Units 1–10; Physics Units 11–15; Chemistry Units 16–20.
+- The supplied topic/subtopic lists are syllabus coverage, not new Type labels.
+- Preserve and reuse existing mains.json Maths Type IDs/question records. Probability belongs inside Unit 8 via existing pbq.json if linked; no duplicate records.
+- Physics/Chemistry units must be visible, but must not be falsely populated from the Varg 3 science.json dataset. Mark unavailable Varg 2 question content clearly.
+- Next: implement Subject → Unit → Topic → existing Type → separate Practice/Test MAINS dashboard on this preview branch. Do not merge/deploy.
