@@ -276,3 +276,27 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - `mn-C28` Differential Equations was moved from Unit 9 to Unit 10 in `mains.json` by changing only its Unit label. Unit 9 now has 5 entries; Unit 10 has 2.
 - The 29 type IDs/names and 913 question records are unchanged. Earlier audit notes describing the Unit 9/10 grouping as preliminary are historical and are superseded for dashboard display by this owner instruction.
 - Detailed question-level NCERT topic classification is still not certified.
+
+
+## Latest owner-approved UI refinement — 2026-12-04
+
+Owner approved simplifying bottom navigation to **Home / Test / Revision / Profile**. PYQ EXAM TEST remains inside the PYQ Dashboard/top menu, not in bottom navigation.
+
+### Source changes on `feature/integrated-four-section-menu`
+
+- `index.html`: PRE now opens two cards, Advance Maths and Arithmetic Maths.
+- Advance Maths displays the existing 11 PRE sections (all except `varg2-s12` Arithmetic Maths), including AP (`varg2-s08`) and Mathematics Pedagogy (`varg2-s11`). Existing section IDs, question records, and Practice/Test handlers are reused.
+- Arithmetic Maths opens its existing section and its existing Topic/Type records.
+- `index.html`: bottom nav now contains exactly Home, Test, Revision, Profile.
+- `index.html`: PYQ Dashboard separates Topic-wise PYQ, FLT Teaching, FLT Non-Teaching, LIVE TEST and Original PYQ Exam Papers. Teaching folders are sourced from the existing indexed Varg 2 PRE/MAINS Maths/Science folders; Non-Teaching folders are sourced from existing MP ASI and Group 2 Sub Group 4 folders. Folder cards and shifts reuse `PYQ-EXAM-TEST/exam-index.json` and existing indexed-paper launch behavior. No question body or HTML paper is duplicated.
+- Existing dark navy/blue/orange theme and shared card/button classes are reused; a small responsive card polish was added.
+
+### Verification and remaining work
+
+- JavaScript script block syntax check: PASS.
+- PRE and PYQ route registrations: source-inspected.
+- Four-item bottom nav: source-inspected.
+- Real browser/device preview and click-through QA have **not** yet been performed. Login, Practice/Test, timer/resume, analysis/rank and original HTML paper launch must be regression-tested before release.
+- No Supabase changes, student-data changes, MEMO changes, main-branch changes, Worker config changes or live deployment were made.
+- Latest source commit: `210ee7eb7ee558ec769d6f4e0fa03f75da860405`; previous PRE/nav commit: `83d3169a0f895d957c4a12a51cb6825325624b6f`.
+- Draft PR #6 remains open and unmerged: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6.
