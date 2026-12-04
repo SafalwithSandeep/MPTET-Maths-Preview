@@ -165,3 +165,15 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Preserve existing Home welcome/quote verbatim; keep the five bottom navigation destinations; preserve `memo-v3.html` byte-for-byte and all MEMO data/features/progress; reuse existing question records and Type IDs; never invent Type labels or unverified topic mappings; maintain the same dark navy/blue/orange theme.
 - No app source, question data, Supabase, Cloudflare or live deployment was changed in this approval/documentation checkpoint.
 - **Exact next action for the next session:** implement the four-section navigation in the real app shell on `preview/four-section-hamburger-menu` only. Wire menu actions to existing routes safely; do not leave dead buttons. Inspect the diff and run available syntax/static checks. Then implement PRE dashboard, MAINS 20-unit dashboard, MEMO entry and PYQ dashboard in separate verified steps. Update this handoff and tracker after every step.
+
+
+## Progress update — actual four-section switcher committed (2026-12-04)
+
+- Implemented the first real integration step in `index.html` on `preview/four-section-hamburger-menu`.
+- Four dashboard switcher buttons now render below the header: VARG 2 PRE, VARG 2 MAINS, MƎMO and PYQ. Active dashboard state is highlighted; layout adapts to narrow mobile widths and uses existing theme CSS variables.
+- PRE/MAINS update the existing `P.varg` mode and route to Home; MEMO opens the existing MEMO popup/iframe; PYQ opens the existing `pyqtests` route. Existing header controls and five-item bottom navigation remain in place.
+- JavaScript parse check passed for the inline app script. Commit: `dc42b14cab7bd1b251371174b4e9c85f2ff97ae6`.
+- Tracker checkpoint commit: `d7622614b66fa4f11ed7aa297ddeb55340cebf6b`.
+- Important scope: this is only the navigation shell. It does not yet deliver the fully redesigned PRE/MAINS dashboards or all requested PYQ modes (Topic-wise, FLT Teaching, FLT No Teaching, LIVE TEST). Do not describe those as complete.
+- No live deployment, main merge, Worker changes, Supabase schema/data changes, question edits or MEMO source edits.
+- **Next exact task:** build the actual PRE dashboard using existing 12-section syllabus data and existing topic/type/question/practice/test handlers; preserve existing data IDs. Validate and commit it, then update tracker and handoff.
