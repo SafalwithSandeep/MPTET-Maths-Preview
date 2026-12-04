@@ -1,3 +1,18 @@
+## Latest implementation checkpoint — Four-section navigation (2026-12-04)
+
+- Owner's latest instruction: implement the four-section navigation, connect all existing integrations/routes, arrange the 29 existing MAINS Maths entries unit-wise under the 20-unit syllabus, save all work in GitHub and deploy after checks.
+- Owner confirmed both presentations should coexist: desktop horizontal four-button dashboard menu and mobile hamburger drawer. They may be changed later.
+- Working branch: `feature/integrated-four-section-menu`, created from `preview/four-section-hamburger-menu`.
+- App source updated: `index.html` now contains the mobile drawer and desktop dashboard navigation. Menu routes connect to existing PRE, MAINS, full MEMO, Topic-wise PYQ, FLT Teaching, FLT No Teaching, LIVE TEST and original PYQ exam-paper routes.
+- PRE menu links are generated from existing 12-section data. MAINS menu shows all 20 units: Mathematics 1–10, Physics 11–15, Chemistry 16–20. Existing 29 `mains.json` entries are displayed under their existing Unit 1–10 labels. Preserve IDs, titles and all 913 question records; do not rename/merge/split/delete/duplicate them.
+- Unit-wise display grouping follows the owner instruction and existing labels. It is not a claim that every question has completed question-level NCERT classification.
+- MAINS reuses existing `ty()`, `startP()`, `startT()` handlers. Direct PRE/MAINS drawer navigation sets the correct `P.varg` context. Probability remains inside Unit 8 through the separate `pbq.json` source.
+- Drawer behavior: backdrop/close button, Escape-to-close, focus return, one expanded section at a time, background scroll lock, bottom nav remains unobstructed, and drawer does not open during an active timed test.
+- PYQ category shortcuts are distinct; Topic-wise library and original exam papers remain separate.
+- Source-level JavaScript syntax check passed. Source inspection confirms 20 unit metadata entries, 29 unique Maths IDs, 913 questions and the five existing bottom-nav labels. This is not browser/E2E verification.
+- No Supabase schema/data/student records, `memo-v3.html`, `memo.json`, root Worker config or Cloudflare deployment changed.
+- Owner explicitly requested deployment. **Deployment is still pending** until full branch diff review, desktop/mobile browser QA, authorized test-flow regression and safe release checks complete. Do not claim the live site has changed.
+
 ## Owner clarification — Cloudflare Worker name (2026-12-04)
 
 - The correct/current Cloudflare Worker name for the existing website is **`mptet-maths-preview`**.
