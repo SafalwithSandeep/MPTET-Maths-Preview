@@ -2,7 +2,7 @@
 
 Date: 2026-12-03
 Repository: SafalwithSandeep/MPTET-Maths-Preview
-Branch: main
+Branch: preview/four-section-hamburger-menu
 Owner direction: Complete the six pending student-usability/navigation workstreams below. Work one step at a time and record every completed step in GitHub so future sessions/AI can resume without repeating or changing direction.
 
 ## Scope — only these six workstreams
@@ -235,3 +235,13 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Existing Maths Type cards use the current Practice/Test handlers and question IDs.
 - Detailed owner-supplied syllabus is saved in docs/VARG2-MAINS-20-UNIT-SYLLABUS-OWNER-SUPPLIED.md. Full subtopic coverage is not yet expanded in the UI.
 - Static JavaScript syntax validation passed. Browser/device QA remains pending. No main merge or live deployment.
+
+
+### 2026-12-04 — Owner-selected Option 1 Main Home Dashboard implemented
+- Owner selected Option 1: a central Home dashboard with the existing welcome/quote followed by four prominent section cards.
+- Added responsive cards for Varg 2 PRE, Varg 2 MAINS, MEMO and PYQ. Each card is connected to the existing dashboard-switch handler and its current destination; MEMO continues through the existing popup/iframe flow.
+- Preserved the existing greeting/quote, progress/target/leaderboard/history content, header, theme/language controls, four-section switcher and exact five bottom-navigation items.
+- Styling uses the same existing theme tokens and shared card/button language; no independent colour theme was introduced.
+- Static validation: inline JavaScript parse passed; checks confirmed four cards, all four routes, Home greeting, bottom navigation and MEMO source reference. No browser/device visual QA has been performed yet.
+- Application commit: `ee2c7025731284f4ffb944989dd3b8c73d5c5642` on `preview/four-section-hamburger-menu`.
+- Next: mobile and desktop visual QA of Home/menu/dashboard transitions, then make only evidence-based layout fixes. No main merge or live deployment.
