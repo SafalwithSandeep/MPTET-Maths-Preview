@@ -177,3 +177,13 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Important scope: this is only the navigation shell. It does not yet deliver the fully redesigned PRE/MAINS dashboards or all requested PYQ modes (Topic-wise, FLT Teaching, FLT No Teaching, LIVE TEST). Do not describe those as complete.
 - No live deployment, main merge, Worker changes, Supabase schema/data changes, question edits or MEMO source edits.
 - **Next exact task:** build the actual PRE dashboard using existing 12-section syllabus data and existing topic/type/question/practice/test handlers; preserve existing data IDs. Validate and commit it, then update tracker and handoff.
+
+
+## Progress update — PRE dashboard and MAINS topic actions (2026-12-04)
+
+- Added a real `preDashboard` route from the verified `syllabus.json` Varg 2 data. It shows the 12 PRE syllabus sections; selecting a section opens its Topics/Types with both Practice and Test actions, using existing question IDs and `startP()` / `startT()`.
+- PRE dashboard switch now opens this route.
+- MAINS switch opens the existing MAINS Practice listing. For MAINS (`P.varg==3`), each Type now shows separate Practice and Test buttons, both wired to existing handlers.
+- JavaScript parse validation passed. Application commit: `d60468a85243212543770307cd628a555bc1786e`. Tracker commit: `aa70558fb6b58da62028323f96f7033e7473f93e`.
+- **Important source mismatch:** actual `mains.json` contains 29 Maths chapter/topic entries; `pbq.json` contains 9 Probability types; `science.json` is labelled “MPESB Varg 3 Mains 2025 · Science” and contains 21 types. This does not verify the requested Varg 2 20-unit grouping (Maths 1–10, Physics 11–15, Chemistry 16–20). Do not relabel Varg 3 Science as Varg 2 Physics/Chemistry or invent a 20-unit mapping. Ask owner for the correct source/index before restructuring.
+- Next task: audit PYQ data and routes to map Topic-wise Questions, FLT Test Teaching, FLT Test No Teaching, LIVE TEST and original indexed papers to existing verified content. No dead controls.
