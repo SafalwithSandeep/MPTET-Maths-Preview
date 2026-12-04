@@ -1,3 +1,17 @@
+## Four-section hamburger menu preview (2026-12-04)
+
+- Added interactive static preview: `previews/four-section-hamburger-menu-preview.html`.
+- Dedicated branch: `preview/four-section-hamburger-menu`; preview commit: `e28a52ce901e27ad86de4ceb3a951099930a11f7`.
+- Proposed top-level hamburger menu has exactly four expandable sections: `Varg 2 PRE`, `Varg 2 MAINS`, `MEMO`, `PYQ`.
+- PRE flow reflects owner's handwritten sitemap: Syllabus → Advanced Maths / Arithmetic Maths → Topic → owner-defined Type → Practice / Test. Arithmetic examples include Percentage, Profit & Loss, SI/CI, Ratio & Proportion, Mixture & Alligation, Partnership, Average, Age, Time & Work, Pipes & Cistern, Speed/Distance, Boat & Stream, Train. Advanced Maths examples include Number System, Algebra, Geometry, Trigonometry, Mensuration, Quadratic and Statistics.
+- MAINS submenu reflects 20-unit grouping: Mathematics Units 1–10, Physics 11–15, Chemistry 16–20; intended flow Unit → Topic → Type → Practice/Test.
+- MEMO includes saved notes/revision list/important questions as proposed navigation.
+- PYQ includes Topic-wise PYQ, MPTET 2018/2023, MPST 2025, FLT Teaching and FLT Non-teaching as proposed categories. Verify actual data availability before connecting.
+- Preview is responsive and interactive (hamburger opens drawer, four sections expand, items update a flow panel). It is a static mockup, not wired to real routes/data and is not deployed/live.
+- Based on uploaded `site map acche se karna hai.pdf` (pages 1–3). No existing application source, question bank, memo data or live website changed.
+- Owner review required before source implementation. Preserve existing five bottom-navigation destinations unless owner approves a change. Do not invent/assign Type labels; owner retains taxonomy authority.
+
+
 ## Technical audit — current app baseline (2026-12-04)
 
 - Read-only audit saved at `docs/TECHNICAL-AUDIT-2026-12-04.md`.
