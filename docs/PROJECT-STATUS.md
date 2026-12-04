@@ -253,3 +253,19 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Wrangler config/deployment name mismatch (`memo` vs prior `mptet-maths-preview`) remains unresolved. No deploy or rename performed.
 - Audit was source/documentation inspection only. No app code, data, Supabase, Cloudflare or live website changed. No browser/device QA performed.
 - Next: owner visual review of PRE/MAINS preview; then one approved application change at a time on a preview branch with checks and evidence.
+
+
+## Owner clarification — Cloudflare Worker name (2026-12-04)
+
+- The correct/current Cloudflare Worker name for the existing website is **`mptet-maths-preview`**.
+- **`memo` was the previous/old Worker name**; it is not the current deployment target name.
+- The owner has explicitly confirmed this naming in chat. Use `mptet-maths-preview` in current deployment documentation and the root `wrangler.jsonc` configuration.
+- The public website URL remains `https://mptet-maths-preview.varg2math.workers.dev/`.
+- This clarification updates GitHub source/configuration only. It does **not** authorize or perform a deployment, merge to `main`, change Cloudflare settings, or touch Supabase/student data.
+- For isolated branch previews, do **not** deploy using the root config as-is: it now identifies the shared/current Worker. First prepare a separate preview config with a distinct Worker name and verify the approved release workflow. Never point a preview deployment at `mptet-maths-preview`.
+
+### GitHub changes
+- Updated `wrangler.jsonc` from `name: memo` to `name: mptet-maths-preview` to match the owner's clarification.
+- Updated `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/MASTER-PROJECT-GUIDE.md`, `docs/BUILD-PLAN.md`, `AI-HANDOFF.md` and the website execution tracker so future AI/developers do not treat `memo` as the current Worker name.
+- **Source/configuration only:** no Cloudflare deployment, `main` merge, Cloudflare settings change, Supabase operation or student-data change was performed.
+- The root Wrangler config now points to the shared/current Worker. Isolated preview deployment still requires a separate config with a distinct Worker name and release-workflow verification.
