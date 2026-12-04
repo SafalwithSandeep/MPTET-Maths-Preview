@@ -300,3 +300,8 @@ Owner approved simplifying bottom navigation to **Home / Test / Revision / Profi
 - No Supabase changes, student-data changes, MEMO changes, main-branch changes, Worker config changes or live deployment were made.
 - Latest source commit: `210ee7eb7ee558ec769d6f4e0fa03f75da860405`; previous PRE/nav commit: `83d3169a0f895d957c4a12a51cb6825325624b6f`.
 - Draft PR #6 remains open and unmerged: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6.
+
+
+### PYQ nested hierarchy clarification — 2026-12-04
+
+The Teaching route now nests Varg 2 PRE and Varg 2 MAINS, with Maths and Science shown inside each. The current index has only PRE 2023 Maths; PRE Science is shown as unavailable (not fabricated). Mains 2025 Maths and Science are both available. Non-Teaching uses MP ASI 2026 and Group 2 Sub Group 4 2026. The existing index and original HTML shift-launch flow are reused. Latest source commit: `553608af440fef460c7d99577a55a9c87cfd444a`. Script syntax check passes. Browser preview URL could not be verified; do not present the earlier temporary Worker URL as confirmed.
