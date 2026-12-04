@@ -226,3 +226,14 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Each available Maths Type uses the existing ty() renderer, which provides separate Practice and Test actions using the same existing Type ID/question records.
 - Exact detailed syllabus coverage remains saved in docs/VARG2-MAINS-20-UNIT-SYLLABUS-OWNER-SUPPLIED.md. The first UI pass currently displays chapter/topic headings; the full subtopic coverage is not yet expanded in the UI.
 - Static inline JavaScript parse validation passed after this change. Browser/device functional QA is still pending. Preview branch only; no merge/deploy.
+
+
+## Owner-selected Main Home Dashboard — first implementation (2026-12-04)
+
+- Owner selected **Option 1 — Main Home Dashboard**: retain the existing Home welcome/quote and place four clear dashboard cards directly below it.
+- Added four responsive Home cards: Varg 2 PRE → `preDashboard`; Varg 2 MAINS → `mainsDashboard`; MEMO → existing `memoPop()`/MEMO experience; PYQ → `pyqDashboard`.
+- Cards use the existing navy/blue/orange theme tokens and consistent typography/button treatment; compact-screen CSS keeps a two-column layout with tighter spacing.
+- The existing Home greeting/quote, target/progress/leaderboard/history areas, header controls, four-section switcher, and exact five-item bottom navigation remain in place. No question data, MEMO source/data, Supabase, Worker or deployment changes.
+- Validation: inline JavaScript parse passed; static checks confirmed all four cards and their routes, existing greeting, bottom navigation and MEMO source reference. Browser/mobile visual QA has not yet been performed.
+- Application commit: `ee2c7025731284f4ffb944989dd3b8c73d5c5642` on `preview/four-section-hamburger-menu`.
+- Next: inspect the rendered Home/dashboard and menu at mobile and desktop sizes, then refine spacing/visual hierarchy and verify dashboard switching/navigation. Keep preview-only; no merge/deploy approval is implied.
