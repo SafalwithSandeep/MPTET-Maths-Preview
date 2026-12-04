@@ -129,3 +129,11 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Wrangler Worker-name discrepancy (`memo` in config vs `mptet-maths-preview` in prior deployment records) remains unresolved. No deployment or rename is authorized.
 - Documentation-only audit. No application source, question data, Supabase, Cloudflare or live site changed. No live browser/device QA was performed.
 - Next: owner reviews the dashboard mockup; then implement one approved source change on a preview branch and verify it before moving to the next workstream.
+
+
+### 2026-12-04 — Four-section hamburger menu preview prepared
+- Interactive static preview saved at `previews/four-section-hamburger-menu-preview.html` on `preview/four-section-hamburger-menu` (commit `e28a52c`).
+- Menu top-level sections: Varg 2 PRE, Varg 2 MAINS, MEMO, PYQ. Based on owner's uploaded 3-page handwritten sitemap.
+- Preview includes expandable sections and proposed nested flows. PRE/Mains use owner-defined Type placeholders/steps; PYQ categories are proposals to verify against actual source data.
+- Not connected to live app routes/data and not deployed. No app code or question bank changed.
+- Await owner review before implementing. Preserve existing bottom nav and other documented constraints.
