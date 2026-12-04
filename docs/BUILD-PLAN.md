@@ -104,3 +104,12 @@
 - Root `wrangler.jsonc` was updated to `name: mptet-maths-preview` on the preview branch.
 - This is a GitHub source/configuration correction only. No deployment or `main` merge was performed.
 - Root config points at the shared/current Worker. Isolated preview deployment must use a separate config with a distinct Worker name, reviewed before any deployment.
+
+
+## 2026-12-04 — Four-section navigation implementation checkpoint
+- Implemented on `feature/integrated-four-section-menu`: desktop four-button dashboard bar and mobile hamburger drawer.
+- Wired PRE (12 existing sections), MAINS (all 20 units), full existing MEMO, Topic-wise PYQ, FLT Teaching/No Teaching, LIVE TEST and original PYQ exam papers to existing app routes.
+- Preserved all 29 existing Maths IDs and 913 question records; their existing Unit labels group them under Mathematics Units 1–10. Physics 11–15 and Chemistry 16–20 remain visible without invented question banks.
+- Reused existing topic/type/practice/test handlers. No new question bank or duplicate records were created.
+- Source-level inline JavaScript syntax check passed. Browser/device QA and full student regression remain pending.
+- No Supabase, student data, MEMO source, Worker config, merge or live deployment change. Owner requested deployment; perform only after release checks and record Cloudflare version plus live smoke-test evidence.
