@@ -3,3 +3,4 @@
 .gitignore
 wrangler.jsonc
 .assetsignore
+wrangler.preview.jsonc
