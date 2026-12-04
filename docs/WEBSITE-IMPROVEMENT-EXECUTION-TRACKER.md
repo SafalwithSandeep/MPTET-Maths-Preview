@@ -141,3 +141,13 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 
 ### MEMO clarification from owner — 2026-12-04
 - MEMO in the new hamburger menu must open/retain the complete existing MEMO dropdown/content, not a simplified replacement menu. Preserve all sections, parts, questions, features and progress behavior. The current app source references `memo-v3.html` and `memo.json`; do not modify or truncate that content. Prototype updated to communicate this requirement; integration is pending.
+
+
+### 2026-12-04 — Owner-approved consistent theme + MAINS Type actions
+- Owner confirmed the menu direction and asked that all student-facing sections share one consistent colour theme and visual language to avoid confusion.
+- Retain the existing dark navy/blue/orange identity consistently across PRE, MAINS, MEMO and PYQ. Use the same typography, card styles, spacing, navigation states and button patterns; do not give each section a conflicting colour theme.
+- MAINS flow is Subject → Unit → Topic → owner-defined Type → two clearly separate buttons: **Practice** and **Test**.
+- Both actions must open the selected Type's own existing questions. Practice is the learning/practice path; Test is the test-mode path. Do not create duplicate question banks or invent/rename/assign Type labels.
+- Updated the interactive static prototype to display these two actions after a generic owner-defined Type placeholder. The buttons are illustrative only and clearly say real routes are not wired yet.
+- Preview commit: 205f518c1e11db0ce649c10c86e6776b23780db8 on preview/four-section-hamburger-menu.
+- No live source, question data, MEMO, database, Worker or deployment changed. Await owner review before source implementation.
