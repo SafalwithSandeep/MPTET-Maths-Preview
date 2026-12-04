@@ -286,7 +286,7 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 ### Change boundary and release status
 - No Supabase schema/data or student rows were changed.
 - `memo-v3.html` and `memo.json` were not edited.
-- Draft PR #6 opened against `main`: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6 (67 commits, 18 changed files; not merged).
+- Draft PR #6 opened against `main`: https://github.com/SafalwithSandeep/MPTET-Maths-Preview/pull/6 (open draft PR; not merged).
 - No merge to `main`, Cloudflare configuration change or live deployment was performed.
 - Owner explicitly requested deployment; release remains pending complete diff review, desktop/Android browser QA, route and authorized test-flow regression, and Cloudflare deployment verification.
 - Source-level checks must not be described as live/browser verification.
