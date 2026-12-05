@@ -304,3 +304,11 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Static source checks passed: balanced CSS braces; matching four section tags and one script tag pair.
 - **Partially verified:** source structure only. Browser rendering, Android/laptop layout, accessibility and actual route/button integration have not been tested.
 - No app entry-point source, question content, Supabase, Cloudflare or live deployment changed. The updated file is a static PRE reference preview.
+
+
+### MAINS/PYQ UI correction checkpoint — 2026-12-05
+- Owner directed work on MAINS and PYQ only; MEMO is explicitly out of scope and unchanged.
+- MAINS HTML preview theme aligned (commit `6b2c8b5c2947330b4a5712b049a9e92f429733ef`). Source inspection verified existing 20-unit MAINS flow and both Practice/Test buttons per existing Mathematics Type in MAINS mode.
+- PYQ HTML preview aligned (commits `b338051deba146eeff0c15febf5b1ff726c3ad67`, `d6c32b27f19c6141dec99a8a76993dc0e9712601`): four requested categories plus retained Original PYQ Exam Papers destination.
+- Root `index.html` PYQ dashboard changed only to a responsive card grid (commit `4264f2bd13a258a43a9d4e592db43bcd1675330a`); data and handlers preserved.
+- Verification so far is source/static inspection only. Browser/device QA and button interactions remain pending. No Supabase, question data, auth, test engine, MEMO, Cloudflare or live deployment changes.
