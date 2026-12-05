@@ -358,3 +358,12 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Current first active step: audit the existing app UI/source of truth in root `index.html` and full MEMO implementation `memo-v3.html`; map existing styles, routes, controls and behaviors before changing any UI. Existing files under `previews/` are prototypes and are not proof of live integration.
 - Scope boundaries: no Supabase/backend/auth/admin/test-engine/question-bank changes; no deleting or simplifying MEMO; no Cloudflare changes, merge to main or deployment. Keep all work in the preview branch and commit each meaningful step.
 - No app UI/source file was changed in this checkpoint. No browser/device QA or live deployment verification is claimed.
+
+
+## 2026-12-05 — Existing UI source audit completed
+- Detailed current screen/source map committed at [docs/UI-SOURCE-MAP.md](./docs/UI-SOURCE-MAP.md); permanent task tracker is [docs/PROJECT-CONTINUITY-UI-TRACKER.md](./docs/PROJECT-CONTINUITY-UI-TRACKER.md).
+- Inspected current branch `index.html` (760 lines; blob `244291d7216dd3fa7adff676bdfa27c71acdd47b`) and `memo-v3.html` (220 lines; blob `48578ba392b244bfc277334ff37043f25dca7471`).
+- Current app already renders four dashboard destinations (PRE, MAINS, MEMO, PYQ) in `#dashnav`, plus the five-item bottom nav. The separate hamburger HTML remains a standalone prototype, not wired to app routes.
+- Existing PRE, MAINS and PYQ route functions exist in `index.html`; MEMO opens the full `memo-v3.html` page through iframe/modal. MAINS Mathematics uses existing Type IDs and shared Practice/Test handlers; Physics/Chemistry question banks are not verified. PYQ dashboard reads FLT categories from HTML-test metadata and Live Test from active published tests.
+- Existing visual tokens/components are documented in UI-SOURCE-MAP.md. The complete CSS cascade includes later gradient overrides; do not redesign or assume the first variable block alone defines final appearance.
+- Step 1 source audit is DONE; step 2 visual comparison with approved HTML references is IN PROGRESS. No app source changed, no browser/device QA claimed, and no Supabase/Cloudflare/live deployment change made.
