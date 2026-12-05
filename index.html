@@ -612,7 +612,6 @@ function htmlTestCard(t){
  return '<div class="cd" style="--c:#0ea5e9"><b>'+E(t.name)+'</b><div class="mu">'+t.minutes+' मिनट · Original HTML Interface</div><button class="p w" onclick="startHTMLTest('+t.id+')">टेस्ट शुरू करें</button></div>';
 }
 async function startHTMLTest(id){
- if(!weeklyGateBypass){showWeeklyPopup(()=>{weeklyGateBypass=true;startHTMLTest(id).finally(()=>{weeklyGateBypass=false})},true);return}
  if(!stIsStu()){alert('Rank और रिकॉर्ड सुरक्षित रखने के लिए पहले विद्यार्थी Login करके Profile पूरी करें।');return go('pf')}
  const t=HTMLT.find(x=>x.id==id);if(!t)return alert('टेस्ट उपलब्ध नहीं है।');
  const url=db.storage.from('html-tests').getPublicUrl(t.storage_path).data.publicUrl;
