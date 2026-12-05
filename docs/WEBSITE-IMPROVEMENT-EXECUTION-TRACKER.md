@@ -267,3 +267,12 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Updated `AGENTS.md` with the safe preview-only deployment command: `npx wrangler deploy --config wrangler.preview.jsonc`.
 - No Cloudflare deployment was run. No Worker was created or modified, no secrets were accessed, and no live website was changed.
 - Remaining: confirm Cloudflare account access/credentials and owner approval for the isolated preview deployment; then deploy using only the separate config and verify the resulting preview URL.
+
+
+### 2026-12-05 — PRE NCERT bank availability audit
+- Completed a read-only audit of the Preview branch's `ncert.json`, PRE catalog and resource handler.
+- Verified 606 existing NCERT records in seven current groups. The Geometry mapping is Coordinate Geometry only (56), not full Geometry.
+- The owner's six Mensuration groups (225 stated questions) and five additional Geometry groups (180 stated questions, plus the existing 56 Coordinate Geometry questions) are not present as separate arrays in the current repository. Arithmetic has no separate verified NCERT sets.
+- Saved the exact source findings and owner-provided list in [PRE NCERT Bank Mapping Audit](./PRE-NCERT-BANK-MAPPING-AUDIT-2026-12-05.md).
+- **Next:** locate/import the actual NCERT source arrays, validate counts and answer/solution integrity, then wire topic-specific Practice/Test. Do not invent records or connect missing topics to unrelated banks.
+- No app code, question data, Supabase, Cloudflare, student data or deployment changed.
