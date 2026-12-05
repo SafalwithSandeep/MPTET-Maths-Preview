@@ -269,3 +269,21 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Updated `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/MASTER-PROJECT-GUIDE.md`, `docs/BUILD-PLAN.md`, `AI-HANDOFF.md` and the website execution tracker so future AI/developers do not treat `memo` as the current Worker name.
 - **Source/configuration only:** no Cloudflare deployment, `main` merge, Cloudflare settings change, Supabase operation or student-data change was performed.
 - The root Wrangler config now points to the shared/current Worker. Isolated preview deployment still requires a separate config with a distinct Worker name and release-workflow verification.
+
+
+## 2026-12-05 — UI-only work scope and continuity checkpoint
+
+### Owner direction
+- The active task is limited to correcting the existing website UI while retaining its familiar layout, typography, theme, buttons and existing behavior.
+- Save each approved UI type/screen as a clearly named HTML file under `previews/` (reuse an existing matching preview instead of creating confusing duplicates).
+- Keep commits on `preview/four-section-hamburger-menu`; do not merge or deploy without separate owner approval.
+
+### Continuity record
+- Added [PROJECT-CONTINUITY-UI-TRACKER.md](./PROJECT-CONTINUITY-UI-TRACKER.md) as the permanent resume point for any future AI/developer.
+- Added the same checkpoint to `AI-HANDOFF.md`.
+- Tracker step 0 (scope and handoff) is **DONE**. Step 1 (audit existing app UI/source of truth) is **IN PROGRESS**. PRE, MAINS, PYQ, MEMO UI correction, responsive QA and final integration remain **PENDING**.
+
+### Change boundary / verification
+- This checkpoint changed documentation only. No app HTML/CSS/JS, question data, Supabase, Cloudflare or live deployment was changed.
+- Existing previews remain static prototypes unless separately integrated and verified. No browser/device QA or live behavior is claimed.
+- Next: inventory the existing root `index.html` UI and full `memo-v3.html` implementation, then record the exact reference style/route/file map before editing a screen.
