@@ -146,3 +146,13 @@ Never claim a change is committed, tested, responsive, connected or live unless 
 - Static checks after the update: application inline JavaScript compiles successfully; Type grid, dynamic title extraction, NCERT/PYQ navigation and back navigation are present. Rendered browser/device QA is still pending.
 - No MEMO, MAINS, PYQ, question bank, test engine, Supabase, authentication, Cloudflare or production deployment changes.
 - Latest code commit: `ce5eda8288bf5887edab0b31493742f66653abdb`. Continue from this branch; do not deploy without explicit owner approval.
+
+
+## 2026-12-05 — PRE layout corrected to match owner reference PDFs
+
+- Owner clarified the previous Type grid was not the requested design. Reference checked: `ye look aana chahiye.pdf` pages 7–10 and `test open karne ka sahi tareekha.pdf` pages 1–3.
+- Updated root `index.html`: Type-wise entries now appear as one continuous vertical list, with each complete original Type name on the left and its `Original CBT खोलें` action alongside it, matching the supplied PRE Type-list reference. No separate Type pages or pagination.
+- Complete Type labels are extracted from each original HTML `<title>`; subject prefix and question-count suffix are removed while the actual Type/Class name is retained. Example source titles verified: Algebra Type 1 `व्युत्क्रम फलन — मूल प्रश्न`; Geometry Type 1 `बिंदु, रेखा, कोणों के प्रकार एवं घड़ी के कोण`; Arithmetic Boat & Stream Type 1 `शांत जल व धारा की चाल ज्ञात करना`.
+- NCERT subtopics remain together in a single vertical list, each with separate Practice and Test buttons, matching the supplied NCERT screenshot. Existing subject/topic catalog, original CBT launch, NCERT/PYQ handlers, colors/theme and navigation are retained.
+- Static inline JavaScript syntax check passed and CSS braces balance. Real browser/mobile rendering and tap QA are still pending. MEMO UI, MAINS, PYQ data, question data, test engine, Supabase, auth, Cloudflare and production deployment were not changed.
+- Latest `index.html` commits: `c159ac7c32cf32dddd12dd425b10748fdce0e1ca` (layout) and `fa0fdc8fcce52fe0f28ee0ff256ec3579c04aa27` (handler escape correction). Continue on this branch; do not deploy without explicit owner approval.
