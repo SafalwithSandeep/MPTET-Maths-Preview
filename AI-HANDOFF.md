@@ -382,3 +382,10 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - PYQ preview `previews/pyq-dashboard-preview.html` aligned with app theme; four requested main sections are Topic-wise Questions, FLT Teaching, FLT No Teaching and LIVE TEST. Advance/Arithmetic Maths appear inside Topic-wise Questions. Existing Original PYQ Exam Papers remains available as an additional destination. Commits `b338051deba146eeff0c15febf5b1ff726c3ad67` and `d6c32b27f19c6141dec99a8a76993dc0e9712601`.
 - Actual `index.html` PYQ dashboard received a responsive card grid (two columns on wider screens, one column below 520px); original category data, test cards, handlers and navigation are preserved. Commit `4264f2bd13a258a43a9d4e592db43bcd1675330a`.
 - No browser/device rendering or interaction QA has been performed. No question data, Supabase, auth, test engine, MEMO, Cloudflare or live deployment changes. Continue with responsive and click-path QA; do not deploy or merge without owner approval.
+
+
+## 2026-12-05 — Mobile responsive source checks
+- MAINS preview touch targets: general buttons now have 44px minimum height; 700px header breakpoint and 480px one-column cards are present. Commit `fea80b903b5f7a2fe43083573dc8358ba4052dcd`.
+- PYQ preview action/back controls now have 44px minimum height; search input is 44px; category/paper/topic grids collapse to one column at 700px. Commit `e2522146606fe863ad66b64096d51413fe50eade`.
+- Static source checks verified category click handlers and app route handlers, existing MAINS Practice/Test actions, CSS brace/script tag balance and responsive CSS. This is **not** a real rendered mobile test: browser runtime could not load GitHub connector files. Still required: inspect at 320/360/390px and desktop and click/tap every route on a real browser/device.
+- MAINS HTML preview remains a static visual reference; Unit cards are not wired to app routes. Actual MAINS Practice/Test actions remain in root `index.html`. MEMO unchanged.
