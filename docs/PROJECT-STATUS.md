@@ -319,3 +319,8 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - PYQ preview: 700px one-column card/paper/topic lists, 44px search/action/back targets (commit `e2522146606fe863ad66b64096d51413fe50eade`).
 - Source audit verified the app's responsive PYQ grid and existing PYQ/MAINS route handlers. Static checks passed; actual browser viewport screenshots and physical touch/click tests are not complete. MAINS preview Unit cards are static, not connected to app routes.
 - MEMO untouched; no deploy or backend/data changes.
+
+
+## 2026-12-05 — PRE Type cards / source-title mapping
+
+Owner direction: show every Type card for the selected Varg 2 PRE Advance Maths topic together in one responsive grid (no separate screens or pagination). The existing 150-file catalog remains grouped as 74 Advance Maths HTML files across six subjects and 76 Arithmetic Maths files across 13 topics. Type/Class display labels are read from each original HTML file's `<title>`; source filenames are fallback only. Original HTML launch, NCERT/PYQ navigation, and existing source data are preserved. Static JavaScript syntax check passed; rendered mobile/desktop QA remains pending. MEMO, MAINS, PYQ, Supabase, authentication, test engine and production deployment were not changed.
