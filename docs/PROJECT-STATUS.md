@@ -296,3 +296,11 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - Existing PRE/MAINS/PYQ routes are already present; the next task is visual comparison/correction, not rebuilding these dashboards.
 - **Step 1 DONE; Step 2 IN PROGRESS.** Browser rendering, Android/laptop responsive QA and button-by-button interaction testing remain pending.
 - Documentation-only change. No app code, question data, Supabase, Cloudflare or live deployment changed.
+
+
+### PRE preview visual alignment — 2026-12-05
+- Updated `previews/varg2-pre-professional-ui-preview.html` to match the existing app theme, font stack, compact card/button style, four dashboard-tab treatment and five-item bottom-navigation labels.
+- Commit: `1920c51185e112d83f5e0c22a90f847a2b045391` on `preview/four-section-hamburger-menu`.
+- Static source checks passed: balanced CSS braces; matching four section tags and one script tag pair.
+- **Partially verified:** source structure only. Browser rendering, Android/laptop layout, accessibility and actual route/button integration have not been tested.
+- No app entry-point source, question content, Supabase, Cloudflare or live deployment changed. The updated file is a static PRE reference preview.
