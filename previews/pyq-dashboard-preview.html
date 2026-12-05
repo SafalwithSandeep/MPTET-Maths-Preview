@@ -43,7 +43,8 @@ const CATS=[
 {id:'topic',icon:'📚',title:'Topic Wise Question',sub:'परीक्षा और विषय के अनुसार टॉपिक-वाइज प्रश्न',tone:'blue'},
 {id:'teach',icon:'👨‍🏫',title:'FLT Test (Teaching)',sub:'Varg 2 Pre और Mains Teaching परीक्षा के Full Length Tests',tone:'green'},
 {id:'nonteach',icon:'🧾',title:'FLT Test (Non-Teaching)',sub:'MP ASI, Group 2 और अन्य Non-Teaching परीक्षाएँ',tone:'orange'},
-{id:'live',icon:'🔴',title:'LIVE TEST',sub:'निर्धारित समय पर होने वाले लाइव टेस्ट और रैंकिंग',tone:'orange'}
+{id:'live',icon:'🔴',title:'LIVE TEST',sub:'निर्धारित समय पर होने वाले लाइव टेस्ट और रैंकिंग',tone:'orange'},
+{id:'original',icon:'📄',title:'Original PYQ Exam Papers',sub:'Original HTML papers और indexed shifts',tone:'blue'}
 ];
 const MAP={
 topic:['varg-2-pre-2023-maths','varg-2-mains-2025-maths','varg-2-mains-2025-science'],
@@ -67,6 +68,7 @@ if(id==='topic'){body+='<div class="panel"><div class="section-head"><h2>Exam Wi
 if(id==='teach'){body+='<div class="panel"><div class="section-head"><h2>FLT Teaching Exams</h2><small class="muted">Full Length Test</small></div><p class="muted">PDF के अनुसार Teaching FLT में Varg 2 PRE 2023, Varg 2 MAINS 2025 Maths और Science शामिल हैं।</p></div>';body+=filesFor(MAP.teach).map(paperHTML).join('')}
 if(id==='nonteach'){body+='<div class="panel"><div class="section-head"><h2>FLT Non-Teaching Exams</h2><small class="muted">Full Length Test</small></div><p class="muted">PDF के अनुसार MP ASI 2026 और Group 2 Sub Group 4 2026 के पेपर यहाँ रखे जाएँगे।</p></div>';body+=filesFor(MAP.nonteach).map(paperHTML).join('')}
 if(id==='live'){body+='<div class="panel"><div class="section-head"><h2>Available Live Tests</h2><span class="pill orange">LIVE</span></div><div class="empty">अभी कोई Live Test प्रकाशित नहीं है। Admin द्वारा टेस्ट शुरू करने पर यहाँ Start Test, Timer, Result और Leaderboard दिखाई देंगे।</div></div>'}
+if(id==='original'){body+=DATA.exams.map(paperHTML).join('')||'<div class="empty">Original PYQ papers जल्द जोड़े जाएँगे।</div>'}
 document.getElementById('detailBody').innerHTML=body;window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('back').onclick=()=>{document.getElementById('detail').classList.add('hidden');document.getElementById('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
 document.getElementById('search').addEventListener('input',renderHome);document.getElementById('paperCount').textContent=DATA.files.length;renderHome();
