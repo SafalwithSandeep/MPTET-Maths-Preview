@@ -190,8 +190,23 @@ function preResourceData(g,resource){
   const label={'other-advance-maths':'Number System · NCERT','algebra':'Polynomials · NCERT','coordinate-geometry':'Coordinate Geometry · NCERT','trigonometry':'Trigonometry · NCERT'}[g.id]||g.name+' · NCERT';
   return {qs,label,detail:g.id==='coordinate-geometry'?'यह Coordinate Geometry का अलग NCERT bank है; इसे पूरे Geometry syllabus का प्रश्न बैंक न समझें.':''};
  }
+ const topicGroups={
+  geometry:['रेखाएँ व कोण','त्रिभुज','चतुर्भुज व बहुभुज','वृत्त'],
+  mensuration:['मेन्सुरेशन (क्षेत्रफल, परिमाप व आयतन)']
+ };
+ if(topicGroups[g.id]){
+  const wanted=topicGroups[g.id];
+  const unique=new Map();
+  Object.values(BY).flat().forEach(q=>{
+   const src=String(q?.src||'');
+   if(q?.id&&wanted.includes(q.topic)&&src.includes('Varg 2 PRE')&&!src.includes('Mains'))unique.set(q.id,q);
+  });
+  const qs=[...unique.values()];
+  return {qs,label:g.id==='geometry'?'Geometry · Topic-wise PYQ':'Mensuration · Topic-wise PYQ',
+   detail:g.id==='geometry'?'रेखाएँ व कोण, त्रिभुज, चतुर्भुज व बहुभुज और वृत्त के उपलब्ध Varg 2 PRE प्रश्न।':'उपलब्ध संयुक्त Mensuration PYQ प्रश्न; 2D और 3D के लिए अलग-अलग सत्यापित वर्गीकरण उपलब्ध नहीं है।'};
+ }
  const tid=pyq[g.id],qs=tid?(BY[tid]||[]):[];
- return {qs,label:g.id==='mensuration'?'Mensuration · Combined PYQ':g.name+' · PYQ',detail:g.id==='mensuration'?'यह उपलब्ध संयुक्त Mensuration PYQ bank है; 2D और 3D के प्रश्न अलग-अलग वर्गीकृत नहीं हैं.':''};
+ return {qs,label:g.name+' · PYQ',detail:''};
 }
 function preResource(){
  const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला।</div>';
