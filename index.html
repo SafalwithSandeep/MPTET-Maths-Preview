@@ -177,12 +177,13 @@ const PRETITLE_CACHE={};
 function preCatalogTopic(){
  const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला। <button onclick="go(\'preDashboard\')">वापस</button></div>';
  const files=g.files||[];
- const cards=files.map((f,i)=>'<div class="cd pre-type-card"><div class="pre-type-name" id="pretype-title-'+i+'" data-path="'+E(f.path)+'">'+E(preFileTitle(f.file))+'</div><div class="mu">Original HTML CBT · Type '+(i+1)+'</div><button class="p" data-path="'+E(f.path)+'" onclick="openPreHtml(this.dataset.path)">Original CBT खोलें</button></div>').join('');
+ const cards=files.map((f,i)=>'<div class="cd pre-type-card"><div class="pre-type-name" id="pretype-title-'+i+'" data-path="'+E(f.path)+'">'+E(preFileTitle(f.file))+'</div><div class="mu">Original HTML CBT</div><button class="p" data-path="'+E(f.path)+'" onclick="openPreHtml(this.dataset.path)">Original CBT खोलें</button></div>').join('');
  Promise.resolve().then(()=>preLoadTypeTitles(files));
  return '<h1>'+E(g.name)+'</h1><div class="mu">'+(X.kind==='arithmetic'?'Arithmetic Maths':'Advance Maths')+' · '+files.length+' Original CBT Types · सभी Type एक साथ</div>'+
  '<div class="cd" style="--c:#2563eb"><b>🧩 Type-wise Practice</b><div class="mu">सभी मूल HTML Type cards एक ही स्क्रीन पर grid में दिखेंगे। किसी card को खोलने पर उसका original CBT interface खुलेगा।</div><div class="pre-type-grid">'+cards+'</div></div>'+
  '<div class="cd" style="--c:#0d9488"><b>📘 NCERT Based Questions</b><div class="mu">केवल उपलब्ध और topic से मेल खाते verified प्रश्न दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'ncert\'})">NCERT Questions देखें</button></div>'+
- '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">केवल उपलब्ध verified topic-wise PYQ दिखाए जाएँगे।</div><button class="w" onclick="go(\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\')">← वापस</button>';
+ '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">केवल उपलब्ध verified topic-wise PYQ दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'pyq\'})">PYQ Questions देखें</button></div>'+
+ '<button class="w" onclick="go(\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\')">← वापस</button>';
 }
 function preLoadTypeTitles(files){
  files.forEach((f,i)=>{
