@@ -21,7 +21,7 @@ h1{font-size:22px;margin:6px 0}h2{font-size:18px;margin:6px 0}.mu{color:var(--mu
 .cd{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}.in{background:transparent;margin:8px 0 0}
 .home-dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.home-dash-card{min-width:0;background:var(--cd);border:1px solid var(--bd);border-top:3px solid var(--pr);border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:7px}.home-dash-card .hd-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--pr) 16%,var(--cd));font-size:21px}.home-dash-card b{font-size:16px}.home-dash-card .mu{min-height:42px}.home-dash-card button{width:100%;margin-top:auto}@media(max-width:380px){.home-dash-grid{gap:7px}.home-dash-card{padding:10px}.home-dash-card b{font-size:14px}.home-dash-card .mu{font-size:12px;min-height:52px}}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>button{flex:1}.sp{justify-content:space-between}.row.sp>button{flex:0}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pyq-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.pyq-dashboard-grid>.cd{min-width:0;margin:0}.pyq-dashboard-grid .cd.in{margin-top:8px}@media(max-width:520px){.pyq-dashboard-grid{grid-template-columns:1fr}}.st{background:var(--bg);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mu)}.st b{display:block;font-size:24px;color:var(--tx)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pre-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.pre-type-card{min-width:0;margin:0;padding:11px;display:flex;flex-direction:column;gap:8px}.pre-type-card .pre-type-name{font-size:14px;font-weight:650;line-height:1.45;overflow-wrap:anywhere;min-height:62px}.pre-type-card .mu{font-size:12px}.pre-type-card button{width:100%;margin-top:auto;font-size:13px;padding:8px 6px}@media(max-width:520px){.pre-type-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pre-type-card{padding:9px}.pre-type-card .pre-type-name{font-size:13px;min-height:68px}}.pyq-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.pyq-dashboard-grid>.cd{min-width:0;margin:0}.pyq-dashboard-grid .cd.in{margin-top:8px}@media(max-width:520px){.pyq-dashboard-grid{grid-template-columns:1fr}}.st{background:var(--bg);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mu)}.st b{display:block;font-size:24px;color:var(--tx)}
 .chip{border:1px solid var(--bd);border-radius:99px;padding:3px 10px;font-size:13px}
 .br{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0}.br i{display:block;height:100%}
 .op{display:block;width:100%;text-align:left;margin:8px 0}.op.ok{border-color:var(--ok);background:#22C55E26}.op.no{border-color:var(--bad);background:#EF444426}.op.sel{border-color:var(--pr);background:#4F46E533}
@@ -173,17 +173,31 @@ function preArithmetic(){
  return '<h1>➗ Arithmetic Maths</h1><div class="mu">'+items.length+' Topics · Original CBT Types</div><div class="g2">'+items.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'arithmetic\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
 }
 function preCatalogGroup(){return preCatalogList(X.kind).find(g=>g.id===X.id)}
+const PRETITLE_CACHE={};
 function preCatalogTopic(){
- const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला। <button onclick="go(\'preDashboard\')">वापस</button></div>';
+ const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला। <button onclick="go(\\'preDashboard\\')">वापस</button></div>';
  const files=g.files||[];
- return '<h1>'+E(g.name)+'</h1><div class="mu">'+(X.kind==='arithmetic'?'Arithmetic Maths':'Advance Maths')+' · '+files.length+' Original CBT Types</div>'+
- '<div class="cd" style="--c:#2563eb"><b>🧩 Type-wise Practice</b><div class="mu">Original uploaded CBT pages — हर Type अपने मूल interface में खुलेगा।</div>'+
- files.map((f,i)=>'<div class="row sp" style="margin-top:8px"><span class="mu">'+(i+1)+'. '+E(preFileTitle(f.file))+'</span><button class="p" data-path="'+E(f.path)+'" onclick="openPreHtml(this.dataset.path)">Original CBT खोलें</button></div>').join('')+'</div>'+
- '<div class="cd" style="--c:#0d9488"><b>📘 NCERT Based Questions</b><div class="mu">केवल उपलब्ध और topic से मेल खाते verified प्रश्न दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'ncert\'})">NCERT Questions देखें</button></div>'+
- '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">केवल उपलब्ध verified topic-wise PYQ दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'pyq\'})">PYQ Questions देखें</button></div>'+
- '<button class="w" onclick="go(\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\')">← वापस</button>';
+ const cards=files.map((f,i)=>'<div class="cd pre-type-card"><div class="pre-type-name" id="pretype-title-'+i+'" data-path="'+E(f.path)+'">'+E(preFileTitle(f.file))+'</div><div class="mu">Original HTML CBT · Type '+(i+1)+'</div><button class="p" data-path="'+E(f.path)+'" onclick="openPreHtml(this.dataset.path)">Original CBT खोलें</button></div>').join('');
+ Promise.resolve().then(()=>preLoadTypeTitles(files));
+ return '<h1>'+E(g.name)+'</h1><div class="mu">'+(X.kind==='arithmetic'?'Arithmetic Maths':'Advance Maths')+' · '+files.length+' Original CBT Types · सभी Type एक साथ</div>'+
+ '<div class="cd" style="--c:#2563eb"><b>🧩 Type-wise Practice</b><div class="mu">सभी मूल HTML Type cards एक ही स्क्रीन पर grid में दिखेंगे। किसी card को खोलने पर उसका original CBT interface खुलेगा।</div><div class="pre-type-grid">'+cards+'</div></div>'+
+ '<div class="cd" style="--c:#0d9488"><b>📘 NCERT Based Questions</b><div class="mu">केवल उपलब्ध और topic से मेल खाते verified प्रश्न दिखाए जाएँगे।</div><button class="w" onclick="go(\\'preResource\\',{kind:\\''+X.kind+'\\',id:\\''+g.id+'\\',resource:\\'ncert\\'})">NCERT Questions देखें</button></div>'+
+ '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">केवल उपलब्ध verified topic-wise PYQ दिखाए जाएँगे।</div><button class="w" onclick="go(\\'preResource\\',{kind:\\''+X.kind+'\\',id:\\''+g.id+'\\',resource:\\'pyq\\'})">PYQ Questions देखें</button></div>'+
+ '<button class="w" onclick="go(\\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\\')">← वापस</button>';
 }
-function preFileTitle(file){return String(file||'').replace(/\.html$/i,'').replace(/_/g,' ').replace(/\s+/g,' ').trim()}
+function preLoadTypeTitles(files){
+ files.forEach((f,i)=>{
+  const apply=name=>{const el=document.getElementById('pretype-title-'+i);if(el&&el.dataset.path===f.path)el.textContent=name};
+  if(PRETITLE_CACHE[f.path]){apply(PRETITLE_CACHE[f.path]);return}
+  fetch(f.path).then(r=>{if(!r.ok)throw Error('HTML title unavailable');return r.text()}).then(h=>{
+   let title='';try{title=new DOMParser().parseFromString(h,'text/html').title||''}catch(e){}
+   title=title.split('|')[0].trim().replace(/\\s*\\(\\d+\\s*Qs?\\)\\s*$/i,'').replace(/^[^—]+—\\s*/,'');
+   if(!title)title=preFileTitle(f.file);
+   PRETITLE_CACHE[f.path]=title;apply(title);
+  }).catch(()=>{});
+ });
+}
+function preFileTitle(file){return String(file||'').replace(/\\.html$/i,'').replace(/_/g,' ').replace(/\\s+/g,' ').trim()}
 function openPreHtml(path){const url=new URL(path,location.href);const tab=window.open(url.href,'_blank');if(tab){try{tab.opener=null}catch(e){}}else alert('Original CBT page नहीं खुल पाया। Browser में Pop-ups की अनुमति दें और फिर प्रयास करें।')}
 function preResourceData(g,resource){
  if(!g||X.kind==='arithmetic')return {qs:[],label:'इस Arithmetic topic के लिए अलग verified '+(resource==='ncert'?'NCERT':'PYQ')+' question set अभी उपलब्ध नहीं है।'};
