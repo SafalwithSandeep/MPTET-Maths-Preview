@@ -285,3 +285,14 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Evidence saved in [Profit & Loss Supabase Record Identification](./PROFIT-LOSS-SUPABASE-RECORD-IDENTIFICATION-2026-12-05.md).
 - **Next:** find the authoritative Supabase mapping for the exact old P&L Type 1–22 target IDs and confirm scope before any deletion.
 - Read-only only; no database mutation, app code change or deployment.
+
+
+## 2026-12-05 — Existing PRE Geometry/Mensuration PYQ connected
+- Audited the full recursive Preview repository tree and current question JSON sources.
+- Connected Geometry PYQ in the new PRE catalog to the 61 existing Varg 2 PRE questions explicitly tagged as Lines & Angles (6), Triangles (24), Quadrilaterals & Polygons (16), and Circles (15).
+- Connected Mensuration PYQ to the 99 existing Varg 2 PRE Mensuration questions.
+- Both banks are de-duplicated by question ID and use the existing Practice/Test handlers.
+- Existing NCERT arrays remain unchanged. The requested Geometry NCERT (236) and Mensuration NCERT (225) question banks are still absent from verified repository data; Practice Sheet and Mains questions were not relabelled as NCERT.
+- Validation: all inline JavaScript scripts in the updated `index.html` parse; source counts verified as 61 unique Geometry PYQ and 99 unique Mensuration PYQ.
+- Commits: app `3aeceb2445edf27eea214892ca87b458a9c1d27c`; integration note `96b7df3c8c3861619e0e5a723bccd57b4fce13e2`.
+- No Supabase, Main, Cloudflare Worker, or Live changes. Browser QA and owner approval remain pending.
