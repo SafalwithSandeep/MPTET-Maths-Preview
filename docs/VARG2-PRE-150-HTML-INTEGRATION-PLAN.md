@@ -116,3 +116,13 @@ This section supersedes any earlier status wording above where it conflicts.
 - Type-wise links open the original HTML files directly in a new tab. The source files remain unchanged and do not provide distinct Practice/Test modes.
 - Desktop/mobile browser interaction and visual QA are **not yet performed**. The Cloudflare account currently lists only the existing `mptet-maths-preview` Worker; no separate `mptet-maths-dashboard-preview` Worker/Preview URL exists. No Worker was created because hosting changes are outside this task's authorization.
 - No Supabase, authentication, admin, Mains, original question-bank, or hosting configuration changes were made in this continuation.
+
+
+## 9. Owner-requested Type card layout update — 2026-12-05
+
+- Owner asked that Type cards (including Type 1–12 where a topic has them) appear together, not as separate sequential screens.
+- Updated the existing PRE topic page in `index.html`: all original CBT HTML entries now render together in a responsive card grid (three columns on wider screens, two columns on narrow/mobile screens). No pagination or separate Type pages are introduced.
+- Card display names are fetched from each original HTML file's actual `<title>` element. The subject prefix, trailing question count, and site branding are removed; the original Type/Class number and Hindi/English topic label remain. Filename is only a fallback if a title cannot be loaded.
+- Original CBT launch behavior, source HTML bytes, NCERT/PYQ navigation, and existing topic mapping are preserved.
+- Static verification: inline JavaScript syntax compilation passed; checks confirmed Type grid, dynamic title fetch, NCERT/PYQ buttons and back navigation are present. Real browser screenshots and mobile tap QA remain pending.
+- No MEMO, MAINS, PYQ, Supabase, authentication, question data, Cloudflare, or live deployment changes were made in this checkpoint.
