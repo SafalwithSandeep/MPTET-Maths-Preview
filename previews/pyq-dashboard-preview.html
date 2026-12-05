@@ -2,16 +2,32 @@
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Safal with Sandeep — PYQ Dashboard</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121e31;--panel2:#17263c;--line:#263a55;--text:#f4f7fb;--muted:#a8b7ca;--blue:#2788e8;--orange:#f39a35;--green:#47c79a;--violet:#9b8cf5}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;background:#0b1220ed;border-bottom:1px solid var(--line);padding:14px 4vw;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:2}.brand{font-weight:800}.brand span{color:var(--orange)}.tag{color:var(--muted);font-size:12px}
-main{max-width:1160px;margin:26px auto;padding:0 20px 60px}.eyebrow{color:var(--orange);font-weight:700;letter-spacing:1.2px;font-size:12px;text-transform:uppercase}h1{font-size:clamp(27px,4vw,38px);margin:7px 0 4px}.sub{color:var(--muted);margin:0 0 20px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 25px}.stat,.card,.panel,.paper,.topic{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px}.stat{padding:14px}.stat strong{display:block;font-size:23px}.stat small,.muted{color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-height:44px;width:100%}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:18px;text-align:left;display:flex;flex-direction:column;gap:8px;cursor:pointer;color:inherit;width:100%;font:inherit;min-height:150px}.card:hover,.card.active{border-color:var(--blue);background:linear-gradient(160deg,#173657,#101a2b)}.card .ico{font-size:25px}.card b{font-size:18px}.card small{color:var(--muted)}.pill{display:inline-flex;align-self:flex-start;background:#18375a;color:#9ed0ff;border-radius:20px;padding:3px 9px;font-size:11px}.pill.orange{background:#49301c;color:#ffc27d}.pill.green{background:#143c35;color:#82e4bf}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 12px}.section-head h2{font-size:20px;margin:0}.paper-list,.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.paper,.topic{padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.paper b,.topic b{display:block;font-size:14px}.paper small,.topic small{color:var(--muted)}a.open,button.action{white-space:nowrap;text-decoration:none;color:white;background:var(--blue);border:0;border-radius:9px;padding:8px 11px;font:700 13px system-ui;cursor:pointer}.panel{padding:17px;margin-top:14px}.hidden{display:none!important}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.back{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 12px;margin:0 0 12px;cursor:pointer}.note{font-size:12px;color:var(--muted);margin-top:18px}
-footer{border-top:1px solid var(--line);padding:16px 4vw;color:var(--muted);text-align:center;font-size:12px}
-@media(max-width:680px){header{align-items:flex-start;flex-direction:column}.grid,.paper-list,.topic-list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:20px}}
-@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}}
+:root{color-scheme:dark;--bg:#0F1117;--cd:#161A23;--cd2:#1D2330;--tx:#fff;--mu:#9CA3AF;--pr:#4F46E5;--ok:#22C55E;--wn:#F59E0B;--bd:#262c3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{position:sticky;top:0;background:#161A23f5;border-bottom:1px solid var(--bd);padding:12px max(16px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2;backdrop-filter:blur(12px)}
+.brand{font-weight:800}.brand span{color:#F59E0B}.tag{color:var(--mu);font-size:12px}
+main{max-width:1120px;margin:22px auto;padding:0 16px 56px}.eyebrow{color:#F59E0B;font-weight:750;letter-spacing:1.1px;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:7px 0 5px}.sub{color:var(--mu);margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px}
+.stat,.card,.panel,.paper,.topic{background:var(--cd);border:1px solid var(--bd);border-radius:14px}
+.stat{padding:13px}.stat strong{display:block;font-size:22px}.stat small,.muted{color:var(--mu)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:10px 13px;min-height:44px;width:100%;outline:none}
+.toolbar input:focus{border-color:#4F46E5;box-shadow:0 0 0 2px #4F46E533}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{padding:16px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;color:inherit;width:100%;font:inherit;min-height:132px;transition:border-color .15s,background .15s}
+.card:hover,.card.active{border-color:#4F46E5;background:#1b2030}.card .ico{font-size:23px}.card b{font-size:16px;line-height:1.4}.card small{color:var(--mu)}
+.pill{display:inline-flex;align-self:flex-start;background:#252b43;color:#c7c8ff;border-radius:20px;padding:3px 9px;font-size:11px}
+.pill.orange{background:#3a2b1b;color:#ffc27d}.pill.green{background:#153326;color:#8be0ad}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 11px}.section-head h2{font-size:18px;margin:0}
+.paper-list,.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.paper,.topic{padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.paper b,.topic b{display:block;font-size:14px}.paper small,.topic small{display:block;color:var(--mu);font-size:12px}
+a.open,button.action{white-space:nowrap;text-decoration:none;color:white;background:#4F46E5;border:0;border-radius:10px;padding:9px 12px;min-height:40px;font:700 13px system-ui;cursor:pointer}
+.panel{padding:14px;margin-top:14px}.hidden{display:none!important}.empty{padding:20px;text-align:center;color:var(--mu);border:1px dashed var(--bd);border-radius:14px;background:#161A2380}
+.back{background:var(--cd2);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:8px 12px;min-height:40px;margin:0 0 12px;cursor:pointer}
+.note{font-size:12px;color:var(--mu);margin-top:16px}
+footer{border-top:1px solid var(--bd);padding:15px 16px;color:var(--mu);text-align:center;font-size:12px}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column;padding:11px 16px}main{margin-top:16px}.grid,.paper-list,.topic-list{grid-template-columns:1fr}}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:20px}.paper,.topic{align-items:flex-start;flex-direction:column}.paper .open{align-self:flex-start}}
 </style></head><body>
 <header><div class="brand">Safal <span>with Sandeep</span> <small class="tag">· PYQ</small></div><div class="tag">Previous Year Questions · Exam Practice</div></header>
 <main><div class="eyebrow">Student Dashboard</div><h1>PYQ & Test Series</h1><p class="sub">अपनी तैयारी के अनुसार सेक्शन चुनें। हर सेक्शन में संबंधित प्रश्न और टेस्ट मिलेंगे।</p>
@@ -27,7 +43,6 @@ const CATS=[
 {id:'topic',icon:'📚',title:'Topic Wise Question',sub:'परीक्षा और विषय के अनुसार टॉपिक-वाइज प्रश्न',tone:'blue'},
 {id:'teach',icon:'👨‍🏫',title:'FLT Test (Teaching)',sub:'Varg 2 Pre और Mains Teaching परीक्षा के Full Length Tests',tone:'green'},
 {id:'nonteach',icon:'🧾',title:'FLT Test (Non-Teaching)',sub:'MP ASI, Group 2 और अन्य Non-Teaching परीक्षाएँ',tone:'orange'},
-{id:'aptech',icon:'🧮',title:'Aptech Topic Wise Question',sub:'Advance Maths और Arithmetic Maths के टॉपिक-वाइज प्रश्न',tone:'blue'},
 {id:'live',icon:'🔴',title:'LIVE TEST',sub:'निर्धारित समय पर होने वाले लाइव टेस्ट और रैंकिंग',tone:'orange'}
 ];
 const MAP={
@@ -48,10 +63,9 @@ function renderHome(){const q=document.getElementById('search').value.toLowerCas
 function paperHTML(exam){const fs=DATA.files.filter(f=>f.exam_folder===exam.path||f.exam_folder.startsWith(exam.path+'/'));return '<div class="panel"><div class="section-head"><h2>'+exam.title+'</h2><small class="muted">'+fs.length+' papers</small></div><div class="paper-list">'+(fs.map(f=>'<div class="paper"><div><b>'+f.title.replace(' | Safal with Sandeep','')+'</b><small>Original CBT Paper</small></div><a class="open" target="_blank" rel="noopener" href="../PYQ-EXAM-TEST/'+f.path+'">पेपर खोलें</a></div>').join('')||'<div class="empty">पेपर जल्द जोड़े जाएँगे।</div>')+'</div></div>'}
 function topicGroup(title,topics,sub){return '<div class="panel"><div class="section-head"><h2>'+title+'</h2><small class="muted">'+sub+'</small></div><div class="topic-list">'+topics.map(t=>'<div class="topic"><div><b>'+t+'</b><small>Topic-wise Questions</small></div><span class="pill">जल्द जोड़े जाएँगे</span></div>').join('')+'</div></div>'}
 function openCat(id){const c=CATS.find(x=>x.id===id);if(!c)return;document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('kicker').textContent='PYQ · '+c.title.toUpperCase();document.getElementById('detailTitle').textContent=c.title;document.getElementById('detailSub').textContent=c.sub;let body='';
-if(id==='topic'){body+='<div class="panel"><div class="section-head"><h2>Exam Wise Topic Questions</h2><small class="muted">परीक्षा चुनें</small></div>';body+= '<div class="topic-list"><div class="topic"><div><b>MPTET Varg 2 · 2018</b><small>Topic-wise questions</small></div><span class="pill orange">पेपर जोड़ना बाकी</span></div></div></div>';body+=filesFor(MAP.topic).map(paperHTML).join('')}
+if(id==='topic'){body+='<div class="panel"><div class="section-head"><h2>Exam Wise Topic Questions</h2><small class="muted">परीक्षा चुनें</small></div>';body+= '<div class="topic-list"><div class="topic"><div><b>MPTET Varg 2 · 2018</b><small>Topic-wise questions</small></div><span class="pill orange">पेपर जोड़ना बाकी</span></div></div></div>';body+=topicGroup('Advance Maths',TOPICS_ADV,'Topic-wise');body+=topicGroup('Arithmetic Maths',TOPICS_ARITH,'Topic-wise');body+=filesFor(MAP.topic).map(paperHTML).join('')}
 if(id==='teach'){body+='<div class="panel"><div class="section-head"><h2>FLT Teaching Exams</h2><small class="muted">Full Length Test</small></div><p class="muted">PDF के अनुसार Teaching FLT में Varg 2 PRE 2023, Varg 2 MAINS 2025 Maths और Science शामिल हैं।</p></div>';body+=filesFor(MAP.teach).map(paperHTML).join('')}
 if(id==='nonteach'){body+='<div class="panel"><div class="section-head"><h2>FLT Non-Teaching Exams</h2><small class="muted">Full Length Test</small></div><p class="muted">PDF के अनुसार MP ASI 2026 और Group 2 Sub Group 4 2026 के पेपर यहाँ रखे जाएँगे।</p></div>';body+=filesFor(MAP.nonteach).map(paperHTML).join('')}
-if(id==='aptech'){body+=topicGroup('Advance Maths',TOPICS_ADV,'Topic-wise');body+=topicGroup('Arithmetic Maths',TOPICS_ARITH,'Topic-wise')}
 if(id==='live'){body+='<div class="panel"><div class="section-head"><h2>Available Live Tests</h2><span class="pill orange">LIVE</span></div><div class="empty">अभी कोई Live Test प्रकाशित नहीं है। Admin द्वारा टेस्ट शुरू करने पर यहाँ Start Test, Timer, Result और Leaderboard दिखाई देंगे।</div></div>'}
 document.getElementById('detailBody').innerHTML=body;window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('back').onclick=()=>{document.getElementById('detail').classList.add('hidden');document.getElementById('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
