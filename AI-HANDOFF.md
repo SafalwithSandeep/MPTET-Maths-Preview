@@ -266,3 +266,14 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Do not wire new Practice/Test buttons to empty arrays or map mixed banks to specific topics. Next: locate/receive actual question-bank data, verify per-group record counts and answer/solution fields, then add exact mappings and test the existing Practice/Test handlers.
 - Audit commit: `b7310c5998645acccfb019f0889a88610fc21715`.
 - No app code, question JSON, Supabase, Cloudflare, student data or deployment was changed.
+
+
+## Profit & Loss Supabase target identification — 2026-12-05
+
+- Read-only inspection of live Supabase metadata and `custom_questions` was performed before considering the owner's approved old Profit & Loss Type 1–22 deletion.
+- `custom_type_defs` returned no rows. `custom_types` currently contains id 1 = `varg2-s01` / Number System / Type VIII; ids 2 and 3 are MP ASI / ASI paper under `extra`.
+- `custom_questions` has 50 actual rows, all `ty='c1'`, IDs 2–51. Their source labels are Practice (45), KVS 2013 (4), CDS 2013 (1). They are not identified as Profit & Loss.
+- **No deletion performed.** Do not delete `c1`; it is associated with Number System Type VIII metadata, not old Profit & Loss Types 1–22.
+- Detailed evidence and next identification steps: `docs/PROFIT-LOSS-SUPABASE-RECORD-IDENTIFICATION-2026-12-05.md`.
+- Next: locate the authoritative Supabase mapping for the old P&L IDs; match exact target IDs/section and confirm the count before any destructive SQL. Preserve all unrelated records and student results.
+- No database rows/schema/policies/functions/storage, app code or deployment changed.
