@@ -66,3 +66,9 @@ Source-level values in `index.html`:
 **Source audit: DONE.** This map is based on GitHub file inspection only. No app source was edited during this audit. No rendered browser, Android phone or laptop QA is claimed.
 
 **Next: establish the exact reference UI comparison** by comparing the current app screens with the existing PRE/MAINS/PYQ/MEMO reference HTML files and identifying only specific mismatches. Then fix one screen at a time, save/update its named preview HTML, inspect the diff, run static checks and commit to the same preview branch.
+
+
+## PRE preview alignment update — 2026-12-05
+- Updated `previews/varg2-pre-professional-ui-preview.html` (commit `1920c51185e112d83f5e0c22a90f847a2b045391`) to use the app's existing palette, typography, compact cards/buttons, dashboard-tab treatment and exact five bottom-nav labels.
+- Static source checks passed for balanced CSS braces and matching section/script tags. No rendered browser/device test was performed.
+- This is still a standalone preview; its Practice/Test placeholders and section navigation are not connected to the live app's route handlers. Do not claim otherwise.
