@@ -3,6 +3,8 @@
 Documentation baseline audited on 2026-12-02 against the current `main` branch and live Supabase project. Canonical docs were added on 2026-12-02; older DOC-numbered files are retained as supporting historical/detail documents.
 
 ## Start here for AI continuity
+- [Project Continuity & UI Work Tracker — permanent resume point](./PROJECT-CONTINUITY-UI-TRACKER.md)
+- [Existing UI Source Map — current routes, files and design tokens](./UI-SOURCE-MAP.md)
 - [MASTER PROJECT GUIDE — read this first for product, design, responsibilities and all 20 Vibe Coding points](./MASTER-PROJECT-GUIDE.md)
 - [Repository README / quick start](../README.md)
 - [AI Handoff — read this first](../AI-HANDOFF.md)
