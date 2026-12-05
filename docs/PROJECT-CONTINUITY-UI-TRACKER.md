@@ -52,8 +52,8 @@ Status labels: **DONE** = evidence exists; **IN PROGRESS** = current active task
 | Step | Work | Status | Evidence / next action |
 |---|---|---|---|
 | 0 | Preserve scope and write permanent handoff | DONE | This tracker created on 2026-12-05. |
-| 1 | Audit existing app UI and source of truth | IN PROGRESS | Inspect root `index.html`, `memo-v3.html`, existing styles, routes and buttons. Compare with owner-approved previews. Record exact screen/file map before edits. |
-| 2 | Establish reference UI and reusable design rules | PENDING | Extract exact existing colors, fonts, spacing, card/button patterns and navigation states; do not guess or redesign. |
+| 1 | Audit existing app UI and source of truth | DONE | Source inspection map saved in [UI-SOURCE-MAP.md](./UI-SOURCE-MAP.md). `index.html`, `memo-v3.html`, routes, dashboard handlers and existing design tokens inspected. Browser/device QA is still pending. |
+| 2 | Establish reference UI and reusable design rules | IN PROGRESS | Existing app tokens/components documented. Next compare each current screen with the owner-approved PRE/MAINS/PYQ/MEMO HTML references and record concrete UI mismatches before edits. |
 | 3 | Fix PRE UI | PENDING | Use existing UI pattern; save named PRE HTML preview; preserve existing question/test behavior. |
 | 4 | Fix MAINS UI | PENDING | Preserve 20-unit/subject structure and existing Types; Practice and Test after each Type. |
 | 5 | Fix PYQ UI | PENDING | Topic-wise, FLT Teaching, FLT No Teaching, LIVE TEST; verify real data/routes. |
@@ -90,6 +90,16 @@ Never claim a change is committed, tested, responsive, connected or live unless 
 
 - Owner reconfirmed the scope: **UI correction only**, save each UI type as a named HTML file, keep work committed in GitHub.
 - The repository and working branch were inspected. Existing previews and app files are present.
-- No UI source file has been modified in this checkpoint.
-- No Supabase, backend, question data, Cloudflare or live deployment changes were made.
-- Next immediate action: complete the source/UI inventory of `index.html` and `memo-v3.html`, identify the exact current UI components and routes, then record the reference UI map before changing any screen.
+- Source audit completed and saved in [UI-SOURCE-MAP.md](./UI-SOURCE-MAP.md); `index.html` and `memo-v3.html` blob SHAs and route/component map are recorded there.
+- Confirmed current app already has four dashboard routes/components; the separate hamburger preview is not wired to app routes. Do not recreate existing dashboards.
+- No UI source file has been modified in this checkpoint. No Supabase, backend, question data, Cloudflare or live deployment changes were made.
+- Next immediate action: compare the current app screens with owner-approved reference HTML previews, record specific mismatches, then fix one screen at a time.
+
+
+## 2026-12-05 — Source audit completed
+
+- Step 1 marked DONE. Detailed source map: [UI-SOURCE-MAP.md](./UI-SOURCE-MAP.md).
+- Step 2 is now IN PROGRESS: compare current screens with approved preview references and identify exact UI mismatches. No speculative redesign.
+- Existing app shell has a four-button dashboard strip plus the preserved five-item bottom navigation. The separate hamburger prototype is not integrated.
+- Existing PRE, MAINS and PYQ routes are present in `index.html`; MEMO uses the full `memo-v3.html` page in an iframe/modal. Existing Practice/Test engine and question IDs must be reused.
+- Source-only audit; no browser/device testing or app source change in this checkpoint.
