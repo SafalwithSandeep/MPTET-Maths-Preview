@@ -106,3 +106,11 @@ A Library search did not locate these PDFs. The owner was asked to upload both a
 - Preview commit: `ee9dc8b19805fb7ba277e75a17e4e19f95d1206b`; arithmetic catalog correction commit: `97a9a88f2dea2c749e93d07db9f8e21d351bb136`.
 - No application `index.html`, question data, original CBT file, Supabase, main branch, Cloudflare Worker or live deployment was changed. Browser/device QA is not complete.
 - Next: owner reviews this UI concept; then verify original embedded Type titles and test-opening behavior, and only then implement the approved visual layer in app source on this preview branch.
+
+
+### 2026-12-05 — Owner confirms existing website UI should be retained
+- Owner clarified that a new/replacement UI is not required. Continue with the existing website's established layout, navigation, visual language, theme, spacing and component patterns.
+- Do not treat `previews/varg2-pre-professional-ui-preview.html` as the target design or integrate it as a replacement. Keep it only as a non-authoritative exploratory reference; the existing live-site UI is the source of truth.
+- Future VARG 2 PRE work should make only the minimum necessary additions/adjustments inside the existing PRE screens so new functions fit naturally into the old website layout. No redesign, no new visual system, and no changes to other dashboards.
+- Preserve all prior restrictions: source HTML/question data, Supabase, other dashboards and live deployment remain protected; no production deploy without separate explicit approval.
+- Next: inspect the existing `index.html` PRE screens and map verified Practice/Test/NCERT/PYQ behavior onto those existing components; validate source Type Names and routes before changing app code.
