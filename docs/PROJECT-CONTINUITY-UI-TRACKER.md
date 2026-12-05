@@ -54,7 +54,7 @@ Status labels: **DONE** = evidence exists; **IN PROGRESS** = current active task
 | 0 | Preserve scope and write permanent handoff | DONE | This tracker created on 2026-12-05. |
 | 1 | Audit existing app UI and source of truth | DONE | Source inspection map saved in [UI-SOURCE-MAP.md](./UI-SOURCE-MAP.md). `index.html`, `memo-v3.html`, routes, dashboard handlers and existing design tokens inspected. Browser/device QA is still pending. |
 | 2 | Establish reference UI and reusable design rules | IN PROGRESS | Existing app tokens/components documented. Next compare each current screen with the owner-approved PRE/MAINS/PYQ/MEMO HTML references and record concrete UI mismatches before edits. |
-| 3 | Fix PRE UI | PENDING | Use existing UI pattern; save named PRE HTML preview; preserve existing question/test behavior. |
+| 3 | Fix PRE UI | IN PROGRESS | Updated `previews/varg2-pre-professional-ui-preview.html` to match the existing app palette, typography, header/dashboard tabs and five-item bottom-nav labels. Static checks passed; rendered browser QA and route integration remain pending. |
 | 4 | Fix MAINS UI | PENDING | Preserve 20-unit/subject structure and existing Types; Practice and Test after each Type. |
 | 5 | Fix PYQ UI | PENDING | Topic-wise, FLT Teaching, FLT No Teaching, LIVE TEST; verify real data/routes. |
 | 6 | Fix MEMO UI | PENDING | Keep full `memo-v3.html` content and all existing interactions/features. |
@@ -103,3 +103,13 @@ Never claim a change is committed, tested, responsive, connected or live unless 
 - Existing app shell has a four-button dashboard strip plus the preserved five-item bottom navigation. The separate hamburger prototype is not integrated.
 - Existing PRE, MAINS and PYQ routes are present in `index.html`; MEMO uses the full `memo-v3.html` page in an iframe/modal. Existing Practice/Test engine and question IDs must be reused.
 - Source-only audit; no browser/device testing or app source change in this checkpoint.
+
+
+## 2026-12-05 — PRE preview visual alignment checkpoint
+
+- Updated `previews/varg2-pre-professional-ui-preview.html` in commit `1920c51185e112d83f5e0c22a90f847a2b045391`.
+- Aligned the preview with the existing app's dark charcoal/purple/orange/green design tokens, system/Noto Devanagari typography, compact card/button treatment, four dashboard tabs and five bottom-navigation labels.
+- Preserved the existing PRE preview content and its local section navigation. Added links between existing dashboard preview files; the preview remains a static reference and is not wired to the app's live route handlers.
+- Static source checks: CSS braces balanced; four section open/close tags matched; one script open/close matched; required app theme/nav markers present.
+- No browser screenshot/device interaction test was run. No root `index.html`, question data, Supabase, Cloudflare or live deployment was changed.
+- PRE UI remains IN PROGRESS pending rendered visual review and verified interaction/route parity.
