@@ -331,3 +331,11 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - `previews/varg2-pre-professional-ui-preview.html` remains exploratory only and is not the target implementation. Future changes should be minimal additions to the existing PRE screens, preserving consistency with the rest of the website.
 - Do not change VARG 2 MAINS, VARG 3 MAINS, question/source data, Supabase, main branch, shared Worker or Live deployment without the required separate approval.
 - Next: continue source/title/route verification and plan only the minimum PRE additions that fit the existing UI.
+
+
+## 2026-12-05 — One consistent website UI requirement and references inspected
+- Owner confirmed all VARG 2 PRE screens/actions must match the existing website: same typography/text, theme/colors, cards, spacing, buttons, click/active states, navigation and mobile behavior. No parallel/replacement design system.
+- Reopened both reference PDFs from the current conversation: `test open karne ka sahi tareekha.pdf` (3 pages) and `ye look aana chahiye.pdf` (pages 5–11). They are now available for source-grounded implementation; do not keep stating they are missing.
+- Read-only `index.html` inspection identified the existing design tokens: `--bg #0F1117`, `--cd #161A23`, `--tx #fff`, `--mu #9CA3AF`, `--pr #4F46E5`, `--ok #22C55E`, `--bad #EF4444`, `--wn #F59E0B`, `--bd #262c3a`, with existing light-theme overrides. Typography is system / Noto Sans Devanagari, 16px/1.55; standard buttons use inherited font, 12px radius, 10px 12px padding, 44px minimum height; `.cd` cards use existing 14px radius and padding. Reuse these existing CSS variables/classes, not duplicated hardcoded styles.
+- Existing PRE render functions already use `.cd`, `.mu`, `.g2`, `.p`, `.w`; preserve and standardize on these site components. Avoid new inline color systems or unrelated styling.
+- Next: verify PDF-defined test-opening flow and original CBT source titles/routes, then make narrowly scoped changes inside the existing PRE UI only. No app source changed in this documentation checkpoint; no Supabase, question data, other dashboards, main merge, Worker or Live deployment.
