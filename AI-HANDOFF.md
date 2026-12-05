@@ -294,3 +294,11 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - All inline JavaScript in `index.html` parses successfully. No actual desktop/mobile browser QA was available; do not claim runtime QA complete.
 - Remaining work is four phases: verified missing bank acquisition + remaining PYQ mapping; desktop/mobile browser QA; read-only Supabase audit and safe P&L record identification; owner approval then Main merge/Live deployment.
 - No Supabase write, Main merge, Worker deploy, Live change, student data mutation, or P&L deletion.
+
+
+## Preview release checkpoint (2026-12-05)
+- Read-only Supabase audit completed for active project `mptet-mock`; all 10 listed public tables have RLS enabled. No Supabase schema/data change is currently required for the dashboard preview. Warnings and release gates are recorded in `docs/PREVIEW-RELEASE-READINESS-SUPABASE-AUDIT-2026-12-05.md`.
+- Isolated preview config is `wrangler.preview.jsonc` → `mptet-maths-dashboard-preview`; root config remains `mptet-maths-preview` (shared/current Worker).
+- Preview deploy not performed: Cloudflare Worker-list authorization was declined, so no Worker mutation/retry occurred. No preview URL is confirmed.
+- Actual laptop/mobile browser QA remains pending. Once authorized Preview is deployed, test there first; do not merge/deploy Main/Live without explicit owner approval.
+- No Supabase writes, student-data mutation, Main merge or Live deployment.
