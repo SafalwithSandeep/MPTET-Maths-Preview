@@ -169,3 +169,24 @@ The ZIP supplies Type-wise HTML groups only. It does not contain separate NCERT 
 5. Link both Practice and Test actions to the original HTML file without rewriting it. Since the source HTML does not expose separate query-string modes, both actions currently launch the same original CBT page.
 6. Verify all 150 links resolve, the original HTML opens, and the app has no mobile horizontal overflow or obscured controls. Record desktop/mobile QA evidence.
 7. Do not modify Supabase or deploy live unless the owner separately asks.
+
+
+## 9. Execution handoff — transfer blocker and next action (2026-12-05)
+
+The original ZIP is present in the ChatGPT conversation file store and was inspected locally. The current GitHub connector supports creating/updating UTF-8 text files, but it does not provide a way to upload the locally materialized binary ZIP or its 150 original HTML files into the repository. The GitHub fetch connector is read-only and rejects binary repository downloads. Therefore, do not claim that the HTML files have been committed or that dashboard links are live.
+
+### Current confirmed state
+- Original ZIP recovered and inspected: complete.
+- Archive inventory: 150 HTML files across the seven groups recorded above.
+- Topic-level and Type-count mapping: verified.
+- Full source-file transfer to GitHub: blocked pending a binary-capable transfer path.
+- Per-file repository manifest: pending source files being transferred; it must use exact ZIP paths and HTML titles, not guessed filenames.
+- Dashboard integration, working file links, and mobile/desktop QA: pending; no code changes or deployment made.
+
+### Required next action to unblock implementation
+Transfer the already-inspected original ZIP (or extract its original HTML files while preserving paths) into the repository using GitHub's web upload or GitHub Desktop. This is a transfer of the existing archive, not a request to recreate or resend its contents in ChatGPT. Once the files exist in the preview branch, continue immediately:
+1. Verify all 150 repository paths against the ZIP inventory.
+2. Generate and commit the exact per-file manifest (repository path, group, topic, type number, source HTML title).
+3. Add the dashboard folders and links in the existing Varg 2 PRE flow.
+4. Verify every source HTML link and run desktop/mobile checks.
+5. Record each implementation and QA commit here. Do not touch Supabase or live deployment.
