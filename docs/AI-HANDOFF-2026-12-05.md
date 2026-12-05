@@ -153,3 +153,23 @@ Unless the owner separately approves a specific change:
 - [ ] No live deployment performed without separate owner approval.
 
 **Owner's priority:** Preserve the existing website and student experience. Make only the agreed Varg 2 PRE dashboard additions, keep all original question content intact, and leave Supabase/live deployment alone.
+
+
+---
+
+## Current continuation status — 2026-12-05 (supersedes stale status above)
+
+The earlier handoff text describing the 150 HTML upload and dashboard implementation as not yet completed is historical and is superseded by the current repository state.
+
+- Work is on `preview/four-section-hamburger-menu` only.
+- PRE Advance Maths + Arithmetic Maths dashboard integration and the 150-entry catalog are implemented.
+- The catalog and manifest each contain 150 unique paths and match exactly. All 150 paths exist in the branch.
+- All 150 original HTML files retain identical Git blob SHAs to source-upload commit `0f608058fdf683c4a83c3fa46eaa2e0d8f47391a`; none were modified.
+- Latest continuation code commit: `3189148ae407961aacbbde4e3bfe9e64515b01f9`.
+- The app's main inline JavaScript passes syntax compilation after fixing the hosted HTML test launcher declaration.
+- Forced Weekly Leaderboard popups/gates were removed; leaderboard remains available on Home.
+- NCERT/PYQ counts and unavailable cases are documented in `VARG2-PRE-150-HTML-INTEGRATION-PLAN.md`.
+- NCERT/PYQ Practice and Test reuse existing app flows and require Google login. Original Type-wise HTML opens unchanged in a new tab; it has no separate Practice/Test mode.
+- No Preview Worker currently exists in Cloudflare. Only `mptet-maths-preview` is listed. Do not create or deploy a Worker without separate owner approval.
+- Mobile and desktop browser interaction/visual QA remain pending because there is no Preview deployment URL.
+- No changes to `main`, live hosting, Supabase, authentication, admin, Mains, or original question files were made during this continuation.
