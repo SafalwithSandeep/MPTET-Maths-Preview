@@ -94,3 +94,15 @@ A Library search did not locate these PDFs. The owner was asked to upload both a
 - For every meaningful checkpoint, update all three documents with the same current status and exact commit reference.
 - This stores durable decision summaries and work state; it is not a verbatim archive of every chat message.
 - No application source, question data, Supabase, Cloudflare, main branch or live deployment was changed by this documentation checkpoint.
+
+
+### 2026-12-05 — Professional PRE UI concept created
+- Owner instructed to resume the existing PRE work and focus on a professional, polished layout/UI.
+- Re-inspected the current branch `index.html`, `varg2-pre-catalog.json`, and final Maths dashboard audit. Existing app PRE views are functional source-level routes but use basic card/row presentation; Type labels are still filename-derived and Type-wise rows expose Original CBT rather than verified Practice/Test app actions.
+- Created standalone interactive responsive UI concept: `previews/varg2-pre-professional-ui-preview.html`. It demonstrates the PRE dashboard, Advance/Arithmetic selection, subject/topic cards, resource choices and Type action layout, using the existing dark navy/blue identity with orange Practice and teal Test styling.
+- Preview uses verified inventory counts: 6 Advance subjects, 13 Arithmetic topics, 150 original HTML paths, 76 Arithmetic HTML files. Arithmetic names/counts were copied from the current catalog (Boat and Stream 4; Compound Interest 6; Time and Work 6; Train 6; Problems on Age 5; Profit and Loss 7; Simple Interest 6; Time-Speed-Distance 6; Percentage 7; Ratio and Proportion 7; Average 6; Mixture and Alligation 5; Partnership 5).
+- The preview deliberately labels Type names as pending source-title verification and clearly marks Practice/Test actions as illustrative/not wired. It does not invent the original Type names, fabricate question-bank availability, or claim integration with the live app.
+- The two previously referenced PDFs are still not found in the available conversation/Library search. The current design concept therefore uses the already-recorded owner requirements and verified repository data, not a claim of PDF-based visual matching.
+- Preview commit: `ee9dc8b19805fb7ba277e75a17e4e19f95d1206b`; arithmetic catalog correction commit: `97a9a88f2dea2c749e93d07db9f8e21d351bb136`.
+- No application `index.html`, question data, original CBT file, Supabase, main branch, Cloudflare Worker or live deployment was changed. Browser/device QA is not complete.
+- Next: owner reviews this UI concept; then verify original embedded Type titles and test-opening behavior, and only then implement the approved visual layer in app source on this preview branch.
