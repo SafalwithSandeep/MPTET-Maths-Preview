@@ -134,3 +134,15 @@ Never claim a change is committed, tested, responsive, connected or live unless 
 - Source-level checks passed for responsive breakpoints, CSS brace balance, script tag balance, touch target sizes and route/handler presence. Browser rendering at 320/360/390px and desktop, and real button/touch interaction testing, remain **PENDING** because the browser runtime could not load the connector-only GitHub files.
 - Important: `previews/pre-mains-dashboard-preview.html` is a static visual reference; its Unit cards are not wired to the live app. The real Practice/Test buttons are in the existing app MAINS route. Do not tell the owner the preview is fully interactive.
 - MEMO remains untouched. No deploy, Supabase, auth, question data, test engine, Cloudflare or production Worker changes.
+
+
+## 10. VARG 2 PRE — original Type cards shown together (2026-12-05)
+
+- Owner clarified that all Type cards within a selected Advance Maths topic (including Type 1–12 where applicable) must be visible together, not split into separate screens.
+- Updated `index.html` on `preview/four-section-hamburger-menu`: Type-wise CBT entries render as a responsive card grid (3 columns on wider screens, 2 columns on mobile). All available Type cards for the selected topic are part of the same page; no pagination was added.
+- The card name is dynamically extracted from that exact original HTML file's `<title>` element, retaining the source's Hindi/English Type/Class label. The file name is used only as a fallback. Original HTML files are opened unchanged.
+- Existing Advance Maths catalog remains 6 groups / 74 HTML files: Algebra 15, Geometry 17, Mensuration 2D 11, Mensuration 3D 10, Trigonometry 9, Number System 12. Arithmetic Maths remains 13 topics / 76 HTML files.
+- Existing Type paths and catalog mapping are retained in `varg2-pre-catalog.json` and `docs/VARG2-PRE-HTML-MANIFEST.md`.
+- Static checks after the update: application inline JavaScript compiles successfully; Type grid, dynamic title extraction, NCERT/PYQ navigation and back navigation are present. Rendered browser/device QA is still pending.
+- No MEMO, MAINS, PYQ, question bank, test engine, Supabase, authentication, Cloudflare or production deployment changes.
+- Latest code commit: `ce5eda8288bf5887edab0b31493742f66653abdb`. Continue from this branch; do not deploy without explicit owner approval.
