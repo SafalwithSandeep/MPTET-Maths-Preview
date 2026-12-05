@@ -341,3 +341,10 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - The standalone file `previews/varg2-pre-professional-ui-preview.html` is exploratory only; do not integrate it as a redesign or replace the established site UI with it.
 - Continue the audit-first workflow: verify embedded Type Names, original CBT opening and existing Practice/Test/NCERT/PYQ source mappings; then make narrowly scoped changes only within PRE.
 - Other dashboards, original question files/data, Supabase, main branch, shared Worker and Live deployment remain protected. No deploy authorization is implied.
+
+
+### 2026-12-05 — Owner confirms unified existing-site design system
+- Decision: all VARG 2 PRE screens and actions must use the exact existing website visual language (fonts/text hierarchy, theme/colors, cards, spacing, button styles and click/active states, navigation and responsive behavior). No new/replacement UI.
+- Both reference PDFs have now been reopened from current conversation: `test open karne ka sahi tareekha.pdf` (3 pages) and `ye look aana chahiye.pdf` (pages 5–11). Use these as owner references; existing `index.html` components/styles remain the implementation source of truth.
+- Existing `index.html` design tokens inspected read-only: dark `#0F1117`, card `#161A23`, text `#fff`, muted `#9CA3AF`, primary `#4F46E5`, success `#22C55E`, danger `#EF4444`, warning `#F59E0B`, border `#262c3a`, plus existing light-mode overrides. Reuse the existing CSS variables and `.cd`, `.mu`, `.g2`, `.p`, `.w` conventions. Standard site font is system / Noto Sans Devanagari; buttons are inherited font with 12px radius and 44px minimum height.
+- Next: verify the exact PDF test-opening interaction, source Type names and original HTML routes, then implement minimal PRE-only changes using the existing design system. No app code changed at this checkpoint; protected dashboards/data/Supabase/main/Worker/Live remain untouched.
