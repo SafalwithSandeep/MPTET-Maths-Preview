@@ -139,3 +139,10 @@ This is the active workstream. It is deliberately separate from backend/security
 - **Partially completed:** `previews/varg2-pre-professional-ui-preview.html` now follows the existing app palette, font stack, compact cards/buttons, dashboard tabs and bottom-nav labels. Commit `1920c51185e112d83f5e0c22a90f847a2b045391`.
 - Static structure checks passed; browser/device QA and real route wiring remain pending. Do not call this a live app change.
 - Next: compare/align the MAINS preview to the same source UI, then PYQ and MEMO; maintain one preview per screen/type and preserve existing app/test behavior.
+
+
+### MAINS/PYQ UI work — 2026-12-05
+- MAINS preview theme alignment committed: `6b2c8b5c2947330b4a5712b049a9e92f429733ef`. Existing app MAINS route was inspected: Subject → Unit → existing Types; MAINS mode already renders both Practice and Test actions per Type.
+- PYQ preview theme/sections aligned: `b338051deba146eeff0c15febf5b1ff726c3ad67` and `d6c32b27f19c6141dec99a8a76993dc0e9712601`. Four requested main sections remain; Original PYQ Exam Papers remains as an additional existing destination.
+- Actual PYQ dashboard layout in `index.html` now uses a responsive grid (commit `4264f2bd13a258a43a9d4e592db43bcd1675330a`). Existing handlers and data sources were retained.
+- Owner explicitly said not to touch MEMO; no MEMO files/routes changed. No browser QA, Supabase/backend/data/test-engine or deployment changes. Next: Android/desktop visual and click-path testing.
