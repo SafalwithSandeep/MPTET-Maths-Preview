@@ -86,3 +86,9 @@ Source-level values in `index.html`:
 - Latest `index.html` blob SHA after the responsive PYQ dashboard card-grid change: `42947dcffd28e7572f58b18a3b0925dac2dd76cf`.
 - The only app-source UI addition in this checkpoint is `.pyq-dashboard-grid` styling and a wrapper around the existing PYQ dashboard cards. It collapses from two columns to one at 520px. The existing category filters, HTML test cards, Live Test handlers, Original PYQ Exam Papers link and route functions are retained.
 - The earlier source audit blob SHA `244291d7216dd3fa7adff676bdfa27c71acdd47b` remains the pre-edit baseline, not the latest file revision.
+
+
+### Responsive UI source-check update — 2026-12-05
+- MAINS preview responsive CSS: header adapts at 700px; subject/unit grid stacks at 480px; buttons use 44px minimum height. Commit `fea80b903b5f7a2fe43083573dc8358ba4052dcd`.
+- PYQ preview responsive CSS: category, paper and topic lists stack at 700px; search, action and back controls use 44px minimum height. Commit `e2522146606fe863ad66b64096d51413fe50eade`.
+- Static code checks confirmed actual app MAINS Type Practice/Test handlers and PYQ route handlers remain present. Browser-rendered screenshots and actual touch testing remain pending. MAINS standalone preview cards are not wired to the app routes.
