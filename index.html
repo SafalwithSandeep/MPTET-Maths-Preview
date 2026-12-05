@@ -153,6 +153,7 @@ function savePyq(){const ex=$('#pyE').value.trim(),tp=$('#pyT').value.trim();if(
 db.from('exam_questions').insert(a.map(q=>({exam:ex,topic:tp,data:q}))).then(({error})=>{if(error)return alert(error.message);alert(a.length+' प्रश्न जुड़े');loadAll()})}
 function startMock(id){const m=MK.find(x=>x.id==id);if(!m)return;const L=m.qids.map(i=>QI[i]).filter(Boolean);if(L.length<10)return alert('मॉक में प्रश्न कम हैं');startTest(shuffleQ(L),m.name,'mock-'+m.id)}
 let PRECAT={advance:[],arithmetic:[]};
+let PRECAT_HIDDEN={};
 fetch('varg2-pre-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(d=>{PRECAT=d;if(typeof render==='function')render()}).catch(()=>{});
 function preDashboard(){
  return '<h1>VARG 2 PRE · Dashboard</h1><div class="mu">अपना Maths अभ्यास सेक्शन चुनें। पुराने PRE sections और उनकी IDs सुरक्षित रखी गई हैं।</div>'+
@@ -160,15 +161,18 @@ function preDashboard(){
  '<div class="cd" style="--c:#0d9488"><b>➗ Arithmetic Maths</b><div class="mu">13 Topics · 76 Original CBT files</div><button class="p w" onclick="go(\'preArithmetic\')">Arithmetic Maths खोलें</button></div></div>'+
  '<div class="cd"><b>ℹ️ मौजूदा PRE सिलेबस</b><div class="mu">पहले से मौजूद 12 syllabus sections भी पुराने रूप में उपलब्ध रहेंगे।</div><button class="w" onclick="go(\'preLegacy\')">पुराने PRE Sections खोलें</button></div>';
 }
+function preCatalogList(kind){return (kind==='arithmetic'?PRECAT.arithmetic:PRECAT.advance).filter(g=>!PRECAT_HIDDEN['precat:'+kind+':'+g.id]);}
 function preAdvance(){
  if(!PRECAT.advance.length)return '<div class="cd">Advance Maths catalog लोड हो रहा है…</div>';
- return '<h1>📐 Advance Maths</h1><div class="mu">विषय चुनें, फिर Type-wise CBT, NCERT Based Questions या PYQ खोलें।</div><div class="g2">'+PRECAT.advance.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Original CBT Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'advance\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
+ const items=preCatalogList('advance');
+ return '<h1>📐 Advance Maths</h1><div class="mu">विषय चुनें, फिर Type-wise CBT, NCERT Based Questions या PYQ खोलें।</div><div class="g2">'+items.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Original CBT Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'advance\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
 }
 function preArithmetic(){
  if(!PRECAT.arithmetic.length)return '<div class="cd">Arithmetic catalog लोड हो रहा है…</div>';
- return '<h1>➗ Arithmetic Maths</h1><div class="mu">13 Topics · 76 Original CBT Types</div><div class="g2">'+PRECAT.arithmetic.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'arithmetic\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
+ const items=preCatalogList('arithmetic');
+ return '<h1>➗ Arithmetic Maths</h1><div class="mu">'+items.length+' Topics · Original CBT Types</div><div class="g2">'+items.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'arithmetic\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
 }
-function preCatalogGroup(){const list=X.kind==='arithmetic'?PRECAT.arithmetic:PRECAT.advance;return list.find(g=>g.id===X.id)}
+function preCatalogGroup(){return preCatalogList(X.kind).find(g=>g.id===X.id)}
 function preCatalogTopic(){
  const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला। <button onclick="go(\'preDashboard\')">वापस</button></div>';
  const files=g.files||[];
@@ -186,6 +190,27 @@ function preResourceData(g,resource){
  const ncert={'other-advance-maths':'varg2-s01','algebra':'varg2-s02','coordinate-geometry':'varg2-s03','trigonometry':'varg2-s04'};
  const pyq={'other-advance-maths':'pt-s01','algebra':'pt-s02','geometry':'pt-s03','mensuration':'pt-s06'};
  if(resource==='ncert'){
+  const bankGroups={
+   geometry:[
+    {id:'g180-lines',name:'Lines & Angles'},
+    {id:'g180-cong',name:'Congruency of Triangles'},
+    {id:'g180-quad',name:'Quadrilateral'},
+    {id:'g180-circ1',name:'Circle - Part I'},
+    {id:'g180-circ2',name:'Circle - Part II (Tangents & Incircle)'}
+   ],
+   mensuration:[
+    {id:'mb-pre-t1',name:'Area of Parallelogram and Triangles'},
+    {id:'mb-pre-t2',name:'Area of Triangle and Quadrilateral'},
+    {id:'mb-pre-t3',name:'Perimeter and Area of Plane Figures'},
+    {id:'mb-pre-t4',name:'Area of Circle, Sector and Segments'},
+    {id:'mb-pre-t5',name:'Volume and Surface Area of Solids-I'},
+    {id:'mb-pre-t6',name:'Volume and Surface Area of Solids-II'}
+   ]
+  };
+  if(bankGroups[g.id]){
+   const groups=bankGroups[g.id].map(x=>({id:x.id,name:x.name,qs:BY[x.id]||[]}));
+   return {qs:groups.flatMap(x=>x.qs),groups,label:g.id==='geometry'?'Geometry · NCERT':'Mensuration · NCERT',detail:'प्रत्येक NCERT उप-विषय का अलग Practice और Test उपलब्ध है।'};
+  }
   let qs=[];
   if(g.id==='algebra'){
    const seen=new Set();
@@ -217,8 +242,16 @@ function preResourceData(g,resource){
 function preResource(){
  const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला।</div>';
  const kind=X.resource==='ncert'?'NCERT Based Questions':'Topic-wise PYQ',data=preResourceData(g,X.resource),qs=data.qs||[];
+ if(X.resource==='ncert'&&data.groups&&data.groups.length){
+  return '<h1>'+E(g.name)+' · NCERT Based Questions</h1><div class="cd"><b>'+E(data.label)+'</b><div class="mu">'+qs.length+' verified questions · '+data.groups.length+' subtopics</div><div class="mu">'+E(data.detail||'')+'</div></div>'+data.groups.map(x=>'<div class="cd in" style="--c:#0d9488"><b>'+E(x.name)+'</b><div class="mu">'+x.qs.length+' प्रश्न</div>'+(x.qs.length?'<div class="row"><button class="p" onclick="preStartNcertGroup(\'practice\',\''+x.id+'\',\''+E(x.name)+'\')">📖 Practice</button><button class="g" onclick="preStartNcertGroup(\'test\',\''+x.id+'\',\''+E(x.name)+'\')">📝 Test</button></div>':'<div class="mu">Coming Soon</div>')+'</div>').join('')+'<button class="w" onclick="go(\'preCatalogTopic\',{kind:\''+X.kind+'\',id:\''+g.id+'\'})">← वापस</button>';
+ }
  if(!qs.length)return '<h1>'+E(g.name)+' · '+kind+'</h1><div class="cd"><b>अभी उपलब्ध नहीं</b><div class="mu">'+E(data.label||'इस topic के लिए verified प्रश्न उपलब्ध नहीं हैं।')+'</div><button class="w" onclick="go(\'preCatalogTopic\',{kind:\''+X.kind+'\',id:\''+g.id+'\'})">← वापस</button></div>';
  return '<h1>'+E(g.name)+' · '+kind+'</h1><div class="cd"><b>'+E(data.label)+'</b><div class="mu">'+qs.length+' verified questions</div>'+(data.detail?'<div class="mu">'+E(data.detail)+'</div>':'')+'<div class="row"><button class="p" onclick="preStartResource(\'practice\')">📖 Practice</button><button class="g" onclick="preStartResource(\'test\')">📝 Test</button></div></div><button class="w" onclick="go(\'preCatalogTopic\',{kind:\''+X.kind+'\',id:\''+g.id+'\'})">← वापस</button>';
+}
+function preStartNcertGroup(mode,id,name){
+ const qs=BY[id]||[];if(!qs.length)return alert('इस NCERT उप-विषय के प्रश्न उपलब्ध नहीं हैं।');
+ const title=name+' · NCERT';
+ if(mode==='practice')startPL(qs,title);else startTest(shuffleQ(qs),title,'pre-ncert-'+id);
 }
 function preStartResource(mode){
  const g=preCatalogGroup();if(!g)return;const d=preResourceData(g,X.resource),qs=d.qs||[];
@@ -579,7 +612,7 @@ g180.mains.forEach(x=>{(BY[x.ty]=BY[x.ty]||[]).push(x);QI[x.id]=x});
 stx.pre.forEach(P=>{const c=vsec(2).find(x=>x.id==P.sid);if(c){P.questions.forEach(x=>{(BY[x.ty]=BY[x.ty]||[]).push(x);QI[x.id]=x});P.type&&(c.types.find(y=>y.id==P.type.id)||c.types.push(P.type))}});
 stx.mains.forEach(x=>{(BY[x.ty]=BY[x.ty]||[]).push(x);QI[x.id]=x});
 Object.keys(nc.sections).forEach(id=>{const c=vsec(2).find(x=>x.id==id);if(c){const N=nc.sections[id];c.types.push(N.type);N.questions.forEach(x=>{(BY[x.ty]=BY[x.ty]||[]).push(x);QI[x.id]=x})}});
-const CSR=await db.from('custom_sections').select('*');const CSM={};(CSR.data||[]).forEach(r=>CSM[r.id]=r);if(!CSR.error){SY.extra.sections=SY.extra.sections.filter(c=>!(CSM[c.id]&&CSM[c.id].deleted));vsec(2).forEach(c=>{if(CSM[c.id]&&CSM[c.id].deleted)c.types=[]});(CSR.data||[]).filter(r=>!r.deleted&&!SY.extra.sections.find(c=>c.id==r.id)).forEach(r=>SY.extra.sections.push({id:r.id,name_hi:r.name_hi,name_en:r.name_en,types:[]}));}const TDR=await db.from('custom_type_defs').select('*');if(!TDR.error){(TDR.data||[]).forEach(r=>{const c=vsec(2).find(x=>x.id==r.section_id)||SY.extra.sections.find(x=>x.id==r.section_id);if(!c)return;if(r.deleted){c.types=c.types.filter(t=>t.id!=r.id);return}if(!c.types.find(t=>t.id==r.id))c.types.push({id:r.id,label:'',name_hi:r.name_hi,name_en:r.name_en});});}const TO=await db.from('type_overrides').select('*');const TM={};(TO.data||[]).forEach(r=>TM[r.id]=r);
+const CSR=await db.from('custom_sections').select('*');const CSM={};(CSR.data||[]).forEach(r=>CSM[r.id]=r);PRECAT_HIDDEN={};(CSR.data||[]).filter(r=>String(r.id).startsWith('precat:')&&r.deleted).forEach(r=>PRECAT_HIDDEN[r.id]=true);if(!CSR.error){SY.extra.sections=SY.extra.sections.filter(c=>!(CSM[c.id]&&CSM[c.id].deleted));vsec(2).forEach(c=>{if(CSM[c.id]&&CSM[c.id].deleted)c.types=[]});(CSR.data||[]).filter(r=>!r.deleted&&!SY.extra.sections.find(c=>c.id==r.id)).forEach(r=>SY.extra.sections.push({id:r.id,name_hi:r.name_hi,name_en:r.name_en,types:[]}));}const TDR=await db.from('custom_type_defs').select('*');if(!TDR.error){(TDR.data||[]).forEach(r=>{const c=vsec(2).find(x=>x.id==r.section_id)||SY.extra.sections.find(x=>x.id==r.section_id);if(!c)return;if(r.deleted){c.types=c.types.filter(t=>t.id!=r.id);return}if(!c.types.find(t=>t.id==r.id))c.types.push({id:r.id,label:'',name_hi:r.name_hi,name_en:r.name_en});});}const TO=await db.from('type_overrides').select('*');const TM={};(TO.data||[]).forEach(r=>TM[r.id]=r);
 [...vsec(2),...SY.extra.sections].forEach(c=>{c.types=c.types.filter(t=>!(TM[t.id]&&TM[t.id].hidden)).map(t=>(TM[t.id]&&TM[t.id].name)?{...t,name_hi:TM[t.id].name,name_en:TM[t.id].name}:t)});
 [...vsec(1),...vsec(2),...SY.extra.sections].forEach(c=>c.types.forEach(t=>TY[t.id]={t,c}));
 (ov.data||[]).forEach(r=>{const q=QI[r.id];if(!q)return;if(r.data.del){BY[q.ty]=BY[q.ty].filter(x=>x!==q);delete QI[q.id]}else Object.assign(q,r.data)});NTA=(cn.data||[]).filter(n=>TY[n.ty]);NTA.forEach(n=>(NT[n.ty]=NT[n.ty]||[]).push(n));AR=(cu.data||[]).slice().sort((a,b)=>b.id-a.id).slice(0,15).map(r=>({rid:r.id,q:r.data.q||''}));const htr=await db.from('html_tests').select('*').eq('active',true).order('created_at',{ascending:false});if(htr.error)throw htr.error;HTMLT=htr.data||[];PYQ_INDEX=await fetch('PYQ-EXAM-TEST/exam-index.json').then(r=>r.ok?r.json():null).catch(()=>null);if(U&&U.email!==ADMIN){const pr=await db.from('profiles').select('*').eq('id',U.id).maybeSingle();if(pr.error)throw pr.error;PROFILE=pr.data||null;if(PROFILE){P.name=PROFILE.display_name;sv()}else V='pf'}else PROFILE=null;if(U&&!PROFILE)V='pf';if(V=='wl')V='home';if(!U&&(V==='tt'||V==='pl')){clearInterval(tk);V='login';S=null}go(V||'home',X);if(V==='tt'&&S){clearInterval(tk);tk=setInterval(()=>{if(!S)return clearInterval(tk);S.left--;S.qt[S.i]=(S.qt[S.i]||0)+1;const e=$('#tm');if(e)e.textContent=fm(Math.max(S.left,0));try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(z){}if(S.left<=0)submit()},1000)}}catch(e){$('#m').innerHTML='<div class="cd">डेटा लोड नहीं हुआ: '+E(e.message)+'</div>'}}
@@ -690,10 +723,26 @@ async function saveE(){const q=QI[X.id],g=i=>$(i).value,d={q:g('#eq'),h:g('#eh')
 let r;if(q.rid){const{id:_i,ty:_t,rid:_r,...rest}={...q,...d};r=await db.from('custom_questions').update({data:rest}).eq('id',q.rid)}else r=await db.from('q_overrides').upsert({id:q.id,data:d});
 if(r.error)return alert(r.error.message);Object.assign(q,d);alert('सेव हो गया');go(X.bk||(S&&S.m=='pr'?'pl':'pr'))}
 async function hideQ(){const q=QI[X.id];if(!confirm('यह प्रश्न सबको दिखना बंद हो जाएगा। ठीक है?'))return;const r=q.rid?await db.from('custom_questions').delete().eq('id',q.rid):await db.from('q_overrides').upsert({id:q.id,data:{del:true}});if(r.error)return alert(r.error.message);await loadAll();go(X.bk||'pr')}
+function preCatalogAdminOptions(){
+ const items=[...PRECAT.advance.map(g=>({...g,kind:'advance'})),...PRECAT.arithmetic.map(g=>({...g,kind:'arithmetic'}))];
+ if(!items.length)return '<option value="">Dashboard Topics लोड हो रहे हैं…</option>';
+ return items.map(g=>{const key='precat:'+g.kind+':'+g.id,hidden=!!PRECAT_HIDDEN[key];return '<option value="'+E(key)+'">'+E(g.kind==='advance'?'Advance Maths':'Arithmetic Maths')+' › '+E(g.name)+(hidden?' — हटाया गया':'')+'</option>'}).join('');
+}
+async function togglePreCatalogTopic(){
+ const key=$('#preCatTopic').value;if(!key||!key.startsWith('precat:'))return alert('पहले Topic चुनें।');
+ const parts=key.split(':'),kind=parts[1],id=parts.slice(2).join(':'),g=[...PRECAT.advance,...PRECAT.arithmetic].find(x=>x.id===id);
+ if(!g)return alert('Topic नहीं मिला।');
+ const restore=!!PRECAT_HIDDEN[key];
+ if(!confirm(restore?'इस Topic को Dashboard पर वापस दिखाएँ?':'इस Topic को विद्यार्थियों के Dashboard से हटाएँ? प्रश्न और HTML फाइलें सुरक्षित रहेंगी।'))return;
+ const {error}=await db.from('custom_sections').upsert({id:key,name_hi:g.name,name_en:g.name,deleted:!restore,position:0});
+ if(error)return alert('बदलाव सेव नहीं हुआ: '+error.message);
+ alert(restore?'Topic वापस दिखाया गया।':'Topic Dashboard से हटा दिया गया।');
+ await loadAll();go('ad');
+}
 function ad(){return`<h1>⚙ Admin पैनल</h1>
 <div class="cd" style="--c:#f59e0b"><b>📚 PYQ जोड़ें (MPESB All PYQ)</b><div class="mu">Exam का नाम लिखें (नया हो तो नया exam बनेगा), topic का नाम किताब के index जैसा लिखें। प्रश्न वही format (Excel paste / JSON / .xlsx) में।</div><input id="pyE" placeholder="Exam नाम, जैसे MPESB Varg 2 PRE 2026"><input id="pyT" placeholder="Topic नाम, जैसे संख्या पद्धति"><input type="file" accept=".json,.csv,.tsv,.txt,.xlsx" onchange="fl2(this,'pyD')"><textarea id="pyD" placeholder="प्रश्न यहाँ paste करें"></textarea><button class="p w" onclick="savePyq()">PYQ सेव करें</button></div>
 <div class="cd" style="--c:#0ea5e9"><b>📥 HTML टेस्ट अपलोड · Original Interface</b><div class="mu">HTML फाइल उसी डिजाइन, Timer, Question Palette और Result के साथ खुलेगी। प्रश्नों में convert नहीं होगी।</div><input id="hnm" placeholder="टेस्ट का नाम (खाली छोड़ें तो file name)"><select id="hcat"><option value="mock">Mock Test</option><option value="pyq">PYQ EXAM TEST</option><option value="flt-teaching">FLT Test Teaching</option><option value="flt-no-teaching">FLT Test No Teaching</option></select><label class="mu">समय (मिनट)</label><input id="hmn" type="number" min="1" max="300" value="120"><input type="file" id="hf" accept=".html,.htm"><button class="p w" onclick="impH()">HTML टेस्ट अपलोड करें</button><div class="mu">अपलोड किए गए HTML टेस्ट विद्यार्थियों को अलग Original Interface में मिलेंगे।</div></div>
-<div class="cd" style="--c:#14b8a6"><b>✏ Topic का नाम बदलें / हटाएँ</b><select id="tts">${AS().flatMap(c=>c.types.map(t=>`<option value="${t.id}">${E(lg(c)+nm(c))} › ${E(nm(t))}</option>`)).join('')}</select><input id="ttn" placeholder="नया नाम (खाली हो तो नहीं बदलेगा)"><div class="row"><button class="p" onclick="renT()">नाम बदलें</button><button onclick="hideT()" style="border-color:var(--bad);color:var(--bad)">हटाएँ</button></div><div class="mu">हटाने से topic सबको दिखना बंद होगा। प्रश्न डेटा में रहेंगे।</div></div><button class="w" onclick="loadST()">👥 Students और रिज़ल्ट</button><button class="w" style="margin-top:8px" onclick="loadFL()">🔎 जाँच सूची (संदिग्ध हल / फ़ोटो चाहिए)</button>
+<div class="cd" style="--c:#14b8a6"><b>✏ Topic का नाम बदलें / हटाएँ</b><select id="tts">${AS().flatMap(c=>c.types.map(t=>`<option value="${t.id}">${E(lg(c)+nm(c))} › ${E(nm(t))}</option>`)).join('')}</select><input id="ttn" placeholder="नया नाम (खाली हो तो नहीं बदलेगा)"><div class="row"><button class="p" onclick="renT()">नाम बदलें</button><button onclick="hideT()" style="border-color:var(--bad);color:var(--bad)">हटाएँ</button></div><div class="mu">हटाने से topic सबको दिखना बंद होगा। प्रश्न डेटा में रहेंगे।</div></div><div class="cd" style="--c:#8b5cf6"><b>🗂️ Maths Dashboard Topics · Admin नियंत्रण</b><div class="mu">Advance Maths और Arithmetic Maths के Topics को विद्यार्थियों के Dashboard से हटाएँ या वापस दिखाएँ। प्रश्न और मूल HTML फाइलें delete नहीं होंगी।</div><select id="preCatTopic">${preCatalogAdminOptions()}</select><button class="p w" onclick="togglePreCatalogTopic()">Topic हटाएँ / वापस दिखाएँ</button></div><button class="w" onclick="loadST()">👥 Students और रिज़ल्ट</button><button class="w" style="margin-top:8px" onclick="loadFL()">🔎 जाँच सूची (संदिग्ध हल / फ़ोटो चाहिए)</button>
 <div class="cd" style="--c:#6366f1"><b>➕ प्रश्न जोड़ें (Excel से paste)</b><div class="mu">हर लाइन: प्रश्न ⇥ A ⇥ B ⇥ C ⇥ D ⇥ सही(A-D) ⇥ हल। Excel कॉपी-paste करें, या .json / .xlsx / .csv फ़ाइल चुनें (पहली लाइन में heading न रखें)। JSON: [{"q":"..","o":[4 विकल्प],"a":0 या "A","e":"हल"}]। PDF सीधे नहीं पढ़ी जाती: PDF Claude को भेजें, वह JSON बना देगा।</div><select id="aty">${tyOpts()}</select><input type="file" accept=".json,.csv,.tsv,.txt,.xlsx" onchange="fl2(this,'aq')"><textarea id="aq"></textarea><button class="p w" onclick="addQ()">सेव करें</button></div>
 <div class="cd" style="--c:#ec4899"><b>📂 नया Topic / Subtopic</b><select id="ase">${AS().map(c=>`<option value="${c.id}">${E(lg(c)+nm(c))}</option>`).join('')}</select><input id="atn" placeholder="नाम (जैसे Type IV : Word Problems)"><button class="p w" onclick="addT()">जोड़ें</button></div>
 <div class="cd" style="--c:#f59e0b"><b>📄 अध्ययन सामग्री</b><select id="nty">${tyOpts()}</select><input id="ntt" placeholder="शीर्षक"><textarea id="ntb" placeholder="सामग्री लिखें"></textarea><button class="p w" onclick="addN()">सेव करें</button></div>
