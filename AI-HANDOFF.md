@@ -367,3 +367,10 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Existing PRE, MAINS and PYQ route functions exist in `index.html`; MEMO opens the full `memo-v3.html` page through iframe/modal. MAINS Mathematics uses existing Type IDs and shared Practice/Test handlers; Physics/Chemistry question banks are not verified. PYQ dashboard reads FLT categories from HTML-test metadata and Live Test from active published tests.
 - Existing visual tokens/components are documented in UI-SOURCE-MAP.md. The complete CSS cascade includes later gradient overrides; do not redesign or assume the first variable block alone defines final appearance.
 - Step 1 source audit is DONE; step 2 visual comparison with approved HTML references is IN PROGRESS. No app source changed, no browser/device QA claimed, and no Supabase/Cloudflare/live deployment change made.
+
+
+## 2026-12-05 — PRE preview theme alignment
+- First UI preview correction committed: `previews/varg2-pre-professional-ui-preview.html`, commit `1920c51185e112d83f5e0c22a90f847a2b045391`.
+- Matched the current app's dark charcoal/purple/orange/green palette, system/Noto Devanagari typography, compact cards/buttons, four dashboard tabs and five bottom-navigation labels.
+- Static source checks passed (CSS brace balance and section/script tag counts). No browser/device QA was run; this is still a standalone preview, not connected to the app's real routes/test engine.
+- Tracker and source map updated. Next: visually review this PRE preview against the actual site, then align MAINS, PYQ and MEMO previews one at a time using the same established app design. Do not redesign the app or change backend/data.
