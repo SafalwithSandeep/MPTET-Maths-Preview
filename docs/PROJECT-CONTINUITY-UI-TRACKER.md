@@ -58,7 +58,7 @@ Status labels: **DONE** = evidence exists; **IN PROGRESS** = current active task
 | 4 | Fix MAINS UI | IN PROGRESS | MAINS preview theme aligned. Actual `mainsDashboard` → `mainsUnit` preserves 20 Units and existing Types; `ty(t,'pr')` renders both existing Practice and Test buttons when `P.varg==3`. Visual/device QA pending. |
 | 5 | Fix PYQ UI | IN PROGRESS | Preview aligned and shows the four owner-requested sections plus existing Original PYQ Exam Papers destination. Actual `pyqDashboard` received responsive card-grid layout; existing data filters and handlers retained. QA pending. |
 | 6 | Fix MEMO UI | NOT REQUESTED | Owner explicitly said not to work on MEMO because its old UI is already correct. Leave `memo-v3.html`, `memo.json`, MEMO routes and styles untouched. |
-| 7 | Mobile and desktop review | PENDING | Inspect narrow Android widths (320/360/390px) and desktop; test Hindi wrapping, overflow, touch targets and button behavior. |
+| 7 | Mobile and desktop review | IN PROGRESS | Static responsive CSS/source checks completed; touch targets adjusted to 44px. Actual browser screenshots at 320/360/390px and desktop, overflow and real tap testing remain pending. |
 | 8 | Final source integration review | IN PROGRESS | One narrow UI-only change has been integrated into `index.html` for PYQ card layout. No question data, test engine, Supabase or backend changes. Continue review after owner feedback. |
 | 9 | Final verification and release decision | PENDING | Record exact tests and evidence. Deployment remains separate and requires explicit owner approval. |
 
@@ -124,3 +124,13 @@ Never claim a change is committed, tested, responsive, connected or live unless 
 - Updated root `index.html` only for a responsive two-column/one-column PYQ dashboard card layout. Existing Topic-wise, FLT Teaching, FLT No Teaching, LIVE TEST and Original PYQ Exam Papers handlers/data remain in place. Commit: `4264f2bd13a258a43a9d4e592db43bcd1675330a`.
 - Static source inspection only. No browser rendering, Android/laptop QA or button-click test has been run. No question JSON, Supabase, authentication, test engine, MEMO files, Cloudflare settings, merge or live deployment was changed.
 - Next: render and inspect MAINS/PYQ at 320/360/390px and desktop; verify the Type-level Practice/Test buttons and each PYQ section with test data. Continue to leave MEMO untouched.
+
+
+## 9. Mobile screen and button source-check checkpoint — 2026-12-05
+- Checked the MAINS and PYQ preview CSS and existing app route/handler source for mobile behavior. This was a static source/CSS audit, **not** an actual Chromium screenshot, Android device test or real touch test.
+- MAINS preview: responsive header at 700px; one-column subject/unit cards at 480px; two-column stats at narrow width; tab/subject toggle handlers exist. Increased general button minimum height from 42px to 44px for touch comfort. Commit: `fea80b903b5f7a2fe43083573dc8358ba4052dcd`.
+- PYQ preview: one-column card/paper/topic lists at 700px; search field has 44px minimum height; action and back controls increased from 40px to 44px. Category cards are wired to `openCat()` and the four requested categories plus Original PYQ papers exist. Commit: `e2522146606fe863ad66b64096d51413fe50eade`.
+- Actual app source: PYQ dashboard two-column grid collapses to one column at 520px. Existing PYQ destinations (`pyqall`, `pyqtests`), FLT HTML test cards and Live Test handler remain. Actual MAINS Unit/Type renderer retains separate Practice and Test actions in MAINS mode.
+- Source-level checks passed for responsive breakpoints, CSS brace balance, script tag balance, touch target sizes and route/handler presence. Browser rendering at 320/360/390px and desktop, and real button/touch interaction testing, remain **PENDING** because the browser runtime could not load the connector-only GitHub files.
+- Important: `previews/pre-mains-dashboard-preview.html` is a static visual reference; its Unit cards are not wired to the live app. The real Practice/Test buttons are in the existing app MAINS route. Do not tell the owner the preview is fully interactive.
+- MEMO remains untouched. No deploy, Supabase, auth, question data, test engine, Cloudflare or production Worker changes.
