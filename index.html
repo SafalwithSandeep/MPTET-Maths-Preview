@@ -144,9 +144,9 @@ function renderMobileMenu(){
  const groups=[{title:'Mathematics · Units 1–10',from:1,to:10},{title:'Physics · Units 11–15',from:11,to:15},{title:'Chemistry · Units 16–20',from:16,to:20}];
  const preLinks=pre.map(c=>'<button type="button" data-route="preSection" data-args=\''+E(JSON.stringify({id:c.id}))+'\'>'+E(nm(c))+'</button>').join('');
  const unitLinks=groups.map(g=>'<div class="drawer-subhead">'+g.title+'</div>'+mains.filter(u=>u.n>=g.from&&u.n<=g.to).map(u=>{const count=u.subject==='Maths'?(mainsSec?.types||[]).filter(t=>t.label==='Unit '+u.n).length:0;return '<button type="button" data-route="mainsUnit" data-args=\''+E(JSON.stringify({unit:u.n}))+'\'>Unit '+u.n+' · '+E(u.title)+(u.subject==='Maths'?' · '+count+' Topics':'')+'</button>'}).join('')).join('');
- const active=k=>(k==='pre'&&(V==='preDashboard'||V==='preSection'))||(k==='mains'&&(V==='mainsDashboard'||V==='mainsUnit'))||(k==='memo'&&P.varg===4&&V==='home')||(k==='pyq'&&String(V).startsWith('pyq'));
+ const active=k=>(k==='pre'&&(['preDashboard','preAdvance','preArithmetic','preCatalogTopic','preResource','preLegacy','preSection'].includes(V)))||(k==='mains'&&(V==='mainsDashboard'||V==='mainsUnit'))||(k==='memo'&&P.varg===4&&V==='home')||(k==='pyq'&&String(V).startsWith('pyq'));
  root.innerHTML='<button type="button" data-route="home">🏠 Home</button>'+
- '<details class="drawer-group" '+(active('pre')?'open':'')+'><summary><span class="drawer-number">01</span> Varg 2 PRE</summary><div class="drawer-links"><button type="button" data-route="preDashboard">PRE Dashboard · 12 Sections</button><div class="drawer-subhead">Syllabus Sections</div>'+preLinks+'</div></details>'+
+ '<details class="drawer-group" '+(active('pre')?'open':'')+'><summary><span class="drawer-number">01</span> Varg 2 PRE</summary><div class="drawer-links"><button type="button" data-route="preDashboard">PRE Dashboard · New</button><button type="button" data-route="preAdvance">📐 Advance Maths · 6 Subjects</button><button type="button" data-route="preArithmetic">➗ Arithmetic Maths · 13 Topics</button><button type="button" data-route="preLegacy">पुराने PRE Syllabus Sections</button><div class="drawer-subhead">पुराने Syllabus Sections</div>'+preLinks+'</div></details>'+
  '<details class="drawer-group" '+(active('mains')?'open':'')+'><summary><span class="drawer-number">02</span> Varg 2 MAINS · 20 Units</summary><div class="drawer-links"><button type="button" data-route="mainsDashboard">MAINS Dashboard · All 20 Units</button>'+unitLinks+'</div></details>'+
  '<details class="drawer-group" '+(active('memo')?'open':'')+'><summary><span class="drawer-number">03</span> MƎMO</summary><div class="drawer-links"><button type="button" data-dashboard="memo">पूरा मौजूदा MEMO खोलें</button><div class="mu">सभी पुराने sections, parts, questions और progress सुरक्षित रहेंगे।</div></div></details>'+
  '<details class="drawer-group" '+(active('pyq')?'open':'')+'><summary><span class="drawer-number">04</span> PYQ</summary><div class="drawer-links"><button type="button" data-route="pyqDashboard">PYQ Dashboard</button><button type="button" data-route="pyqall">Topic-wise PYQ Library</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"flt-teaching"}\'>FLT Test · Teaching</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"flt-no-teaching"}\'>FLT Test · No Teaching</button><button type="button" data-route="pyqDashboard" data-args=\'{"category":"live"}\'>LIVE TEST</button><button type="button" data-route="pyqtests">Original PYQ Exam Papers</button></div></details>'+
@@ -199,15 +199,114 @@ function startPyq(ei,mi){const e=EX[ei],m=pyqMocks(e)[mi];if(!m)return;startTest
 function savePyq(){const ex=$('#pyE').value.trim(),tp=$('#pyT').value.trim();if(!ex||!tp)return alert('Exam और topic का नाम लिखें');let a;try{a=tsv($('#pyD').value)}catch(e){return alert(e)}if(!a.length)return alert('प्रश्न नहीं मिले');
 db.from('exam_questions').insert(a.map(q=>({exam:ex,topic:tp,data:q}))).then(({error})=>{if(error)return alert(error.message);alert(a.length+' प्रश्न जुड़े');loadAll()})}
 function startMock(id){const m=MK.find(x=>x.id==id);if(!m)return;const L=m.qids.map(i=>QI[i]).filter(Boolean);if(L.length<10)return alert('मॉक में प्रश्न कम हैं');startTest(shuffleQ(L),m.name,'mock-'+m.id)}
+let PRECAT={advance:[],arithmetic:[]};
+let PRECAT_HIDDEN={};
+fetch('varg2-pre-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(d=>{PRECAT=d;if(typeof render==='function')render()}).catch(()=>{});
 function preDashboard(){
- const sections=vsec(2),advanced=sections.filter(c=>c.id!=='varg2-s12'),arithmetic=sections.find(c=>c.id==='varg2-s12');
- const card=(title,sub,items,route,args,color)=>{const L=items.flatMap(c=>c.types.flatMap(ids)),st=stat(L),types=items.reduce((n,c)=>n+c.types.length,0);return '<article class="cd dash-choice" style="--c:'+color+'"><div class="row sp"><b>'+title+'</b><span class="chip">'+types+' Topics</span></div><div class="mu">'+sub+'</div><div class="mu">'+L.length+' प्रश्न उपलब्ध · '+st.a+' हल किए</div>'+bar(L.length?st.a*100/L.length:0)+'<button class="p w" onclick="go(\''+route+'\','+JA(args)+')">आगे बढ़ें <span aria-hidden="true">→</span></button></article>'};
- return '<div class="page-heading"><div class="mu">VARG 2 · PREPARATION</div><h1>Varg 2 PRE</h1><div class="mu">अपना Maths सेक्शन चुनें। हर Topic में वही मौजूदा Type → Practice / Test व्यवस्था मिलेगी।</div></div><div class="g2 pre-choice-grid">'+card('📐 Advance Maths','Syllabus topics, AP और Mathematics Pedagogy',advanced,'preAdvanced',{},'#3987d8')+(arithmetic?card('🧮 Arithmetic Maths','Arithmetic के सभी उपलब्ध Topics और Types',[arithmetic],'preSection',{id:arithmetic.id},'#e58a36'):'')+'</div><button class="w" onclick="go(\'home\')">← Home</button>';
+ return '<h1>VARG 2 PRE · Dashboard</h1><div class="mu">अपना Maths अभ्यास सेक्शन चुनें। पुराने PRE sections और उनकी IDs सुरक्षित रखी गई हैं।</div>'+
+ '<div class="g2"><div class="cd" style="--c:#2563eb"><b>📐 Advance Maths</b><div class="mu">6 Subjects · Algebra, Geometry, Mensuration, Trigonometry, Coordinate Geometry और Other Advance Maths</div><button class="p w" onclick="go(\'preAdvance\')">Advance Maths खोलें</button></div>'+
+ '<div class="cd" style="--c:#0d9488"><b>➗ Arithmetic Maths</b><div class="mu">13 Topics · 76 Original CBT files</div><button class="p w" onclick="go(\'preArithmetic\')">Arithmetic Maths खोलें</button></div></div>'+
+ '<div class="cd"><b>ℹ️ मौजूदा PRE सिलेबस</b><div class="mu">पहले से मौजूद 12 syllabus sections भी पुराने रूप में उपलब्ध रहेंगे।</div><button class="w" onclick="go(\'preLegacy\')">पुराने PRE Sections खोलें</button></div>';
 }
-function preAdvanced(){
- const sections=vsec(2).filter(c=>c.id!=='varg2-s12');
- return '<div class="page-heading"><div class="mu">VARG 2 PRE · ADVANCE MATHS</div><h1>Advance Maths</h1><div class="mu">Topic चुनें, फिर उपलब्ध Types में से Practice या Test शुरू करें। AP और Mathematics Pedagogy भी इसी भाग में हैं।</div></div><div class="g2">'+sections.map((c,i)=>{const L=c.types.flatMap(ids),st=stat(L);return '<article class="cd" style="--c:'+PAL[i%8]+'"><div class="row sp"><b>'+E(nm(c))+'</b><span class="chip">'+c.types.length+' Types</span></div><div class="mu">'+L.length+' प्रश्न · '+st.a+' हल किए</div>'+bar(L.length?st.a*100/L.length:0)+'<button class="p w" onclick="go(\'preSection\',{id:'+JA(c.id)+'})">Topic खोलें →</button></article>'}).join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
+function preCatalogList(kind){return (kind==='arithmetic'?PRECAT.arithmetic:PRECAT.advance).filter(g=>!PRECAT_HIDDEN['precat:'+kind+':'+g.id]);}
+function preAdvance(){
+ if(!PRECAT.advance.length)return '<div class="cd">Advance Maths catalog लोड हो रहा है…</div>';
+ const items=preCatalogList('advance');
+ return '<h1>📐 Advance Maths</h1><div class="mu">विषय चुनें, फिर Type-wise CBT, NCERT Based Questions या PYQ खोलें।</div><div class="g2">'+items.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Original CBT Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'advance\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
 }
+function preArithmetic(){
+ if(!PRECAT.arithmetic.length)return '<div class="cd">Arithmetic catalog लोड हो रहा है…</div>';
+ const items=preCatalogList('arithmetic');
+ return '<h1>➗ Arithmetic Maths</h1><div class="mu">'+items.length+' Topics · Original CBT Types</div><div class="g2">'+items.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'arithmetic\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
+}
+function preCatalogGroup(){return preCatalogList(X.kind).find(g=>g.id===X.id)}
+function preCatalogTopic(){
+ const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला। <button onclick="go(\'preDashboard\')">वापस</button></div>';
+ const files=g.files||[];
+ return '<h1>'+E(g.name)+'</h1><div class="mu">'+(X.kind==='arithmetic'?'Arithmetic Maths':'Advance Maths')+' · '+files.length+' Original CBT Types</div>'+
+ '<div class="cd" style="--c:#2563eb"><b>🧩 Type-wise Practice</b><div class="mu">Original uploaded CBT pages — हर Type अपने मूल interface में खुलेगा।</div>'+
+ files.map((f,i)=>'<div class="row sp" style="margin-top:8px"><span class="mu">'+(i+1)+'. '+E(preFileTitle(f.file))+'</span><button class="p" data-path="'+E(f.path)+'" onclick="openPreHtml(this.dataset.path)">Original CBT खोलें</button></div>').join('')+'</div>'+
+ '<div class="cd" style="--c:#0d9488"><b>📘 NCERT Based Questions</b><div class="mu">केवल उपलब्ध और topic से मेल खाते verified प्रश्न दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'ncert\'})">NCERT Questions देखें</button></div>'+
+ '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">केवल उपलब्ध verified topic-wise PYQ दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'pyq\'})">PYQ Questions देखें</button></div>'+
+ '<button class="w" onclick="go(\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\')">← वापस</button>';
+}
+function preFileTitle(file){return String(file||'').replace(/\.html$/i,'').replace(/_/g,' ').replace(/\s+/g,' ').trim()}
+function openPreHtml(path){const url=new URL(path,location.href);const tab=window.open(url.href,'_blank');if(tab){try{tab.opener=null}catch(e){}}else alert('Original CBT page नहीं खुल पाया। Browser में Pop-ups की अनुमति दें और फिर प्रयास करें।')}
+function preResourceData(g,resource){
+ if(!g||X.kind==='arithmetic')return {qs:[],label:'इस Arithmetic topic के लिए अलग verified '+(resource==='ncert'?'NCERT':'PYQ')+' question set अभी उपलब्ध नहीं है।'};
+ const ncert={'other-advance-maths':'varg2-s01','algebra':'varg2-s02','coordinate-geometry':'varg2-s03','trigonometry':'varg2-s04'};
+ const pyq={'other-advance-maths':'pt-s01','algebra':'pt-s02','geometry':'pt-s03','mensuration':'pt-s06'};
+ if(resource==='ncert'){
+  const bankGroups={
+   geometry:[
+    {id:'g180-lines',name:'Lines & Angles'},
+    {id:'g180-cong',name:'Congruency of Triangles'},
+    {id:'g180-quad',name:'Quadrilateral'},
+    {id:'g180-circ1',name:'Circle - Part I'},
+    {id:'g180-circ2',name:'Circle - Part II (Tangents & Incircle)'}
+   ],
+   mensuration:[
+    {id:'mb-pre-t1',name:'Area of Parallelogram and Triangles'},
+    {id:'mb-pre-t2',name:'Area of Triangle and Quadrilateral'},
+    {id:'mb-pre-t3',name:'Perimeter and Area of Plane Figures'},
+    {id:'mb-pre-t4',name:'Area of Circle, Sector and Segments'},
+    {id:'mb-pre-t5',name:'Volume and Surface Area of Solids-I'},
+    {id:'mb-pre-t6',name:'Volume and Surface Area of Solids-II'}
+   ]
+  };
+  if(bankGroups[g.id]){
+   const groups=bankGroups[g.id].map(x=>({id:x.id,name:x.name,qs:BY[x.id]||[]}));
+   return {qs:groups.flatMap(x=>x.qs),groups,label:g.id==='geometry'?'Geometry · NCERT':'Mensuration · NCERT',detail:'प्रत्येक NCERT उप-विषय का अलग Practice और Test उपलब्ध है।'};
+  }
+  let qs=[];
+  if(g.id==='algebra'){
+   const seen=new Set();
+   ['varg2-s02','varg2-s07'].forEach(sid=>(NCS[sid]||[]).forEach(q=>{if(q?.id&&!seen.has(q.id)){seen.add(q.id);qs.push(q)}}));
+  }else{
+   const sid=ncert[g.id];qs=sid?(NCS[sid]||[]):[];
+  }
+  const label={'other-advance-maths':'Number System · NCERT','algebra':'Algebra · NCERT (Polynomials, Linear & Quadratic Equations)','coordinate-geometry':'Coordinate Geometry · NCERT','trigonometry':'Trigonometry · NCERT'}[g.id]||g.name+' · NCERT';
+  return {qs,label,detail:g.id==='coordinate-geometry'?'यह Coordinate Geometry का अलग NCERT bank है; इसे पूरे Geometry syllabus के प्रश्न बैंक में नहीं गिना गया.':''};
+ }
+ const topicGroups={
+  geometry:['रेखाएँ व कोण','त्रिभुज','चतुर्भुज व बहुभुज','वृत्त'],
+  mensuration:['मेन्सुरेशन (क्षेत्रफल, परिमाप व आयतन)']
+ };
+ if(topicGroups[g.id]){
+  const wanted=topicGroups[g.id];
+  const unique=new Map();
+  Object.values(BY).flat().forEach(q=>{
+   const src=String(q?.src||'');
+   if(q?.id&&wanted.includes(q.topic)&&src.includes('Varg 2 PRE')&&!src.includes('Mains'))unique.set(q.id,q);
+  });
+  const qs=[...unique.values()];
+  return {qs,label:g.id==='geometry'?'Geometry · Topic-wise PYQ':'Mensuration · Topic-wise PYQ',
+   detail:g.id==='geometry'?'रेखाएँ व कोण, त्रिभुज, चतुर्भुज व बहुभुज और वृत्त के उपलब्ध Varg 2 PRE प्रश्न।':'उपलब्ध संयुक्त Mensuration PYQ प्रश्न; 2D और 3D के लिए अलग-अलग सत्यापित वर्गीकरण उपलब्ध नहीं है।'};
+ }
+ const tid=pyq[g.id],qs=tid?(BY[tid]||[]):[];
+ return {qs,label:g.name+' · PYQ',detail:''};
+}
+function preResource(){
+ const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला।</div>';
+ const kind=X.resource==='ncert'?'NCERT Based Questions':'Topic-wise PYQ',data=preResourceData(g,X.resource),qs=data.qs||[];
+ if(X.resource==='ncert'&&data.groups&&data.groups.length){
+  return '<h1>'+E(g.name)+' · NCERT Based Questions</h1><div class="cd"><b>'+E(data.label)+'</b><div class="mu">'+qs.length+' verified questions · '+data.groups.length+' subtopics</div><div class="mu">'+E(data.detail||'')+'</div></div>'+data.groups.map(x=>'<div class="cd in" style="--c:#0d9488"><b>'+E(x.name)+'</b><div class="mu">'+x.qs.length+' प्रश्न</div>'+(x.qs.length?'<div class="row"><button class="p" onclick="preStartNcertGroup(\'practice\',\''+x.id+'\',\''+E(x.name)+'\')">📖 Practice</button><button class="g" onclick="preStartNcertGroup(\'test\',\''+x.id+'\',\''+E(x.name)+'\')">📝 Test</button></div>':'<div class="mu">Coming Soon</div>')+'</div>').join('')+'<button class="w" onclick="go(\'preCatalogTopic\',{kind:\''+X.kind+'\',id:\''+g.id+'\'})">← वापस</button>';
+ }
+ if(!qs.length)return '<h1>'+E(g.name)+' · '+kind+'</h1><div class="cd"><b>अभी उपलब्ध नहीं</b><div class="mu">'+E(data.label||'इस topic के लिए verified प्रश्न उपलब्ध नहीं हैं।')+'</div><button class="w" onclick="go(\'preCatalogTopic\',{kind:\''+X.kind+'\',id:\''+g.id+'\'})">← वापस</button></div>';
+ return '<h1>'+E(g.name)+' · '+kind+'</h1><div class="cd"><b>'+E(data.label)+'</b><div class="mu">'+qs.length+' verified questions</div>'+(data.detail?'<div class="mu">'+E(data.detail)+'</div>':'')+'<div class="row"><button class="p" onclick="preStartResource(\'practice\')">📖 Practice</button><button class="g" onclick="preStartResource(\'test\')">📝 Test</button></div></div><button class="w" onclick="go(\'preCatalogTopic\',{kind:\''+X.kind+'\',id:\''+g.id+'\'})">← वापस</button>';
+}
+function preStartNcertGroup(mode,id,name){
+ const qs=BY[id]||[];if(!qs.length)return alert('इस NCERT उप-विषय के प्रश्न उपलब्ध नहीं हैं।');
+ const title=name+' · NCERT';
+ if(mode==='practice')startPL(qs,title);else startTest(shuffleQ(qs),title,'pre-ncert-'+id);
+}
+function preStartResource(mode){
+ const g=preCatalogGroup();if(!g)return;const d=preResourceData(g,X.resource),qs=d.qs||[];
+ if(!qs.length)return alert('प्रश्न उपलब्ध नहीं हैं।');
+ const title=g.name+' · '+(X.resource==='ncert'?'NCERT':'PYQ');
+ if(mode==='practice')startPL(qs,title);else startTest(shuffleQ(qs),title,'pre-'+X.resource+'-'+g.id);
+}
+function preLegacy(){return '<h1>पुराने PRE Syllabus Sections</h1><div class="mu">पहले से मौजूद 12 sections और उनका प्रश्न डेटा बिना बदलाव उपलब्ध है।</div>'+vsec(2).map(c=>'<div class="cd"><b>'+E(nm(c))+'</b><div class="mu">'+c.types.length+' Topics</div><button class="p w" onclick="go(\'preSection\',{id:\''+c.id+'\'})">Topics खोलें</button></div>').join('')+'<button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';}
 function preSection(){
  const c=vsec(2).find(c=>c.id===X.id);if(!c)return '<div class="cd">Section नहीं मिला। <button onclick="go(\'preDashboard\')">वापस</button></div>';
  return '<h1>'+E(nm(c))+'</h1><div class="mu">VARG 2 PRE · '+c.types.length+' Topics</div>'+c.types.map(t=>preTopic(t)).join('')+'<button class="w" onclick="go(\'preDashboard\')">← सभी PRE Sections</button>';
@@ -551,7 +650,7 @@ function pfBase(){return`<h1>प्रोफ़ाइल</h1>${stBox()}<div clas
 <button class="w" onclick="go('an')">📊 विश्लेषण</button>
 ${U&&U.email==ADMIN?`<button class="w" style="margin-top:8px" onclick="db.auth.signOut()">Admin लॉगआउट</button>`:`<details class="cd"><summary class="mu">Admin लॉगिन</summary><input id="ae" placeholder="Admin email"><input id="ap" type="password" placeholder="पासवर्ड"><button class="p w" onclick="adL()">लॉगिन</button></details>`}
 <button class="w" style="margin-top:8px;border-color:var(--bad);color:var(--bad)" onclick="if(confirm('सारा डेटा हटाएँ?')){localStorage.removeItem('mp5');location.reload()}">Reset Progress</button>${foot()}`}
-const VW={preDashboard,preAdvanced,preSection,mainsDashboard,mainsUnit,pyqDashboard,pyqFolder,pyqtests,lb,login:()=>`<h1>MPTET Maths</h1><div class="mu">Varg 1 और Varg 2 · मॉक टेस्ट और रैंक</div><div class="cd"><p>रैंक, प्रोग्रेस और लीडरबोर्ड के लिए Google से लॉगिन करें।</p><button class="p w" onclick="gl()">Google से लॉगिन करें</button></div>`,home,pr:()=>tl('pr'),te:()=>tl('te'),rv,pf,pl,tt,rs,ta,an,sp,nt,ad,wl,ed,fl,st,pyqall,pyqex};
+const VW={preDashboard,preAdvance,preArithmetic,preCatalogTopic,preResource,preLegacy,preSection,mainsDashboard,mainsUnit,pyqDashboard,pyqFolder,pyqtests,lb,login:()=>`<h1>MPTET Maths</h1><div class="mu">Varg 1 और Varg 2 · मॉक टेस्ट और रैंक</div><div class="cd"><p>रैंक, प्रोग्रेस और लीडरबोर्ड के लिए Google से लॉगिन करें।</p><button class="p w" onclick="gl()">Google से लॉगिन करें</button></div>`,home,pr:()=>tl('pr'),te:()=>tl('te'),rv,pf,pl,tt,rs,ta,an,sp,nt,ad,wl,ed,fl,st,pyqall,pyqex};
 async function boot(){document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});if(!P.did){P.did=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();sv()}try{const saved=JSON.parse(sessionStorage.getItem('mp5_route')||'null');if(saved&&saved.V){V=saved.V;X=saved.X||{};S=saved.S||null}}catch(e){}const{data}=await db.auth.getSession();U=data.session?.user||null;
 db.auth.onAuthStateChange((e,ses)=>{const u=ses?.user||null;if((u?.id||null)!=(U?.id||null)){U=u;loadAll()}});
 loadAll()}
@@ -581,7 +680,7 @@ g180.mains.forEach(x=>{(BY[x.ty]=BY[x.ty]||[]).push(x);QI[x.id]=x});
 stx.pre.forEach(P=>{const c=vsec(2).find(x=>x.id==P.sid);if(c){P.questions.forEach(x=>{(BY[x.ty]=BY[x.ty]||[]).push(x);QI[x.id]=x});P.type&&(c.types.find(y=>y.id==P.type.id)||c.types.push(P.type))}});
 stx.mains.forEach(x=>{(BY[x.ty]=BY[x.ty]||[]).push(x);QI[x.id]=x});
 Object.keys(nc.sections).forEach(id=>{const c=vsec(2).find(x=>x.id==id);if(c){const N=nc.sections[id];c.types.push(N.type);N.questions.forEach(x=>{(BY[x.ty]=BY[x.ty]||[]).push(x);QI[x.id]=x})}});
-const CSR=await db.from('custom_sections').select('*');const CSM={};(CSR.data||[]).forEach(r=>CSM[r.id]=r);if(!CSR.error){SY.extra.sections=SY.extra.sections.filter(c=>!(CSM[c.id]&&CSM[c.id].deleted));vsec(2).forEach(c=>{if(CSM[c.id]&&CSM[c.id].deleted)c.types=[]});(CSR.data||[]).filter(r=>!r.deleted&&!SY.extra.sections.find(c=>c.id==r.id)).forEach(r=>SY.extra.sections.push({id:r.id,name_hi:r.name_hi,name_en:r.name_en,types:[]}));}const TDR=await db.from('custom_type_defs').select('*');if(!TDR.error){(TDR.data||[]).forEach(r=>{const c=vsec(2).find(x=>x.id==r.section_id)||SY.extra.sections.find(x=>x.id==r.section_id);if(!c)return;if(r.deleted){c.types=c.types.filter(t=>t.id!=r.id);return}if(!c.types.find(t=>t.id==r.id))c.types.push({id:r.id,label:'',name_hi:r.name_hi,name_en:r.name_en});});}const TO=await db.from('type_overrides').select('*');const TM={};(TO.data||[]).forEach(r=>TM[r.id]=r);
+const CSR=await db.from('custom_sections').select('*');const CSM={};(CSR.data||[]).forEach(r=>CSM[r.id]=r);PRECAT_HIDDEN={};(CSR.data||[]).filter(r=>String(r.id).startsWith('precat:')&&r.deleted).forEach(r=>PRECAT_HIDDEN[r.id]=true);if(!CSR.error){SY.extra.sections=SY.extra.sections.filter(c=>!(CSM[c.id]&&CSM[c.id].deleted));vsec(2).forEach(c=>{if(CSM[c.id]&&CSM[c.id].deleted)c.types=[]});(CSR.data||[]).filter(r=>!r.deleted&&!String(r.id).startsWith('precat:')&&!SY.extra.sections.find(c=>c.id==r.id)).forEach(r=>SY.extra.sections.push({id:r.id,name_hi:r.name_hi,name_en:r.name_en,types:[]}));}const TDR=await db.from('custom_type_defs').select('*');if(!TDR.error){(TDR.data||[]).forEach(r=>{const c=vsec(2).find(x=>x.id==r.section_id)||SY.extra.sections.find(x=>x.id==r.section_id);if(!c)return;if(r.deleted){c.types=c.types.filter(t=>t.id!=r.id);return}if(!c.types.find(t=>t.id==r.id))c.types.push({id:r.id,label:'',name_hi:r.name_hi,name_en:r.name_en});});}const TO=await db.from('type_overrides').select('*');const TM={};(TO.data||[]).forEach(r=>TM[r.id]=r);
 [...vsec(2),...SY.extra.sections].forEach(c=>{c.types=c.types.filter(t=>!(TM[t.id]&&TM[t.id].hidden)).map(t=>(TM[t.id]&&TM[t.id].name)?{...t,name_hi:TM[t.id].name,name_en:TM[t.id].name}:t)});
 [...vsec(1),...vsec(2),...SY.extra.sections].forEach(c=>c.types.forEach(t=>TY[t.id]={t,c}));
 (ov.data||[]).forEach(r=>{const q=QI[r.id];if(!q)return;if(r.data.del){BY[q.ty]=BY[q.ty].filter(x=>x!==q);delete QI[q.id]}else Object.assign(q,r.data)});NTA=(cn.data||[]).filter(n=>TY[n.ty]);NTA.forEach(n=>(NT[n.ty]=NT[n.ty]||[]).push(n));AR=(cu.data||[]).slice().sort((a,b)=>b.id-a.id).slice(0,15).map(r=>({rid:r.id,q:r.data.q||''}));const htr=await db.from('html_tests').select('*').eq('active',true).order('created_at',{ascending:false});if(htr.error)throw htr.error;HTMLT=htr.data||[];PYQ_INDEX=await fetch('PYQ-EXAM-TEST/exam-index.json').then(r=>r.ok?r.json():null).catch(()=>null);if(U&&U.email!==ADMIN){const pr=await db.from('profiles').select('*').eq('id',U.id).maybeSingle();if(pr.error)throw pr.error;PROFILE=pr.data||null;if(PROFILE){P.name=PROFILE.display_name;sv()}else V='pf'}else PROFILE=null;if(U&&!PROFILE)V='pf';if(V=='wl')V='home';if(!U&&(V==='tt'||V==='pl')){clearInterval(tk);V='login';S=null}go(V||'home',X);if(V==='tt'&&S){clearInterval(tk);tk=setInterval(()=>{if(!S)return clearInterval(tk);S.left--;S.qt[S.i]=(S.qt[S.i]||0)+1;const e=$('#tm');if(e)e.textContent=fm(Math.max(S.left,0));try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(z){}if(S.left<=0)submit()},1000)}}catch(e){$('#m').innerHTML='<div class="cd">डेटा लोड नहीं हुआ: '+E(e.message)+'</div>'}}

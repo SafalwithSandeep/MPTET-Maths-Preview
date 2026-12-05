@@ -1,0 +1,1527 @@
+{
+  "version": 2,
+  "source": "150 verified original HTML files; grouped into six Advance Maths subjects and 13 Arithmetic topics; all source paths preserved",
+  "advance": [
+    {
+      "id": "algebra",
+      "name": "Algebra",
+      "kind": "advance",
+      "items": [
+        {
+          "section": "Algebra",
+          "file": "Type_01_inv_basic.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_01_inv_basic.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_02_inv_quadratic.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_02_inv_quadratic.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_03_inv_reverse.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_03_inv_reverse.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_04_inv_bridging.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_04_inv_bridging.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_05_inv_unequal.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_05_inv_unequal.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_06_inv_special2.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_06_inv_special2.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_07_inv_misc_rat.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_07_inv_misc_rat.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_08_two_var_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_08_two_var_sq.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_09_two_var_cube.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_09_two_var_cube.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_10_perf_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_10_perf_sq.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_11_three_var_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_11_three_var_sq.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_12_three_var_cube.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_12_three_var_cube.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_13_value_put.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_13_value_put.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_14_quad_poly.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_14_quad_poly.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_15_lin_simp_surds.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_15_lin_simp_surds.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "Type_01_inv_basic.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_01_inv_basic.html"
+        },
+        {
+          "file": "Type_02_inv_quadratic.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_02_inv_quadratic.html"
+        },
+        {
+          "file": "Type_03_inv_reverse.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_03_inv_reverse.html"
+        },
+        {
+          "file": "Type_04_inv_bridging.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_04_inv_bridging.html"
+        },
+        {
+          "file": "Type_05_inv_unequal.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_05_inv_unequal.html"
+        },
+        {
+          "file": "Type_06_inv_special2.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_06_inv_special2.html"
+        },
+        {
+          "file": "Type_07_inv_misc_rat.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_07_inv_misc_rat.html"
+        },
+        {
+          "file": "Type_08_two_var_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_08_two_var_sq.html"
+        },
+        {
+          "file": "Type_09_two_var_cube.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_09_two_var_cube.html"
+        },
+        {
+          "file": "Type_10_perf_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_10_perf_sq.html"
+        },
+        {
+          "file": "Type_11_three_var_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_11_three_var_sq.html"
+        },
+        {
+          "file": "Type_12_three_var_cube.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_12_three_var_cube.html"
+        },
+        {
+          "file": "Type_13_value_put.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_13_value_put.html"
+        },
+        {
+          "file": "Type_14_quad_poly.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_14_quad_poly.html"
+        },
+        {
+          "file": "Type_15_lin_simp_surds.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_15_lin_simp_surds.html"
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "name": "Geometry",
+      "kind": "advance",
+      "items": [
+        {
+          "section": "Geometry",
+          "file": "01_Points_Lines_Angles_Clock.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/01_Points_Lines_Angles_Clock.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "02_Complementary_Supplementary_Linear_Pair.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/02_Complementary_Supplementary_Linear_Pair.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "03_Parallel_Lines_Transversal_ZigZag.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/03_Parallel_Lines_Transversal_ZigZag.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "04_Polygons_Interior_Exterior_Diagonals.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/04_Polygons_Interior_Exterior_Diagonals.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "05_Triangle_Formation_Types_Angles.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/05_Triangle_Formation_Types_Angles.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "06_Equilateral_Isosceles_Right_Triangle.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/06_Equilateral_Isosceles_Right_Triangle.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "07_Incentre_and_Circumcentre.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/07_Incentre_and_Circumcentre.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "08_Centroid_and_Orthocentre.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/08_Centroid_and_Orthocentre.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "09_Similarity_Congruency_Midpoint.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/09_Similarity_Congruency_Midpoint.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "10_Quadrilaterals_and_Parallelogram.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/10_Quadrilaterals_and_Parallelogram.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "11_Rhombus_Rectangle_Square_Trapezium.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/11_Rhombus_Rectangle_Square_Trapezium.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "12_3D_Polyhedron_Euler_and_Locus.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/12_3D_Polyhedron_Euler_and_Locus.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "13_Euclid_Geometry_Nine_Point_Circle.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/13_Euclid_Geometry_Nine_Point_Circle.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "14_Circle_Chords_Distance_from_Centre.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/14_Circle_Chords_Distance_from_Centre.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "15_Circle_Angles_Arc_Sector_Cyclic_Quad.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/15_Circle_Angles_Arc_Sector_Cyclic_Quad.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "16_Tangents_and_Common_Tangents.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/16_Tangents_and_Common_Tangents.html"
+        },
+        {
+          "section": "Geometry",
+          "file": "17_Pie_Chart_Circle_DI.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/17_Pie_Chart_Circle_DI.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "01_Points_Lines_Angles_Clock.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/01_Points_Lines_Angles_Clock.html"
+        },
+        {
+          "file": "02_Complementary_Supplementary_Linear_Pair.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/02_Complementary_Supplementary_Linear_Pair.html"
+        },
+        {
+          "file": "03_Parallel_Lines_Transversal_ZigZag.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/03_Parallel_Lines_Transversal_ZigZag.html"
+        },
+        {
+          "file": "04_Polygons_Interior_Exterior_Diagonals.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/04_Polygons_Interior_Exterior_Diagonals.html"
+        },
+        {
+          "file": "05_Triangle_Formation_Types_Angles.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/05_Triangle_Formation_Types_Angles.html"
+        },
+        {
+          "file": "06_Equilateral_Isosceles_Right_Triangle.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/06_Equilateral_Isosceles_Right_Triangle.html"
+        },
+        {
+          "file": "07_Incentre_and_Circumcentre.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/07_Incentre_and_Circumcentre.html"
+        },
+        {
+          "file": "08_Centroid_and_Orthocentre.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/08_Centroid_and_Orthocentre.html"
+        },
+        {
+          "file": "09_Similarity_Congruency_Midpoint.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/09_Similarity_Congruency_Midpoint.html"
+        },
+        {
+          "file": "10_Quadrilaterals_and_Parallelogram.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/10_Quadrilaterals_and_Parallelogram.html"
+        },
+        {
+          "file": "11_Rhombus_Rectangle_Square_Trapezium.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/11_Rhombus_Rectangle_Square_Trapezium.html"
+        },
+        {
+          "file": "12_3D_Polyhedron_Euler_and_Locus.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/12_3D_Polyhedron_Euler_and_Locus.html"
+        },
+        {
+          "file": "13_Euclid_Geometry_Nine_Point_Circle.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/13_Euclid_Geometry_Nine_Point_Circle.html"
+        },
+        {
+          "file": "14_Circle_Chords_Distance_from_Centre.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/14_Circle_Chords_Distance_from_Centre.html"
+        },
+        {
+          "file": "15_Circle_Angles_Arc_Sector_Cyclic_Quad.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/15_Circle_Angles_Arc_Sector_Cyclic_Quad.html"
+        },
+        {
+          "file": "16_Tangents_and_Common_Tangents.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/16_Tangents_and_Common_Tangents.html"
+        },
+        {
+          "file": "17_Pie_Chart_Circle_DI.html",
+          "path": "MPTET_Varg2_Geometry_17_Types_Mock_Tests (1)/17_Pie_Chart_Circle_DI.html"
+        }
+      ]
+    },
+    {
+      "id": "mensuration",
+      "name": "Mensuration",
+      "kind": "advance",
+      "items": [
+        {
+          "section": "Mensuration",
+          "file": "01_Equilateral_Triangle.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/01_Equilateral_Triangle.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "02_Right_and_Isosceles_Right_Triangle.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/02_Right_and_Isosceles_Right_Triangle.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "03_Scalene_Heron_Isosceles_Similarity.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/03_Scalene_Heron_Isosceles_Similarity.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "04_Square_Area_Perimeter_Border_Grazing.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/04_Square_Area_Perimeter_Border_Grazing.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "05_Rectangle_Path_Carpet_Cost.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/05_Rectangle_Path_Carpet_Cost.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "06_Rhombus_Diagonals_Height_Area.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/06_Rhombus_Diagonals_Height_Area.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "07_Parallelogram_and_Cyclic_Quad.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/07_Parallelogram_and_Cyclic_Quad.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "08_Trapezium_Area_Height_Similarity.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/08_Trapezium_Area_Height_Similarity.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "09_Circle_Semicircle_Quadrant_Wheel.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/09_Circle_Semicircle_Quadrant_Wheel.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "10_Sector_Segment_Ring_Touching_Circles.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/10_Sector_Segment_Ring_Touching_Circles.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "11_Polygon_Angles_Diagonals_Hexagon.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/11_Polygon_Angles_Diagonals_Hexagon.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "01_Cube_TSA_LSA_Volume_Cutting_Painting.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/01_Cube_TSA_LSA_Volume_Cutting_Painting.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "02_Cuboid_Four_Walls_Tank_Bricks_Flow.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/02_Cuboid_Four_Walls_Tank_Bricks_Flow.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "03_Prism_Base_Area_LSA_TSA_Volume.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/03_Prism_Base_Area_LSA_TSA_Volume.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "04_Cylinder_Hollow_Roller_Pipe_Sheet.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/04_Cylinder_Hollow_Roller_Pipe_Sheet.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "05_Cone_Slant_Height_Tent_Sector.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/05_Cone_Slant_Height_Tent_Sector.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "06_Frustum_and_Cone_Cutting.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/06_Frustum_and_Cone_Cutting.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "07_Sphere_and_Hollow_Sphere.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/07_Sphere_and_Hollow_Sphere.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "08_Hemisphere_Bowl_Tank_Hollow.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/08_Hemisphere_Bowl_Tank_Hollow.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "09_Pyramid_and_Tetrahedron.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/09_Pyramid_and_Tetrahedron.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "10_Melting_Recasting_Combination_Solids.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/10_Melting_Recasting_Combination_Solids.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "01_Equilateral_Triangle.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/01_Equilateral_Triangle.html"
+        },
+        {
+          "file": "02_Right_and_Isosceles_Right_Triangle.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/02_Right_and_Isosceles_Right_Triangle.html"
+        },
+        {
+          "file": "03_Scalene_Heron_Isosceles_Similarity.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/03_Scalene_Heron_Isosceles_Similarity.html"
+        },
+        {
+          "file": "04_Square_Area_Perimeter_Border_Grazing.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/04_Square_Area_Perimeter_Border_Grazing.html"
+        },
+        {
+          "file": "05_Rectangle_Path_Carpet_Cost.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/05_Rectangle_Path_Carpet_Cost.html"
+        },
+        {
+          "file": "06_Rhombus_Diagonals_Height_Area.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/06_Rhombus_Diagonals_Height_Area.html"
+        },
+        {
+          "file": "07_Parallelogram_and_Cyclic_Quad.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/07_Parallelogram_and_Cyclic_Quad.html"
+        },
+        {
+          "file": "08_Trapezium_Area_Height_Similarity.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/08_Trapezium_Area_Height_Similarity.html"
+        },
+        {
+          "file": "09_Circle_Semicircle_Quadrant_Wheel.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/09_Circle_Semicircle_Quadrant_Wheel.html"
+        },
+        {
+          "file": "10_Sector_Segment_Ring_Touching_Circles.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/10_Sector_Segment_Ring_Touching_Circles.html"
+        },
+        {
+          "file": "11_Polygon_Angles_Diagonals_Hexagon.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/11_Polygon_Angles_Diagonals_Hexagon.html"
+        },
+        {
+          "file": "01_Cube_TSA_LSA_Volume_Cutting_Painting.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/01_Cube_TSA_LSA_Volume_Cutting_Painting.html"
+        },
+        {
+          "file": "02_Cuboid_Four_Walls_Tank_Bricks_Flow.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/02_Cuboid_Four_Walls_Tank_Bricks_Flow.html"
+        },
+        {
+          "file": "03_Prism_Base_Area_LSA_TSA_Volume.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/03_Prism_Base_Area_LSA_TSA_Volume.html"
+        },
+        {
+          "file": "04_Cylinder_Hollow_Roller_Pipe_Sheet.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/04_Cylinder_Hollow_Roller_Pipe_Sheet.html"
+        },
+        {
+          "file": "05_Cone_Slant_Height_Tent_Sector.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/05_Cone_Slant_Height_Tent_Sector.html"
+        },
+        {
+          "file": "06_Frustum_and_Cone_Cutting.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/06_Frustum_and_Cone_Cutting.html"
+        },
+        {
+          "file": "07_Sphere_and_Hollow_Sphere.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/07_Sphere_and_Hollow_Sphere.html"
+        },
+        {
+          "file": "08_Hemisphere_Bowl_Tank_Hollow.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/08_Hemisphere_Bowl_Tank_Hollow.html"
+        },
+        {
+          "file": "09_Pyramid_and_Tetrahedron.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/09_Pyramid_and_Tetrahedron.html"
+        },
+        {
+          "file": "10_Melting_Recasting_Combination_Solids.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/10_Melting_Recasting_Combination_Solids.html"
+        }
+      ]
+    },
+    {
+      "id": "trigonometry",
+      "name": "Trigonometry",
+      "kind": "advance",
+      "items": [
+        {
+          "section": "Trigonometry",
+          "file": "Type_01_Angle_Conversion_Standard_Values_Ratios.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_01_Angle_Conversion_Standard_Values_Ratios.html"
+        },
+        {
+          "section": "Trigonometry",
+          "file": "Type_02_Complementary_Allied_Angles.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_02_Complementary_Allied_Angles.html"
+        },
+        {
+          "section": "Trigonometry",
+          "file": "Type_03_Trigonometric_Identities_Simplifications.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_03_Trigonometric_Identities_Simplifications.html"
+        },
+        {
+          "section": "Trigonometry",
+          "file": "Type_04_Compound_Multiple_SubMultiple_Angles.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_04_Compound_Multiple_SubMultiple_Angles.html"
+        },
+        {
+          "section": "Trigonometry",
+          "file": "Type_05_Trigonometric_Equations_General_Solutions.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_05_Trigonometric_Equations_General_Solutions.html"
+        },
+        {
+          "section": "Trigonometry",
+          "file": "Type_06_Maximum_Minimum_Values.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_06_Maximum_Minimum_Values.html"
+        },
+        {
+          "section": "Trigonometry",
+          "file": "Type_07_Inverse_Trigonometric_Functions.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_07_Inverse_Trigonometric_Functions.html"
+        },
+        {
+          "section": "Trigonometry",
+          "file": "Type_08_Properties_of_Triangles_Calculus_Trig.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_08_Properties_of_Triangles_Calculus_Trig.html"
+        },
+        {
+          "section": "Trigonometry",
+          "file": "Type_09_Heights_and_Distances.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_09_Heights_and_Distances.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "Type_01_Angle_Conversion_Standard_Values_Ratios.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_01_Angle_Conversion_Standard_Values_Ratios.html"
+        },
+        {
+          "file": "Type_02_Complementary_Allied_Angles.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_02_Complementary_Allied_Angles.html"
+        },
+        {
+          "file": "Type_03_Trigonometric_Identities_Simplifications.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_03_Trigonometric_Identities_Simplifications.html"
+        },
+        {
+          "file": "Type_04_Compound_Multiple_SubMultiple_Angles.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_04_Compound_Multiple_SubMultiple_Angles.html"
+        },
+        {
+          "file": "Type_05_Trigonometric_Equations_General_Solutions.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_05_Trigonometric_Equations_General_Solutions.html"
+        },
+        {
+          "file": "Type_06_Maximum_Minimum_Values.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_06_Maximum_Minimum_Values.html"
+        },
+        {
+          "file": "Type_07_Inverse_Trigonometric_Functions.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_07_Inverse_Trigonometric_Functions.html"
+        },
+        {
+          "file": "Type_08_Properties_of_Triangles_Calculus_Trig.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_08_Properties_of_Triangles_Calculus_Trig.html"
+        },
+        {
+          "file": "Type_09_Heights_and_Distances.html",
+          "path": "Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_09_Heights_and_Distances.html"
+        }
+      ]
+    },
+    {
+      "id": "coordinate-geometry",
+      "name": "Coordinate Geometry",
+      "kind": "advance",
+      "items": [],
+      "files": []
+    },
+    {
+      "id": "other-advance-maths",
+      "name": "Other Advance Maths · Number System",
+      "kind": "advance",
+      "items": [
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "01_Classification_of_Numbers.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/01_Classification_of_Numbers.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "02_Prime_Even_Odd_Perfect_Cyclic_and_Other_Types_of_Numbers.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/02_Prime_Even_Odd_Perfect_Cyclic_and_Other_Types_of_Numbers.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "03_Recurring_Decimal_Numbers.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/03_Recurring_Decimal_Numbers.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "04_Divisibility_Rules_Part_1.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/04_Divisibility_Rules_Part_1.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "05_Divisibility_Rules_Part_2.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/05_Divisibility_Rules_Part_2.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "06_Divisibility_Rules_Part_3_Combined_Rules.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/06_Divisibility_Rules_Part_3_Combined_Rules.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "07_Remainder_Concept_Part_1.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/07_Remainder_Concept_Part_1.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "08_Remainder_Concept_Part_2_Totient_Wilson_and_Modulus.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/08_Remainder_Concept_Part_2_Totient_Wilson_and_Modulus.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "09_Successive_Remainder.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/09_Successive_Remainder.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "10_Unit_Digit_Last_2_Digits_and_Last_3_Digits.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/10_Unit_Digit_Last_2_Digits_and_Last_3_Digits.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "11_Trailing_Zeroes.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/11_Trailing_Zeroes.html"
+        },
+        {
+          "section": "Other Advance Maths · Number System",
+          "file": "12_Factors_of_a_Number.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/12_Factors_of_a_Number.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "01_Classification_of_Numbers.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/01_Classification_of_Numbers.html"
+        },
+        {
+          "file": "02_Prime_Even_Odd_Perfect_Cyclic_and_Other_Types_of_Numbers.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/02_Prime_Even_Odd_Perfect_Cyclic_and_Other_Types_of_Numbers.html"
+        },
+        {
+          "file": "03_Recurring_Decimal_Numbers.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/03_Recurring_Decimal_Numbers.html"
+        },
+        {
+          "file": "04_Divisibility_Rules_Part_1.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/04_Divisibility_Rules_Part_1.html"
+        },
+        {
+          "file": "05_Divisibility_Rules_Part_2.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/05_Divisibility_Rules_Part_2.html"
+        },
+        {
+          "file": "06_Divisibility_Rules_Part_3_Combined_Rules.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/06_Divisibility_Rules_Part_3_Combined_Rules.html"
+        },
+        {
+          "file": "07_Remainder_Concept_Part_1.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/07_Remainder_Concept_Part_1.html"
+        },
+        {
+          "file": "08_Remainder_Concept_Part_2_Totient_Wilson_and_Modulus.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/08_Remainder_Concept_Part_2_Totient_Wilson_and_Modulus.html"
+        },
+        {
+          "file": "09_Successive_Remainder.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/09_Successive_Remainder.html"
+        },
+        {
+          "file": "10_Unit_Digit_Last_2_Digits_and_Last_3_Digits.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/10_Unit_Digit_Last_2_Digits_and_Last_3_Digits.html"
+        },
+        {
+          "file": "11_Trailing_Zeroes.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/11_Trailing_Zeroes.html"
+        },
+        {
+          "file": "12_Factors_of_a_Number.html",
+          "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/12_Factors_of_a_Number.html"
+        }
+      ]
+    }
+  ],
+  "arithmetic": [
+    {
+      "id": "01_Boat_and_Stream",
+      "name": "Boat and Stream",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "01_Boat_and_Stream/Type_01_Basic_Still_Water_Stream_Speed.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/01_Boat_and_Stream/Type_01_Basic_Still_Water_Stream_Speed.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "01_Boat_and_Stream/Type_02_Downstream_Upstream_Distance_Time.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/01_Boat_and_Stream/Type_02_Downstream_Upstream_Distance_Time.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "01_Boat_and_Stream/Type_03_Ratio_Speed_Relationship.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/01_Boat_and_Stream/Type_03_Ratio_Speed_Relationship.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "01_Boat_and_Stream/Type_04_Round_Trip_Average_Speed.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/01_Boat_and_Stream/Type_04_Round_Trip_Average_Speed.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "01_Boat_and_Stream/Type_01_Basic_Still_Water_Stream_Speed.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/01_Boat_and_Stream/Type_01_Basic_Still_Water_Stream_Speed.html"
+        },
+        {
+          "file": "01_Boat_and_Stream/Type_02_Downstream_Upstream_Distance_Time.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/01_Boat_and_Stream/Type_02_Downstream_Upstream_Distance_Time.html"
+        },
+        {
+          "file": "01_Boat_and_Stream/Type_03_Ratio_Speed_Relationship.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/01_Boat_and_Stream/Type_03_Ratio_Speed_Relationship.html"
+        },
+        {
+          "file": "01_Boat_and_Stream/Type_04_Round_Trip_Average_Speed.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/01_Boat_and_Stream/Type_04_Round_Trip_Average_Speed.html"
+        }
+      ]
+    },
+    {
+      "id": "02_Compound_Interest",
+      "name": "Compound Interest",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "02_Compound_Interest/Type_01_Basic_Compound_Interest_Amount.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_01_Basic_Compound_Interest_Amount.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "02_Compound_Interest/Type_02_Half_Yearly_Quarterly_Successive_Rates.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_02_Half_Yearly_Quarterly_Successive_Rates.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "02_Compound_Interest/Type_03_CI_SI_Difference_2_3_Years.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_03_CI_SI_Difference_2_3_Years.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "02_Compound_Interest/Type_04_Sum_Becomes_n_Times_in_T_Years.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_04_Sum_Becomes_n_Times_in_T_Years.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "02_Compound_Interest/Type_05_Finding_Rate_Time_or_Principal.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_05_Finding_Rate_Time_or_Principal.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "02_Compound_Interest/Type_06_Installments_Growth_Depreciation.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_06_Installments_Growth_Depreciation.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "02_Compound_Interest/Type_01_Basic_Compound_Interest_Amount.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_01_Basic_Compound_Interest_Amount.html"
+        },
+        {
+          "file": "02_Compound_Interest/Type_02_Half_Yearly_Quarterly_Successive_Rates.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_02_Half_Yearly_Quarterly_Successive_Rates.html"
+        },
+        {
+          "file": "02_Compound_Interest/Type_03_CI_SI_Difference_2_3_Years.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_03_CI_SI_Difference_2_3_Years.html"
+        },
+        {
+          "file": "02_Compound_Interest/Type_04_Sum_Becomes_n_Times_in_T_Years.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_04_Sum_Becomes_n_Times_in_T_Years.html"
+        },
+        {
+          "file": "02_Compound_Interest/Type_05_Finding_Rate_Time_or_Principal.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_05_Finding_Rate_Time_or_Principal.html"
+        },
+        {
+          "file": "02_Compound_Interest/Type_06_Installments_Growth_Depreciation.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/02_Compound_Interest/Type_06_Installments_Growth_Depreciation.html"
+        }
+      ]
+    },
+    {
+      "id": "03_Time_and_Work",
+      "name": "Time and Work",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "03_Time_and_Work/Type_01_Basic_Individual_Combined_Work_LCM_Method.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_01_Basic_Individual_Combined_Work_LCM_Method.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "03_Time_and_Work/Type_02_Efficiency_Percentage_Based.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_02_Efficiency_Percentage_Based.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "03_Time_and_Work/Type_03_Leaving_or_Joining_Mid_Work.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_03_Leaving_or_Joining_Mid_Work.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "03_Time_and_Work/Type_04_MDH_Men_Women_Children_MDH_Rule.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_04_MDH_Men_Women_Children_MDH_Rule.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "03_Time_and_Work/Type_05_Work_Wages_Distribution.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_05_Work_Wages_Distribution.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "03_Time_and_Work/Type_06_Pipes_Cisterns_Leakage.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_06_Pipes_Cisterns_Leakage.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "03_Time_and_Work/Type_01_Basic_Individual_Combined_Work_LCM_Method.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_01_Basic_Individual_Combined_Work_LCM_Method.html"
+        },
+        {
+          "file": "03_Time_and_Work/Type_02_Efficiency_Percentage_Based.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_02_Efficiency_Percentage_Based.html"
+        },
+        {
+          "file": "03_Time_and_Work/Type_03_Leaving_or_Joining_Mid_Work.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_03_Leaving_or_Joining_Mid_Work.html"
+        },
+        {
+          "file": "03_Time_and_Work/Type_04_MDH_Men_Women_Children_MDH_Rule.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_04_MDH_Men_Women_Children_MDH_Rule.html"
+        },
+        {
+          "file": "03_Time_and_Work/Type_05_Work_Wages_Distribution.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_05_Work_Wages_Distribution.html"
+        },
+        {
+          "file": "03_Time_and_Work/Type_06_Pipes_Cisterns_Leakage.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/03_Time_and_Work/Type_06_Pipes_Cisterns_Leakage.html"
+        }
+      ]
+    },
+    {
+      "id": "04_Train",
+      "name": "Train",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "04_Train/Type_01_Crossing_a_Pole_Standing_Man.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_01_Crossing_a_Pole_Standing_Man.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "04_Train/Type_02_Crossing_a_Platform_Bridge_Tunnel.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_02_Crossing_a_Platform_Bridge_Tunnel.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "04_Train/Type_03_Two_Trains_Same_Opposite_Direction.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_03_Two_Trains_Same_Opposite_Direction.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "04_Train/Type_04_Train_Crossing_a_Moving_Person.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_04_Train_Crossing_a_Moving_Person.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "04_Train/Type_05_Meeting_Point_Average_Speed_Stoppage.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_05_Meeting_Point_Average_Speed_Stoppage.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "04_Train/Type_06_Comparing_Two_Platforms_Bridges.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_06_Comparing_Two_Platforms_Bridges.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "04_Train/Type_01_Crossing_a_Pole_Standing_Man.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_01_Crossing_a_Pole_Standing_Man.html"
+        },
+        {
+          "file": "04_Train/Type_02_Crossing_a_Platform_Bridge_Tunnel.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_02_Crossing_a_Platform_Bridge_Tunnel.html"
+        },
+        {
+          "file": "04_Train/Type_03_Two_Trains_Same_Opposite_Direction.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_03_Two_Trains_Same_Opposite_Direction.html"
+        },
+        {
+          "file": "04_Train/Type_04_Train_Crossing_a_Moving_Person.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_04_Train_Crossing_a_Moving_Person.html"
+        },
+        {
+          "file": "04_Train/Type_05_Meeting_Point_Average_Speed_Stoppage.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_05_Meeting_Point_Average_Speed_Stoppage.html"
+        },
+        {
+          "file": "04_Train/Type_06_Comparing_Two_Platforms_Bridges.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/04_Train/Type_06_Comparing_Two_Platforms_Bridges.html"
+        }
+      ]
+    },
+    {
+      "id": "05_Problems_on_Age",
+      "name": "Problems on Age",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "05_Problems_on_Age/Type_01_Sum_Difference_Based_Present_Ages.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_01_Sum_Difference_Based_Present_Ages.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "05_Problems_on_Age/Type_02_Single_Ratio_Past_or_Future.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_02_Single_Ratio_Past_or_Future.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "05_Problems_on_Age/Type_03_Double_Ratio_Cross_Gap_Method.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_03_Double_Ratio_Cross_Gap_Method.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "05_Problems_on_Age/Type_04_Product_Squares_Reciprocal_Based.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_04_Product_Squares_Reciprocal_Based.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "05_Problems_on_Age/Type_05_Average_Age_Family_Members.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_05_Average_Age_Family_Members.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "05_Problems_on_Age/Type_01_Sum_Difference_Based_Present_Ages.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_01_Sum_Difference_Based_Present_Ages.html"
+        },
+        {
+          "file": "05_Problems_on_Age/Type_02_Single_Ratio_Past_or_Future.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_02_Single_Ratio_Past_or_Future.html"
+        },
+        {
+          "file": "05_Problems_on_Age/Type_03_Double_Ratio_Cross_Gap_Method.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_03_Double_Ratio_Cross_Gap_Method.html"
+        },
+        {
+          "file": "05_Problems_on_Age/Type_04_Product_Squares_Reciprocal_Based.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_04_Product_Squares_Reciprocal_Based.html"
+        },
+        {
+          "file": "05_Problems_on_Age/Type_05_Average_Age_Family_Members.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/05_Problems_on_Age/Type_05_Average_Age_Family_Members.html"
+        }
+      ]
+    },
+    {
+      "id": "06_Profit_and_Loss",
+      "name": "Profit and Loss",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "06_Profit_and_Loss/Type_01_Basic_CP_SP_Profit_Loss.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_01_Basic_CP_SP_Profit_Loss.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "06_Profit_and_Loss/Type_02_Difference_of_Two_Selling_Prices_More_Less.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_02_Difference_of_Two_Selling_Prices_More_Less.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "06_Profit_and_Loss/Type_03_CP_of_x_Articles_SP_of_y_Articles.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_03_CP_of_x_Articles_SP_of_y_Articles.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "06_Profit_and_Loss/Type_04_Dishonest_Shopkeeper_False_Weight.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_04_Dishonest_Shopkeeper_False_Weight.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "06_Profit_and_Loss/Type_05_Marked_Price_Discount_Successive_Discounts.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_05_Marked_Price_Discount_Successive_Discounts.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "06_Profit_and_Loss/Type_06_CP_MP_CP_MP_Ratio_Profit_After_Discount.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_06_CP_MP_CP_MP_Ratio_Profit_After_Discount.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "06_Profit_and_Loss/Type_07_SP_CP_Two_Articles_Miscellaneous.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_07_SP_CP_Two_Articles_Miscellaneous.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "06_Profit_and_Loss/Type_01_Basic_CP_SP_Profit_Loss.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_01_Basic_CP_SP_Profit_Loss.html"
+        },
+        {
+          "file": "06_Profit_and_Loss/Type_02_Difference_of_Two_Selling_Prices_More_Less.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_02_Difference_of_Two_Selling_Prices_More_Less.html"
+        },
+        {
+          "file": "06_Profit_and_Loss/Type_03_CP_of_x_Articles_SP_of_y_Articles.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_03_CP_of_x_Articles_SP_of_y_Articles.html"
+        },
+        {
+          "file": "06_Profit_and_Loss/Type_04_Dishonest_Shopkeeper_False_Weight.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_04_Dishonest_Shopkeeper_False_Weight.html"
+        },
+        {
+          "file": "06_Profit_and_Loss/Type_05_Marked_Price_Discount_Successive_Discounts.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_05_Marked_Price_Discount_Successive_Discounts.html"
+        },
+        {
+          "file": "06_Profit_and_Loss/Type_06_CP_MP_CP_MP_Ratio_Profit_After_Discount.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_06_CP_MP_CP_MP_Ratio_Profit_After_Discount.html"
+        },
+        {
+          "file": "06_Profit_and_Loss/Type_07_SP_CP_Two_Articles_Miscellaneous.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/06_Profit_and_Loss/Type_07_SP_CP_Two_Articles_Miscellaneous.html"
+        }
+      ]
+    },
+    {
+      "id": "07_Simple_Interest",
+      "name": "Simple Interest",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "07_Simple_Interest/Type_01_Basic_SI_Principal_Rate_Time.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_01_Basic_SI_Principal_Rate_Time.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "07_Simple_Interest/Type_02_Amount_Rate_Time_Difference.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_02_Amount_Rate_Time_Difference.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "07_Simple_Interest/Type_03_Sum_Becomes_n_Times.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_03_Sum_Becomes_n_Times.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "07_Simple_Interest/Type_04_Dividing_Sum_into_Two_Parts_Alligation.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_04_Dividing_Sum_into_Two_Parts_Alligation.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "07_Simple_Interest/Type_05_Installments_Debt_Repayment.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_05_Installments_Debt_Repayment.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "07_Simple_Interest/Type_06_Variable_Rates_SI_CI_Combined.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_06_Variable_Rates_SI_CI_Combined.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "07_Simple_Interest/Type_01_Basic_SI_Principal_Rate_Time.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_01_Basic_SI_Principal_Rate_Time.html"
+        },
+        {
+          "file": "07_Simple_Interest/Type_02_Amount_Rate_Time_Difference.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_02_Amount_Rate_Time_Difference.html"
+        },
+        {
+          "file": "07_Simple_Interest/Type_03_Sum_Becomes_n_Times.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_03_Sum_Becomes_n_Times.html"
+        },
+        {
+          "file": "07_Simple_Interest/Type_04_Dividing_Sum_into_Two_Parts_Alligation.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_04_Dividing_Sum_into_Two_Parts_Alligation.html"
+        },
+        {
+          "file": "07_Simple_Interest/Type_05_Installments_Debt_Repayment.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_05_Installments_Debt_Repayment.html"
+        },
+        {
+          "file": "07_Simple_Interest/Type_06_Variable_Rates_SI_CI_Combined.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/07_Simple_Interest/Type_06_Variable_Rates_SI_CI_Combined.html"
+        }
+      ]
+    },
+    {
+      "id": "08_Time_Speed_Distance",
+      "name": "Time-Speed-Distance",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "08_Time_Speed_Distance/Type_01_Basic_Speed_Distance_Time_Conversion.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_01_Basic_Speed_Distance_Time_Conversion.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "08_Time_Speed_Distance/Type_02_Average_Speed_Equal_Unequal_Distances.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_02_Average_Speed_Equal_Unequal_Distances.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "08_Time_Speed_Distance/Type_03_Early_Late_Reaching_Speed_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_03_Early_Late_Reaching_Speed_Ratio.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "08_Time_Speed_Distance/Type_04_Relative_Speed_Thief_Police_Meeting.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_04_Relative_Speed_Thief_Police_Meeting.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "08_Time_Speed_Distance/Type_05_Stoppages_Circular_Track_Races.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_05_Stoppages_Circular_Track_Races.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "08_Time_Speed_Distance/Type_06_Two_Part_Journey_AP_Speed.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_06_Two_Part_Journey_AP_Speed.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "08_Time_Speed_Distance/Type_01_Basic_Speed_Distance_Time_Conversion.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_01_Basic_Speed_Distance_Time_Conversion.html"
+        },
+        {
+          "file": "08_Time_Speed_Distance/Type_02_Average_Speed_Equal_Unequal_Distances.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_02_Average_Speed_Equal_Unequal_Distances.html"
+        },
+        {
+          "file": "08_Time_Speed_Distance/Type_03_Early_Late_Reaching_Speed_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_03_Early_Late_Reaching_Speed_Ratio.html"
+        },
+        {
+          "file": "08_Time_Speed_Distance/Type_04_Relative_Speed_Thief_Police_Meeting.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_04_Relative_Speed_Thief_Police_Meeting.html"
+        },
+        {
+          "file": "08_Time_Speed_Distance/Type_05_Stoppages_Circular_Track_Races.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_05_Stoppages_Circular_Track_Races.html"
+        },
+        {
+          "file": "08_Time_Speed_Distance/Type_06_Two_Part_Journey_AP_Speed.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/08_Time_Speed_Distance/Type_06_Two_Part_Journey_AP_Speed.html"
+        }
+      ]
+    },
+    {
+      "id": "09_Percentage",
+      "name": "Percentage",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "09_Percentage/Type_01_Basic_Percentage_Fraction_Conversion.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_01_Basic_Percentage_Fraction_Conversion.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "09_Percentage/Type_02_Percentage_Increase_Decrease_Consumption.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_02_Percentage_Increase_Decrease_Consumption.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "09_Percentage/Type_03_Successive_Change.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_03_Successive_Change.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "09_Percentage/Type_04_Income_Expenditure_Savings.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_04_Income_Expenditure_Savings.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "09_Percentage/Type_05_Examination_Marks_Venn_Diagram.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_05_Examination_Marks_Venn_Diagram.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "09_Percentage/Type_06_Election_Votes_Population_Growth.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_06_Election_Votes_Population_Growth.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "09_Percentage/Type_07_Fresh_Dry_Fruit_Mixture_Commission.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_07_Fresh_Dry_Fruit_Mixture_Commission.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "09_Percentage/Type_01_Basic_Percentage_Fraction_Conversion.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_01_Basic_Percentage_Fraction_Conversion.html"
+        },
+        {
+          "file": "09_Percentage/Type_02_Percentage_Increase_Decrease_Consumption.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_02_Percentage_Increase_Decrease_Consumption.html"
+        },
+        {
+          "file": "09_Percentage/Type_03_Successive_Change.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_03_Successive_Change.html"
+        },
+        {
+          "file": "09_Percentage/Type_04_Income_Expenditure_Savings.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_04_Income_Expenditure_Savings.html"
+        },
+        {
+          "file": "09_Percentage/Type_05_Examination_Marks_Venn_Diagram.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_05_Examination_Marks_Venn_Diagram.html"
+        },
+        {
+          "file": "09_Percentage/Type_06_Election_Votes_Population_Growth.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_06_Election_Votes_Population_Growth.html"
+        },
+        {
+          "file": "09_Percentage/Type_07_Fresh_Dry_Fruit_Mixture_Commission.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/09_Percentage/Type_07_Fresh_Dry_Fruit_Mixture_Commission.html"
+        }
+      ]
+    },
+    {
+      "id": "10_Ratio_and_Proportion",
+      "name": "Ratio and Proportion",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "10_Ratio_and_Proportion/Type_01_Combining_Ratios_Simplification.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_01_Combining_Ratios_Simplification.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "10_Ratio_and_Proportion/Type_02_Mean_Third_Fourth_Proportion.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_02_Mean_Third_Fourth_Proportion.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "10_Ratio_and_Proportion/Type_03_Sum_Difference_Product_of_Numbers.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_03_Sum_Difference_Product_of_Numbers.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "10_Ratio_and_Proportion/Type_04_Income_Expenditure_Savings_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_04_Income_Expenditure_Savings_Ratio.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "10_Ratio_and_Proportion/Type_05_Coins_Denominations.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_05_Coins_Denominations.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "10_Ratio_and_Proportion/Type_06_Addition_Subtraction_in_Ratio_Cross_Method.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_06_Addition_Subtraction_in_Ratio_Cross_Method.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "10_Ratio_and_Proportion/Type_07_Distribution_Heads_Legs_Miscellaneous.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_07_Distribution_Heads_Legs_Miscellaneous.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "10_Ratio_and_Proportion/Type_01_Combining_Ratios_Simplification.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_01_Combining_Ratios_Simplification.html"
+        },
+        {
+          "file": "10_Ratio_and_Proportion/Type_02_Mean_Third_Fourth_Proportion.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_02_Mean_Third_Fourth_Proportion.html"
+        },
+        {
+          "file": "10_Ratio_and_Proportion/Type_03_Sum_Difference_Product_of_Numbers.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_03_Sum_Difference_Product_of_Numbers.html"
+        },
+        {
+          "file": "10_Ratio_and_Proportion/Type_04_Income_Expenditure_Savings_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_04_Income_Expenditure_Savings_Ratio.html"
+        },
+        {
+          "file": "10_Ratio_and_Proportion/Type_05_Coins_Denominations.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_05_Coins_Denominations.html"
+        },
+        {
+          "file": "10_Ratio_and_Proportion/Type_06_Addition_Subtraction_in_Ratio_Cross_Method.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_06_Addition_Subtraction_in_Ratio_Cross_Method.html"
+        },
+        {
+          "file": "10_Ratio_and_Proportion/Type_07_Distribution_Heads_Legs_Miscellaneous.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/10_Ratio_and_Proportion/Type_07_Distribution_Heads_Legs_Miscellaneous.html"
+        }
+      ]
+    },
+    {
+      "id": "11_Average",
+      "name": "Average",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "11_Average/Type_01_Basic_Average_Sum_of_Numbers.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_01_Basic_Average_Sum_of_Numbers.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "11_Average/Type_02_Consecutive_Numbers_Multiples_Primes.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_02_Consecutive_Numbers_Multiples_Primes.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "11_Average/Type_03_Inclusion_or_Exclusion_of_Members.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_03_Inclusion_or_Exclusion_of_Members.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "11_Average/Type_04_Replacement_Correction_of_Wrong_Values.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_04_Replacement_Correction_of_Wrong_Values.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "11_Average/Type_05_Overlapping_Groups_First_k_Last_m.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_05_Overlapping_Groups_First_k_Last_m.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "11_Average/Type_06_Weighted_Average_Word_Problems.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_06_Weighted_Average_Word_Problems.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "11_Average/Type_01_Basic_Average_Sum_of_Numbers.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_01_Basic_Average_Sum_of_Numbers.html"
+        },
+        {
+          "file": "11_Average/Type_02_Consecutive_Numbers_Multiples_Primes.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_02_Consecutive_Numbers_Multiples_Primes.html"
+        },
+        {
+          "file": "11_Average/Type_03_Inclusion_or_Exclusion_of_Members.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_03_Inclusion_or_Exclusion_of_Members.html"
+        },
+        {
+          "file": "11_Average/Type_04_Replacement_Correction_of_Wrong_Values.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_04_Replacement_Correction_of_Wrong_Values.html"
+        },
+        {
+          "file": "11_Average/Type_05_Overlapping_Groups_First_k_Last_m.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_05_Overlapping_Groups_First_k_Last_m.html"
+        },
+        {
+          "file": "11_Average/Type_06_Weighted_Average_Word_Problems.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/11_Average/Type_06_Weighted_Average_Word_Problems.html"
+        }
+      ]
+    },
+    {
+      "id": "12_Mixture_and_Alligation",
+      "name": "Mixture and Alligation",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "12_Mixture_and_Alligation/Type_01_Basic_Alligation_Rule.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_01_Basic_Alligation_Rule.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "12_Mixture_and_Alligation/Type_02_Mixing_Two_Vessels_Ratios.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_02_Mixing_Two_Vessels_Ratios.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "12_Mixture_and_Alligation/Type_03_Adding_Milk_or_Water_to_Change_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_03_Adding_Milk_or_Water_to_Change_Ratio.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "12_Mixture_and_Alligation/Type_04_Repeated_Replacement_Formula.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_04_Repeated_Replacement_Formula.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "12_Mixture_and_Alligation/Type_05_Profit_on_Selling_Mixture_Miscellaneous.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_05_Profit_on_Selling_Mixture_Miscellaneous.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "12_Mixture_and_Alligation/Type_01_Basic_Alligation_Rule.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_01_Basic_Alligation_Rule.html"
+        },
+        {
+          "file": "12_Mixture_and_Alligation/Type_02_Mixing_Two_Vessels_Ratios.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_02_Mixing_Two_Vessels_Ratios.html"
+        },
+        {
+          "file": "12_Mixture_and_Alligation/Type_03_Adding_Milk_or_Water_to_Change_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_03_Adding_Milk_or_Water_to_Change_Ratio.html"
+        },
+        {
+          "file": "12_Mixture_and_Alligation/Type_04_Repeated_Replacement_Formula.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_04_Repeated_Replacement_Formula.html"
+        },
+        {
+          "file": "12_Mixture_and_Alligation/Type_05_Profit_on_Selling_Mixture_Miscellaneous.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/12_Mixture_and_Alligation/Type_05_Profit_on_Selling_Mixture_Miscellaneous.html"
+        }
+      ]
+    },
+    {
+      "id": "13_Partnership",
+      "name": "Partnership",
+      "kind": "arithmetic",
+      "items": [
+        {
+          "section": "Arithmetic",
+          "file": "13_Partnership/Type_01_Equal_Time_Period_Investment_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_01_Equal_Time_Period_Investment_Ratio.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "13_Partnership/Type_02_Different_Time_Periods_P_T_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_02_Different_Time_Periods_P_T_Ratio.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "13_Partnership/Type_03_Mid_Year_Addition_Withdrawal_Rejoin.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_03_Mid_Year_Addition_Withdrawal_Rejoin.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "13_Partnership/Type_04_Working_Partner_Allowance_Charity.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_04_Working_Partner_Allowance_Charity.html"
+        },
+        {
+          "section": "Arithmetic",
+          "file": "13_Partnership/Type_05_Finding_Missing_Capital_Time_or_Profit.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_05_Finding_Missing_Capital_Time_or_Profit.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "13_Partnership/Type_01_Equal_Time_Period_Investment_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_01_Equal_Time_Period_Investment_Ratio.html"
+        },
+        {
+          "file": "13_Partnership/Type_02_Different_Time_Periods_P_T_Ratio.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_02_Different_Time_Periods_P_T_Ratio.html"
+        },
+        {
+          "file": "13_Partnership/Type_03_Mid_Year_Addition_Withdrawal_Rejoin.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_03_Mid_Year_Addition_Withdrawal_Rejoin.html"
+        },
+        {
+          "file": "13_Partnership/Type_04_Working_Partner_Allowance_Charity.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_04_Working_Partner_Allowance_Charity.html"
+        },
+        {
+          "file": "13_Partnership/Type_05_Finding_Missing_Capital_Time_or_Profit.html",
+          "path": "Varg2_Arithmetic_13_Topics_TypeWise_CBT_Mock_Tests/13_Partnership/Type_05_Finding_Missing_Capital_Time_or_Profit.html"
+        }
+      ]
+    }
+  ]
+}
