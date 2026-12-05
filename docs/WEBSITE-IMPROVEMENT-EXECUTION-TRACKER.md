@@ -296,3 +296,12 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Validation: all inline JavaScript scripts in the updated `index.html` parse; source counts verified as 61 unique Geometry PYQ and 99 unique Mensuration PYQ.
 - Commits: app `3aeceb2445edf27eea214892ca87b458a9c1d27c`; integration note `96b7df3c8c3861619e0e5a723bccd57b4fce13e2`.
 - No Supabase, Main, Cloudflare Worker, or Live changes. Browser QA and owner approval remain pending.
+
+
+## 2026-12-05 — Final Maths Dashboard plan checkpoint
+- Owner's final Maths Dashboard plan is tracked in `docs/FINAL-MATHS-DASHBOARD-PLAN-STATUS-2026-12-05.md`.
+- Verified 6 Advance subjects, 13 Arithmetic topics, 150 unique HTML paths; all 150 exist in Preview branch tree.
+- NCERT mapping correction: Algebra now combines existing Polynomials + Linear Equations (133) and Quadratic Equations (31) = 164 unique questions. Number System 101, Coordinate Geometry 56 (separate), Trigonometry 78 remain mapped. Geometry syllabus NCERT (180) and Mensuration NCERT (225) are not available in verified source data.
+- All inline JavaScript in `index.html` parses successfully. No actual desktop/mobile browser QA was available; do not claim runtime QA complete.
+- Remaining work is four phases: verified missing bank acquisition + remaining PYQ mapping; desktop/mobile browser QA; read-only Supabase audit and safe P&L record identification; owner approval then Main merge/Live deployment.
+- No Supabase write, Main merge, Worker deploy, Live change, student data mutation, or P&L deletion.
