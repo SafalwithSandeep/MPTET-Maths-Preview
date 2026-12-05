@@ -285,3 +285,12 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Full repository audit and details: `docs/PRE-EXISTING-QUESTION-INTEGRATION-2026-12-05.md`.
 - Current requested NCERT additions (Geometry 236, Mensuration 225) are not present as verified arrays in the repo. Keep unavailable rather than fabricate.
 - Inline script syntax check passed. Browser QA still pending. No Supabase/Main/Live changes.
+
+
+## 2026-12-05 — Final Maths Dashboard plan checkpoint
+- Owner's final Maths Dashboard plan is tracked in `docs/FINAL-MATHS-DASHBOARD-PLAN-STATUS-2026-12-05.md`.
+- Verified 6 Advance subjects, 13 Arithmetic topics, 150 unique HTML paths; all 150 exist in Preview branch tree.
+- NCERT mapping correction: Algebra now combines existing Polynomials + Linear Equations (133) and Quadratic Equations (31) = 164 unique questions. Number System 101, Coordinate Geometry 56 (separate), Trigonometry 78 remain mapped. Geometry syllabus NCERT (180) and Mensuration NCERT (225) are not available in verified source data.
+- All inline JavaScript in `index.html` parses successfully. No actual desktop/mobile browser QA was available; do not claim runtime QA complete.
+- Remaining work is four phases: verified missing bank acquisition + remaining PYQ mapping; desktop/mobile browser QA; read-only Supabase audit and safe P&L record identification; owner approval then Main merge/Live deployment.
+- No Supabase write, Main merge, Worker deploy, Live change, student data mutation, or P&L deletion.
