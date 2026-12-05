@@ -312,3 +312,10 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - PYQ HTML preview aligned (commits `b338051deba146eeff0c15febf5b1ff726c3ad67`, `d6c32b27f19c6141dec99a8a76993dc0e9712601`): four requested categories plus retained Original PYQ Exam Papers destination.
 - Root `index.html` PYQ dashboard changed only to a responsive card grid (commit `4264f2bd13a258a43a9d4e592db43bcd1675330a`); data and handlers preserved.
 - Verification so far is source/static inspection only. Browser/device QA and button interactions remain pending. No Supabase, question data, auth, test engine, MEMO, Cloudflare or live deployment changes.
+
+
+### Mobile responsive source checks — 2026-12-05
+- MAINS preview: 700px header adaptation, 480px one-column cards; button minimum height raised to 44px (commit `fea80b903b5f7a2fe43083573dc8358ba4052dcd`).
+- PYQ preview: 700px one-column card/paper/topic lists, 44px search/action/back targets (commit `e2522146606fe863ad66b64096d51413fe50eade`).
+- Source audit verified the app's responsive PYQ grid and existing PYQ/MAINS route handlers. Static checks passed; actual browser viewport screenshots and physical touch/click tests are not complete. MAINS preview Unit cards are static, not connected to app routes.
+- MEMO untouched; no deploy or backend/data changes.
