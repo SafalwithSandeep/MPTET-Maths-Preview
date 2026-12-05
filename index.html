@@ -175,15 +175,15 @@ function preArithmetic(){
 function preCatalogGroup(){return preCatalogList(X.kind).find(g=>g.id===X.id)}
 const PRETITLE_CACHE={};
 function preCatalogTopic(){
- const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला। <button onclick="go(\\'preDashboard\\')">वापस</button></div>';
+ const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला। <button onclick="go(\'preDashboard\')">वापस</button></div>';
  const files=g.files||[];
  const rows=files.map((f,i)=>'<div class="pre-type-row"><div class="pre-type-name" id="pretype-title-'+i+'" data-path="'+E(f.path)+'">'+E(preFileTitle(f.file))+'</div><button class="p" data-path="'+E(f.path)+'" onclick="openPreHtml(this.dataset.path)">Original CBT खोलें</button></div>').join('');
  Promise.resolve().then(()=>preLoadTypeTitles(files));
  return '<h1>'+E(g.name)+'</h1><div class="mu">'+(X.kind==='arithmetic'?'Arithmetic Maths':'Advance Maths')+' · '+files.length+' Original CBT Types</div>'+
  '<div class="cd" style="--c:#2563eb"><b>🧩 Type-wise Questions</b><div class="mu">PDF में दिए गए format के अनुसार सभी Type के पूरे नाम एक ही सूची में हैं। हर Type के सामने उसका Original CBT Test खोलने का button है।</div><div class="pre-type-list">'+rows+'</div></div>'+
- '<div class="cd" style="--c:#0d9488"><b>📘 NCERT Based Questions</b><div class="mu">उपलब्ध verified NCERT उप-विषय एक ही सूची में दिखेंगे; हर उप-विषय के लिए अलग Practice और Test रहेगा।</div><button class="w" onclick="go(\\'preResource\\',{kind:\\''+X.kind+'\\',id:\\''+g.id+'\\',resource:\\'ncert\\'})">NCERT Questions देखें</button></div>'+
- '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">उपलब्ध verified topic-wise PYQ प्रश्न।</div><button class="w" onclick="go(\\'preResource\\',{kind:\\''+X.kind+'\\',id:\\''+g.id+'\\',resource:\\'pyq\\'})">PYQ Questions देखें</button></div>'+
- '<button class="w" onclick="go(\\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\\')">← वापस</button>';
+ '<div class="cd" style="--c:#0d9488"><b>📘 NCERT Based Questions</b><div class="mu">उपलब्ध verified NCERT उप-विषय एक ही सूची में दिखेंगे; हर उप-विषय के लिए अलग Practice और Test रहेगा।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'ncert\'})">NCERT Questions देखें</button></div>'+
+ '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">उपलब्ध verified topic-wise PYQ प्रश्न।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'pyq\'})">PYQ Questions देखें</button></div>'+
+ '<button class="w" onclick="go(\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\')">← वापस</button>';
 }
 function preLoadTypeTitles(files){
  files.forEach((f,i)=>{
