@@ -253,3 +253,16 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - **Static checks passed:** one inline app script parses; all inspected dashboard and bottom-navigation routes are registered; all four Home cards and their switch targets are present; exact five-item bottom navigation is preserved; mobile breakpoint and shared theme variables are present.
 - **Browser QA remains blocked/not performed:** the preview Worker URL listed in README could not be opened with the available browser viewer. The Worker URL is not evidence that the current GitHub preview branch is deployed. No Android/desktop visual check, click-through, console check, Supabase live-content check or deployment was performed.
 - Next: create/obtain an isolated preview build for this branch through the approved owner release workflow, then run mobile (360/393/430 px) and desktop click-through tests. Do not deploy to the shared Worker or merge to main without explicit approval; resolve the documented Wrangler/Worker-name mismatch first.
+
+
+## PRE NCERT bank mapping audit — 2026-12-05
+
+- Read-only re-inspection of current Preview sources: `ncert.json`, `varg2-pre-catalog.json`, and `index.html`.
+- Current `ncert.json` contains 606 records across seven groups: Real Numbers 101; Polynomials + Linear Equations 133; Coordinate Geometry 56; Trigonometry 78; Quadratic Equations 31; AP/GP/HP 140; Probability 67.
+- Current Geometry NCERT mapping is only Coordinate Geometry (56). Keep its label explicit; it is not the full Geometry bank.
+- Current Mensuration 2D/3D have no dedicated NCERT arrays; all Arithmetic topics currently have no separate verified NCERT set.
+- Owner-provided new groups are recorded in `docs/PRE-NCERT-BANK-MAPPING-AUDIT-2026-12-05.md`: Mensuration six groups (225 owner-stated questions) and Geometry five additional groups plus Coordinate Geometry (236 owner-stated total). Those counts have not been verified against actual records.
+- The recursive repository tree contains no separate NCERT data files for these requested groups; the `MOCK-TESTS/Topic-Wise` NCERT folders are placeholders.
+- Do not wire new Practice/Test buttons to empty arrays or map mixed banks to specific topics. Next: locate/receive actual question-bank data, verify per-group record counts and answer/solution fields, then add exact mappings and test the existing Practice/Test handlers.
+- Audit commit: `b7310c5998645acccfb019f0889a88610fc21715`.
+- No app code, question JSON, Supabase, Cloudflare, student data or deployment was changed.
