@@ -1,0 +1,68 @@
+# Existing UI Source Map — 2026-12-05
+
+> Read before editing any dashboard. This is a source inspection map, not a browser/device QA report.
+> Repository: `SafalwithSandeep/MPTET-Maths-Preview`
+> Branch inspected: `preview/four-section-hamburger-menu`
+
+## Source files inspected
+
+| File | Current role | Observed blob SHA |
+|---|---|---|
+| `index.html` | Existing single-page app, shared CSS, routes, dashboard rendering and test engine | `244291d7216dd3fa7adff676bdfa27c71acdd47b` |
+| `memo-v3.html` | Full standalone MEMO visual page embedded by the app | `48578ba392b244bfc277334ff37043f25dca7471` |
+| `previews/varg2-pre-professional-ui-preview.html` | PRE design reference | `219583a5d65271437f43c78955db170acae1cb98` |
+| `previews/pre-mains-dashboard-preview.html` | PRE/MAINS static dashboard reference | `37bc55c21139f0fdfd1cc1cae0b9fd08568f8847` |
+| `previews/pyq-dashboard-preview.html` | PYQ static dashboard reference | `09448c171745c7326b20cb973350f83419db941e` |
+| `previews/four-section-hamburger-menu-preview.html` | Separate interactive menu prototype; not wired into app routes | `6760d5756b60e61323a08e50e5ab56ed6e37fe86` |
+
+## Existing application shell — `index.html`
+
+- The app is a single-page HTML/CSS/JS application, not a newly scaffolded multi-page app.
+- Header is rendered in `#top`: logo, “MPTET Maths”, Varg selector, Hindi/English toggle and dark/light theme toggle.
+- A four-destination dashboard strip is rendered in `#dashnav`: VARG 2 PRE, VARG 2 MAINS, MEMO, PYQ.
+- The existing five-item fixed bottom navigation is rendered in `#nv`: Home, Test, PYQ EXAM TEST, Revision, Profile. Keep these working destinations intact.
+- Main content is rendered inside `#m` using route functions in `VW`.
+- Current app shell includes safe-area padding and a 720px maximum content width.
+
+### Existing design tokens and reusable patterns
+
+Source-level values in `index.html`:
+- CSS variables: `--bg #0F1117`, `--cd #161A23`, `--tx #fff`, `--mu #9CA3AF`, `--pr #4F46E5`, `--ok #22C55E`, `--bad #EF4444`, `--wn #F59E0B`, `--bd #262c3a`.
+- Light theme overrides exist under `:root[data-theme="light"]`.
+- Body font stack: `system-ui, "Noto Sans Devanagari", sans-serif`, 16px / 1.55.
+- Main content container: max-width 720px; shared card class `.cd` uses 14px radius and 14px padding.
+- Shared buttons/selects/inputs have 44px minimum height and 12px radius.
+- Shared button variants: `.p` primary, `.g` success/green; muted text `.mu`; two-column grid `.g2`; flex row `.row`.
+- Existing later CSS overrides apply gradients to header/cards/buttons. Do not assume the initial variable declarations alone describe the final computed appearance; inspect the complete cascade before changing styles.
+- Mobile-specific rules exist for dashboard tabs and home cards at widths up to 380px. Actual device QA has not been run.
+
+## Existing dashboard routes and behavior
+
+| Dashboard | Existing route/function | What source currently renders | Important boundary |
+|---|---|---|---|
+| Home | `home`, `homeBase`, `homeDashboardCards` | Four dashboard cards, greeting/quote, progress, weekly leaderboard, test history and existing home content | Preserve greeting, quote, leaderboard and other working Home behavior. |
+| Varg 2 PRE | `preDashboard`, `preAdvance`, `preArithmetic`, `preCatalogTopic`, `preResource`, `preLegacy`, `preSection` | Advance Maths (6 subjects), Arithmetic Maths (13 topics), catalog/CBT links, available NCERT/PYQ resources, and legacy 12 sections | Keep existing catalog IDs, data and original CBT files. Do not invent missing question banks. |
+| Varg 2 MAINS | `mainsDashboard`, `mainsUnit`, shared `ty` | 20 Units grouped as Mathematics 1–10, Physics 11–15, Chemistry 16–20. Mathematics units list existing Types; `ty` renders separate Practice and Test actions for MAINS when question records exist. | Physics/Chemistry currently show syllabus topics and explicitly say verified question bank is not available. Do not imply tests exist there. Preserve Type IDs and questions. |
+| PYQ | `pyqDashboard`, `pyqall`, `pyqtests`, `pyqex` | Topic-wise PYQ, FLT Teaching, FLT No Teaching, LIVE TEST and Original PYQ Exam Papers | FLT categories depend on uploaded HTML test metadata; LIVE TEST depends on active published tests. Empty states are intentional. |
+| MEMO | `switchDashboard('memo')`, `memoPop`, `memoHome`, `memo-v3.html` | Existing app opens `memo-v3.html` in an iframe/modal; Home also includes MEMO progress/iframe content. | Preserve the complete existing page and its content. Do not replace with a short list or rebuild it from the static menu prototype. |
+
+## Shared test behavior that dashboard UI must reuse
+
+- Existing routes and handlers include `startPL`, `startTest`, `startP`, `startT`, `startLive`, result and analysis routes.
+- Test mode checks Google login, supports timer/question navigation, saves resumable progress locally and submits through the existing result flow.
+- PRE NCERT/PYQ resources call the existing Practice/Test engine when verified questions are present.
+- MAINS Type cards use the existing Type IDs and shared Practice/Test handlers.
+- Do not create a second test engine or duplicate question data for a visual change.
+
+## Current preview-vs-app distinction
+
+- The four-section hamburger HTML is a standalone prototype; it is **not** the same as the app's current four-button `#dashnav` strip and is not connected to app routes.
+- PRE/MAINS and PYQ preview files are design references. Their presence does not prove every card is wired to real app data.
+- The existing app already has PRE, MAINS, PYQ and MEMO route code on this inspected branch. The work ahead is to review/correct those existing screens and their visual consistency, not to recreate them.
+- The `memo-v3.html` file contains comments marking it as a preview/copy-reference page. Its current use from the app is via iframe; do not copy its CSS wholesale into the main stylesheet without a scoped review.
+
+## Audit result and next action
+
+**Source audit: DONE.** This map is based on GitHub file inspection only. No app source was edited during this audit. No rendered browser, Android phone or laptop QA is claimed.
+
+**Next: establish the exact reference UI comparison** by comparing the current app screens with the existing PRE/MAINS/PYQ/MEMO reference HTML files and identifying only specific mismatches. Then fix one screen at a time, save/update its named preview HTML, inspect the diff, run static checks and commit to the same preview branch.
