@@ -152,3 +152,8 @@ This is the active workstream. It is deliberately separate from backend/security
 - Static responsive CSS/source checks completed for MAINS and PYQ. MAINS button targets raised to 44px (commit `fea80b903b5f7a2fe43083573dc8358ba4052dcd`); PYQ action/back targets raised to 44px and mobile lists stack at 700px (commit `e2522146606fe863ad66b64096d51413fe50eade`).
 - Existing app MAINS Practice/Test and PYQ category/test routes were found in source and retained. No actual browser screenshots or device tap tests were possible in this pass. Next: test 320/360/390px and desktop in a real browser; verify all buttons and empty/data states.
 - MAINS preview is a static reference, not a fully wired route. MEMO excluded and unchanged.
+
+
+## 2026-12-05 — PRE Type cards / source-title mapping
+
+Owner direction: show every Type card for the selected Varg 2 PRE Advance Maths topic together in one responsive grid (no separate screens or pagination). The existing 150-file catalog remains grouped as 74 Advance Maths HTML files across six subjects and 76 Arithmetic Maths files across 13 topics. Type/Class display labels are read from each original HTML file's `<title>`; source filenames are fallback only. Original HTML launch, NCERT/PYQ navigation, and existing source data are preserved. Static JavaScript syntax check passed; rendered mobile/desktop QA remains pending. MEMO, MAINS, PYQ, Supabase, authentication, test engine and production deployment were not changed.
