@@ -72,3 +72,11 @@ Source-level values in `index.html`:
 - Updated `previews/varg2-pre-professional-ui-preview.html` (commit `1920c51185e112d83f5e0c22a90f847a2b045391`) to use the app's existing palette, typography, compact cards/buttons, dashboard-tab treatment and exact five bottom-nav labels.
 - Static source checks passed for balanced CSS braces and matching section/script tags. No rendered browser/device test was performed.
 - This is still a standalone preview; its Practice/Test placeholders and section navigation are not connected to the live app's route handlers. Do not claim otherwise.
+
+
+## MAINS/PYQ UI review — 2026-12-05
+- Actual MAINS route: `mainsDashboard()` groups the 20 units into Mathematics 1–10, Physics 11–15 and Chemistry 16–20. `mainsUnit()` uses the existing Mathematics Type IDs. `switchDashboard('mains')` sets `P.varg=3`; under this mode `ty(t,'pr')` renders both Practice and Test buttons through existing `startP` and `startT` handlers. Physics/Chemistry question banks remain unverified; do not imply their tests are available.
+- Actual PYQ route: `pyqDashboard()` sources Teaching and Non-Teaching FLTs from existing `HTMLT` categories and Live Test from `LV`. Original PYQ Exam Papers remains a separate existing destination.
+- UI-only integration: `index.html` now wraps the five existing PYQ destinations in `.pyq-dashboard-grid` (2 columns, collapsing to 1 column at 520px). All data filters, test cards, routes and click handlers were preserved. Commit `4264f2bd13a258a43a9d4e592db43bcd1675330a`.
+- Preview files updated: MAINS `6b2c8b5c2947330b4a5712b049a9e92f429733ef`; PYQ `b338051deba146eeff0c15febf5b1ff726c3ad67` and `d6c32b27f19c6141dec99a8a76993dc0e9712601`.
+- Owner explicitly excluded MEMO from current work; no MEMO source/data/style touched. No browser/device QA or live deployment is claimed.
