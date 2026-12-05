@@ -314,3 +314,12 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Deployment is blocked pending Cloudflare account authorization. A read-only Worker listing request required approval/login and was declined; no retry or deployment was attempted.
 - No Supabase writes, Main merge, shared Worker change, Live deployment or student data mutation.
 - Next: enable the intended Cloudflare account connection, deploy the isolated Preview Worker, then complete actual laptop/mobile QA.
+
+
+### 2026-12-05 — Persistent VARG 2 PRE UI session log added
+- Owner requested continuous GitHub documentation of the PRE UI update and conversation decisions so changing chats/AI assistants does not require repeating instructions.
+- Created the focused session log: `docs/VARG2-PRE-UI-UPDATE-SESSION-LOG.md`. It records the exact repo/branch, current PRE audit findings, 150-file catalog inventory, owner constraints, missing reference PDFs, status and next actions.
+- `AI-HANDOFF.md` now links to the focused log and requires future sessions to update all three documents at each meaningful checkpoint.
+- Future work must preserve the audit-first sequence; no code change until the PDF references and source mapping are verified and the owner approves the proposed implementation.
+- Documentation commits: session log `2ab83ce490d8620e2591d0ade12dc7c8bf958dff`; AI handoff `cd8e96bd6b43e90b22a26fdec6030a1de1bc7c53`.
+- This is documentation only. No app source, question data, Supabase, main merge, Cloudflare Worker or live deployment changed.
