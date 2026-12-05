@@ -348,3 +348,11 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Both reference PDFs have now been reopened from current conversation: `test open karne ka sahi tareekha.pdf` (3 pages) and `ye look aana chahiye.pdf` (pages 5–11). Use these as owner references; existing `index.html` components/styles remain the implementation source of truth.
 - Existing `index.html` design tokens inspected read-only: dark `#0F1117`, card `#161A23`, text `#fff`, muted `#9CA3AF`, primary `#4F46E5`, success `#22C55E`, danger `#EF4444`, warning `#F59E0B`, border `#262c3a`, plus existing light-mode overrides. Reuse the existing CSS variables and `.cd`, `.mu`, `.g2`, `.p`, `.w` conventions. Standard site font is system / Noto Sans Devanagari; buttons are inherited font with 12px radius and 44px minimum height.
 - Next: verify the exact PDF test-opening interaction, source Type names and original HTML routes, then implement minimal PRE-only changes using the existing design system. No app code changed at this checkpoint; protected dashboards/data/Supabase/main/Worker/Live remain untouched.
+
+
+## 2026-12-05 — VARG 2 PRE audit checkpoint
+- Read-only catalog verification: 6 Advance subject entries (74 source HTML paths total) and 13 Arithmetic topics (76 paths), 150 total. Coordinate Geometry currently has zero original CBT paths. Preserve the folder-map PDF's separate legacy PRE section requirement.
+- Current Type-wise UI action is Original CBT only; Type titles are filename-derived. Existing question-bank Practice/Test functions and timed test engine already exist; reuse them rather than building a second engine.
+- Arithmetic NCERT/PYQ mappings are not verified/available in current preResourceData; Advance mappings are partial. Keep unavailable states explicit. Verify embedded titles and original CBT interaction before wiring new actions.
+- PDFs reopened. The folder map is legible enough to confirm dashboard/topic organization; scanned test-opening steps remain partly unclear and require visual/source verification.
+- No app source, question data, Supabase, other dashboards, main, Worker or Live changes. No browser/device QA claimed. Next: source-level audit of original CBT HTML titles and behavior, then minimal PRE-only implementation in existing UI.
