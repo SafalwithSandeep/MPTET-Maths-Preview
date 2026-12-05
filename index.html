@@ -87,7 +87,7 @@ let U=null,PROFILE=null,HTMLT=[],HTML_FRAME=null,HTML_ACTIVE=null,PYQ_INDEX=null
 const sv=()=>{try{localStorage.setItem('mp5',JSON.stringify(P))}catch(e){}};
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 var MEMOQ={};function memoPop(){if(document.getElementById('memopop'))return;const d=document.createElement('div');d.id='memopop';d.style.cssText='position:fixed;inset:0;background:#000c;z-index:50;overflow:auto;padding:12px';d.innerHTML='<div style="max-width:840px;margin:auto;background:#0f1117;border-radius:14px;padding:10px"><div style="text-align:right"><button onclick="document.getElementById(&quot;memopop&quot;).remove()" style="font-size:18px;padding:4px 12px">✕</button></div><iframe src="memo-v3.html" title="MƎMO" style="width:100%;height:820px;border:0;border-radius:14px;background:transparent"></iframe></div>';document.body.appendChild(d)}
-let SY,BY={},QI={},TY={},S=null,tk=null,V='home',X={},weeklyHomeShown=false,weeklyGateBypass=false;
+let SY,BY={},QI={},TY={},S=null,tk=null,V='home',X={};
 const hi=()=>P.lang=='hi',nm=o=>(hi()?o.name_hi:o.name_en)||o.name_hi||o.name_en||o.label,
 qt=q=>(hi()&&q.h)?q.h:(q.q||q.h),ot=(q,k)=>k<0?'':((hi()&&q.o[k][1])?q.o[k][1]:(q.o[k][0]||q.o[k][1])),
 fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),
@@ -106,12 +106,12 @@ function switchDashboard(key){
  if(key==='memo'){P.varg=4;sv();go('home');memoPop();return}
  if(key==='pyq'){go('pyqDashboard');return}
 }
-function go(v,x){if(v==='home'&&V!=='home')weeklyHomeShown=false;V=v;X=x||{};try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}render()}
+function go(v,x){V=v;X=x||{};try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}render()}
 function render(){if(V==='tt'&&!U){clearInterval(tk);V='login';S=null}document.documentElement.dataset.theme=P.theme;if(S&&S.m==='ts')saveTestProgress();try{sessionStorage.setItem('mp5_route',JSON.stringify({V,X,S}))}catch(e){}if(!P.varg)P.varg=2;
 $('#top').innerHTML=`<img class="logo" src="logo.jpg" alt="logo"><b>MPTET Maths</b><select style="width:auto" onchange="P.varg=+this.value;sv();go(V);if(P.varg==4)memoPop()"><option value="2" ${P.varg!=3?'selected':''}>Varg 2 · PRE</option><option value="3" ${P.varg==3?'selected':''}>Varg 2 · MAINS</option><option value="4" ${P.varg==4?'selected':''}>MƎMO</option></select><button onclick="P.lang=hi()?'en':'hi';sv();render()">${hi()?'A':'अ'}</button><button onclick="P.theme=P.theme=='dark'?'light':'dark';sv();render()">${P.theme=='dark'?'☀':'☾'}</button>`;
 $('#dashnav').innerHTML=[['pre','VARG 2<br>PRE',P.varg==2&&!V.startsWith('pyq')],['mains','VARG 2<br>MAINS',P.varg==3&&!V.startsWith('pyq')],['memo','MƎMO',P.varg==4&&!V.startsWith('pyq')],['pyq','PYQ',V==='pyqDashboard'||V==='pyqtests'||V==='pyqall'||V==='pyqex']].map(d=>'<button type="button" class="'+(d[2]?'active ':'')+(d[0]==='pyq'?'pyq':'')+'" onclick="switchDashboard(\''+d[0]+'\')">'+d[1]+'</button>').join('');
 $('#nv').innerHTML=[['home','🏠','होम'],['te','📝','टेस्ट'],['pyqtests','📚','PYQ EXAM TEST'],['rv','🔁','रिवीज़न'],['pf','👤','प्रोफ़ाइल']].map(t=>`<a class="${V==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</a>`).join('');
-document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();if(V!=='tt'&&V!=='rs'&&V!=='ta'){const rp=readTestProgress();if(rp&&rp.state&&rp.state.m==='ts')$('#m').insertAdjacentHTML('afterbegin','<div class="cd" style="--c:#10b981"><b>⏸ आपका एक टेस्ट अधूरा है</b><div class="mu">'+E(rp.state.ti||'टेस्ट')+' · प्रश्न '+(Number(rp.state.i||0)+1)+'/'+rp.state.L.length+'</div><button class="g w" onclick="resumeSavedTest()">Resume Test जारी रखें</button><button class="w" onclick="if(confirm(\'अधूरा टेस्ट हटाकर नया शुरू करें?\')){clearTestProgress();render()}">पुरानी प्रोग्रेस हटाएँ</button></div>')}scrollTo(0,0);mth();if(V=='lb')loadLeaderboard();if(V==='home'){loadWeeklyHomeBoard();if(!weeklyHomeShown){weeklyHomeShown=true;showWeeklyPopup(null,false)}}}
+document.body.classList.toggle('pl',V=='pl'||V=='tt'||V=='wl');$('#m').innerHTML=VW[V]();if(V!=='tt'&&V!=='rs'&&V!=='ta'){const rp=readTestProgress();if(rp&&rp.state&&rp.state.m==='ts')$('#m').insertAdjacentHTML('afterbegin','<div class="cd" style="--c:#10b981"><b>⏸ आपका एक टेस्ट अधूरा है</b><div class="mu">'+E(rp.state.ti||'टेस्ट')+' · प्रश्न '+(Number(rp.state.i||0)+1)+'/'+rp.state.L.length+'</div><button class="g w" onclick="resumeSavedTest()">Resume Test जारी रखें</button><button class="w" onclick="if(confirm(\'अधूरा टेस्ट हटाकर नया शुरू करें?\')){clearTestProgress();render()}">पुरानी प्रोग्रेस हटाएँ</button></div>')}scrollTo(0,0);mth();if(V=='lb')loadLeaderboard();if(V==='home'){loadWeeklyHomeBoard()}}
 const imgs2=(q,full)=>((full?[q.img]:[q.imgTest||q.img]).filter(Boolean)).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 const imgs=q=>((S&&S.m=='ts'&&q.imgTest)?[q.imgTest]:(q.imgs||(q.img?[q.img]:[]))).map(u=>`<img loading="lazy" decoding="async" src="${u}" onclick="zm(this.src)" style="max-width:100%;border-radius:10px;margin:6px 0;cursor:zoom-in">`).join('');
 function zm(src){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#000e;z-index:99;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px';d.innerHTML='<img src="'+src+'" style="max-width:100%;background:#fff;border-radius:8px"><span style="position:fixed;top:10px;right:14px;color:#fff;font-size:28px">✕</span>';d.onclick=()=>d.remove();document.body.appendChild(d)}
@@ -180,7 +180,7 @@ function preCatalogTopic(){
  '<button class="w" onclick="go(\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\')">← वापस</button>';
 }
 function preFileTitle(file){return String(file||'').replace(/\.html$/i,'').replace(/_/g,' ').replace(/\s+/g,' ').trim()}
-function openPreHtml(path){window.open(path,'_blank','noopener')}
+function openPreHtml(path){const url=new URL(path,location.href);const tab=window.open(url.href,'_blank');if(tab){try{tab.opener=null}catch(e){}}else alert('Original CBT page नहीं खुल पाया। Browser में Pop-ups की अनुमति दें और फिर प्रयास करें।')}
 function preResourceData(g,resource){
  if(!g||X.kind==='arithmetic')return {qs:[],label:'इस Arithmetic topic के लिए अलग verified '+(resource==='ncert'?'NCERT':'PYQ')+' question set अभी उपलब्ध नहीं है।'};
  const ncert={'number-system':'varg2-s01','algebra':'varg2-s02','geometry':'varg2-s03','trigonometry':'varg2-s04'};
@@ -280,7 +280,6 @@ function pyqFileSortKey(f){const m=String(f.filename||f.path||'').match(/_(\d{1,
 function resumeBridgeScript(key){return '<script>(function(){var K='+JSON.stringify(key)+';function save(){try{if(done)return;parent.postMessage({type:"memo-resume-save",key:K,state:{st:st,cur:cur,left:left}},"*")}catch(e){}}var R=render;render=function(){R.apply(this,arguments);save()};var G=go;go=function(){G.apply(this,arguments);save()};var T=tick;tick=function(){T.apply(this,arguments);save()};var U=submit;submit=function(){try{parent.postMessage({type:"memo-resume-clear",key:K},"*")}catch(e){}return U.apply(this,arguments)};window.addEventListener("beforeunload",save);window.addEventListener("message",function(e){if(e.source!==parent||!e.data||e.data.type!=="memo-resume-data"||e.data.key!==K||!e.data.state)return;if(confirm("आपका पिछला टेस्ट अधूरा है। वहीं से Resume करना चाहते हैं?")){try{st=e.data.state.st;cur=e.data.state.cur;left=e.data.state.left;done=false;render()}catch(x){}}else{parent.postMessage({type:"memo-resume-clear",key:K},"*")}});parent.postMessage({type:"memo-resume-ready",key:K},"*")})();<\/script>'}
 function injectResumeBridge(html,key){const bridge=resumeBridgeScript(key);return /<\/body\s*>/i.test(html)?html.replace(/<\/body\s*>/i,bridge+'</body>'):html+bridge}
 function openIndexedHTMLTest(path,title){
- if(!weeklyGateBypass){showWeeklyPopup(()=>{weeklyGateBypass=true;openIndexedHTMLTest(path,title);weeklyGateBypass=false},true);return}
  const url=new URL('resume.html',location.href);url.searchParams.set('file',path);url.searchParams.set('title',title||'PYQ Test');
  const tab=window.open(url.href,'_blank');if(tab){try{tab.opener=null}catch(e){}}else alert('टेस्ट नई Tab में नहीं खुल पाया। Chrome में Pop-ups की अनुमति दें और फिर दोबारा प्रयास करें।')
 }
@@ -369,7 +368,6 @@ function clearTestProgress(){try{localStorage.removeItem(TEST_PROGRESS_KEY)}catc
 function runTestClock(){clearInterval(tk);tk=setInterval(()=>{if(!S||S.m!=='ts')return;S.left--;S.qt[S.i]=(S.qt[S.i]||0)+1;const e=$('#tm');if(e)e.textContent=fm(Math.max(S.left,0));saveTestProgress();if(S.left<=0)submit()},1000)}
 function resumeSavedTest(){if(!U){go('login');return alert('टेस्ट Resume करने के लिए पहले Google Login करें।')}const p=readTestProgress();if(!p)return;S=p.state;S.m='ts';runTestClock();go('tt')}
 function startTest(L,ti,tid,live){
- if(!weeklyGateBypass){showWeeklyPopup(()=>{weeklyGateBypass=true;startTest(L,ti,tid,live);weeklyGateBypass=false},true);return}
  if(!U){go('login');return alert('टेस्ट देने के लिए Google Login अनिवार्य है। पहले Google से Login करें।')}
  if(!L.length)return;
  const fresh={m:'ts',L,ty:tid,live,ti,i:0,ans:{},mk:{},vs:{},qt:{},left:L.length*60,pal:0};
