@@ -53,13 +53,13 @@ Status labels: **DONE** = evidence exists; **IN PROGRESS** = current active task
 |---|---|---|---|
 | 0 | Preserve scope and write permanent handoff | DONE | This tracker created on 2026-12-05. |
 | 1 | Audit existing app UI and source of truth | DONE | Source inspection map saved in [UI-SOURCE-MAP.md](./UI-SOURCE-MAP.md). `index.html`, `memo-v3.html`, routes, dashboard handlers and existing design tokens inspected. Browser/device QA is still pending. |
-| 2 | Establish reference UI and reusable design rules | IN PROGRESS | Existing app tokens/components documented. Next compare each current screen with the owner-approved PRE/MAINS/PYQ/MEMO HTML references and record concrete UI mismatches before edits. |
+| 2 | Establish reference UI and reusable design rules | IN PROGRESS | PRE, MAINS and PYQ preview styles have been aligned to the app palette; actual MAINS/PYQ route behavior has been inspected. Rendered device QA remains pending. |
 | 3 | Fix PRE UI | IN PROGRESS | Updated `previews/varg2-pre-professional-ui-preview.html` to match the existing app palette, typography, header/dashboard tabs and five-item bottom-nav labels. Static checks passed; rendered browser QA and route integration remain pending. |
-| 4 | Fix MAINS UI | PENDING | Preserve 20-unit/subject structure and existing Types; Practice and Test after each Type. |
-| 5 | Fix PYQ UI | PENDING | Topic-wise, FLT Teaching, FLT No Teaching, LIVE TEST; verify real data/routes. |
-| 6 | Fix MEMO UI | PENDING | Keep full `memo-v3.html` content and all existing interactions/features. |
+| 4 | Fix MAINS UI | IN PROGRESS | MAINS preview theme aligned. Actual `mainsDashboard` → `mainsUnit` preserves 20 Units and existing Types; `ty(t,'pr')` renders both existing Practice and Test buttons when `P.varg==3`. Visual/device QA pending. |
+| 5 | Fix PYQ UI | IN PROGRESS | Preview aligned and shows the four owner-requested sections plus existing Original PYQ Exam Papers destination. Actual `pyqDashboard` received responsive card-grid layout; existing data filters and handlers retained. QA pending. |
+| 6 | Fix MEMO UI | NOT REQUESTED | Owner explicitly said not to work on MEMO because its old UI is already correct. Leave `memo-v3.html`, `memo.json`, MEMO routes and styles untouched. |
 | 7 | Mobile and desktop review | PENDING | Inspect narrow Android widths (320/360/390px) and desktop; test Hindi wrapping, overflow, touch targets and button behavior. |
-| 8 | Final source integration review | PENDING | Only after owner-approved previews; narrow UI-only changes, no backend/data changes. |
+| 8 | Final source integration review | IN PROGRESS | One narrow UI-only change has been integrated into `index.html` for PYQ card layout. No question data, test engine, Supabase or backend changes. Continue review after owner feedback. |
 | 9 | Final verification and release decision | PENDING | Record exact tests and evidence. Deployment remains separate and requires explicit owner approval. |
 
 ## 5. Required file naming and organization
@@ -113,3 +113,14 @@ Never claim a change is committed, tested, responsive, connected or live unless 
 - Static source checks: CSS braces balanced; four section open/close tags matched; one script open/close matched; required app theme/nav markers present.
 - No browser screenshot/device interaction test was run. No root `index.html`, question data, Supabase, Cloudflare or live deployment was changed.
 - PRE UI remains IN PROGRESS pending rendered visual review and verified interaction/route parity.
+
+
+## 8. Owner direction and MAINS/PYQ UI checkpoint — 2026-12-05
+
+- Owner explicitly narrowed the active work to **MAINS UI and PYQ UI only**. **Do not work on MEMO**; the owner says its existing old UI is already correct. MEMO source/data/routes remain untouched.
+- Updated `previews/pre-mains-dashboard-preview.html` to the current app theme, typography, compact cards, borders, spacing and responsive layout. Commit: `6b2c8b5c2947330b4a5712b049a9e92f429733ef`.
+- Updated `previews/pyq-dashboard-preview.html` to the same app theme and four requested main sections: Topic-wise Questions, FLT Test (Teaching), FLT Test (Non-Teaching), LIVE TEST. Advance Maths and Arithmetic Maths are shown inside Topic-wise Questions. The existing Original PYQ Exam Papers destination is retained as an additional section. Commits: `b338051deba146eeff0c15febf5b1ff726c3ad67`, `d6c32b27f19c6141dec99a8a76993dc0e9712601`.
+- Source inspection confirmed the real MAINS flow already keeps the 20-unit subject structure and existing Type IDs. In MAINS mode (`P.varg==3`), `ty(t,'pr')` displays both existing Practice and Test buttons and calls existing `startP`/`startT`; no test-engine change is needed.
+- Updated root `index.html` only for a responsive two-column/one-column PYQ dashboard card layout. Existing Topic-wise, FLT Teaching, FLT No Teaching, LIVE TEST and Original PYQ Exam Papers handlers/data remain in place. Commit: `4264f2bd13a258a43a9d4e592db43bcd1675330a`.
+- Static source inspection only. No browser rendering, Android/laptop QA or button-click test has been run. No question JSON, Supabase, authentication, test engine, MEMO files, Cloudflare settings, merge or live deployment was changed.
+- Next: render and inspect MAINS/PYQ at 320/360/390px and desktop; verify the Type-level Practice/Test buttons and each PYQ section with test data. Continue to leave MEMO untouched.
