@@ -156,7 +156,7 @@ let PRECAT={advance:[],arithmetic:[]};
 fetch('varg2-pre-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(d=>{PRECAT=d;if(typeof render==='function')render()}).catch(()=>{});
 function preDashboard(){
  return '<h1>VARG 2 PRE · Dashboard</h1><div class="mu">अपना Maths अभ्यास सेक्शन चुनें। पुराने PRE sections और उनकी IDs सुरक्षित रखी गई हैं।</div>'+
- '<div class="g2"><div class="cd" style="--c:#2563eb"><b>📐 Advance Maths</b><div class="mu">Geometry, Algebra, Trigonometry, Mensuration 2D/3D और Number System · 74 Original CBT files</div><button class="p w" onclick="go(\'preAdvance\')">Advance Maths खोलें</button></div>'+
+ '<div class="g2"><div class="cd" style="--c:#2563eb"><b>📐 Advance Maths</b><div class="mu">6 Subjects · Algebra, Geometry, Mensuration, Trigonometry, Coordinate Geometry और Other Advance Maths</div><button class="p w" onclick="go(\'preAdvance\')">Advance Maths खोलें</button></div>'+
  '<div class="cd" style="--c:#0d9488"><b>➗ Arithmetic Maths</b><div class="mu">13 Topics · 76 Original CBT files</div><button class="p w" onclick="go(\'preArithmetic\')">Arithmetic Maths खोलें</button></div></div>'+
  '<div class="cd"><b>ℹ️ मौजूदा PRE सिलेबस</b><div class="mu">पहले से मौजूद 12 syllabus sections भी पुराने रूप में उपलब्ध रहेंगे।</div><button class="w" onclick="go(\'preLegacy\')">पुराने PRE Sections खोलें</button></div>';
 }
@@ -183,15 +183,15 @@ function preFileTitle(file){return String(file||'').replace(/\.html$/i,'').repla
 function openPreHtml(path){const url=new URL(path,location.href);const tab=window.open(url.href,'_blank');if(tab){try{tab.opener=null}catch(e){}}else alert('Original CBT page नहीं खुल पाया। Browser में Pop-ups की अनुमति दें और फिर प्रयास करें।')}
 function preResourceData(g,resource){
  if(!g||X.kind==='arithmetic')return {qs:[],label:'इस Arithmetic topic के लिए अलग verified '+(resource==='ncert'?'NCERT':'PYQ')+' question set अभी उपलब्ध नहीं है।'};
- const ncert={'number-system':'varg2-s01','algebra':'varg2-s02','geometry':'varg2-s03','trigonometry':'varg2-s04'};
- const pyq={'number-system':'pt-s01','algebra':'pt-s02','geometry':'pt-s03','mensuration-2d':'pt-s06','mensuration-3d':'pt-s06'};
+ const ncert={'other-advance-maths':'varg2-s01','algebra':'varg2-s02','coordinate-geometry':'varg2-s03','trigonometry':'varg2-s04'};
+ const pyq={'other-advance-maths':'pt-s01','algebra':'pt-s02','geometry':'pt-s03','mensuration':'pt-s06'};
  if(resource==='ncert'){
   const sid=ncert[g.id],qs=sid?(NCS[sid]||[]):[];
-  const label={'number-system':'Real Numbers · NCERT','algebra':'Polynomials · NCERT','geometry':'Coordinate Geometry · NCERT','trigonometry':'Trigonometry · NCERT'}[g.id]||'NCERT';
-  return {qs,label,detail:g.id==='geometry'?'उपलब्ध बैंक Coordinate Geometry का है; इसे पूरे Geometry syllabus का NCERT bank न समझें.':''};
+  const label={'other-advance-maths':'Number System · NCERT','algebra':'Polynomials · NCERT','coordinate-geometry':'Coordinate Geometry · NCERT','trigonometry':'Trigonometry · NCERT'}[g.id]||g.name+' · NCERT';
+  return {qs,label,detail:g.id==='coordinate-geometry'?'यह Coordinate Geometry का अलग NCERT bank है; इसे पूरे Geometry syllabus का प्रश्न बैंक न समझें.':''};
  }
  const tid=pyq[g.id],qs=tid?(BY[tid]||[]):[];
- return {qs,label:g.id.startsWith('mensuration')?'Mensuration 2D + 3D · Combined PYQ':g.name+' · PYQ',detail:g.id.startsWith('mensuration')?'यह संयुक्त Mensuration PYQ bank है; 2D और 3D के अलग-अलग प्रश्नों में विभाजन उपलब्ध नहीं है.':''};
+ return {qs,label:g.id==='mensuration'?'Mensuration · Combined PYQ':g.name+' · PYQ',detail:g.id==='mensuration'?'यह उपलब्ध संयुक्त Mensuration PYQ bank है; 2D और 3D के प्रश्न अलग-अलग वर्गीकृत नहीं हैं.':''};
 }
 function preResource(){
  const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला।</div>';
