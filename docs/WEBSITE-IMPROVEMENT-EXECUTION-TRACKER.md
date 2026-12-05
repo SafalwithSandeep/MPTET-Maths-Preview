@@ -276,3 +276,12 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Saved the exact source findings and owner-provided list in [PRE NCERT Bank Mapping Audit](./PRE-NCERT-BANK-MAPPING-AUDIT-2026-12-05.md).
 - **Next:** locate/import the actual NCERT source arrays, validate counts and answer/solution integrity, then wire topic-specific Practice/Test. Do not invent records or connect missing topics to unrelated banks.
 - No app code, question data, Supabase, Cloudflare, student data or deployment changed.
+
+
+### 2026-12-05 — Profit & Loss Supabase record identification
+- Read-only Supabase inspection found 50 actual `custom_questions` rows, all `ty='c1'`; source labels are Practice (45), KVS 2013 (4), CDS 2013 (1).
+- The related `custom_types` metadata identifies id 1 as `varg2-s01` / Number System / Type VIII. These are not the old Profit & Loss Type 1–22 records.
+- **No records deleted.** The `c1` group must be preserved.
+- Evidence saved in [Profit & Loss Supabase Record Identification](./PROFIT-LOSS-SUPABASE-RECORD-IDENTIFICATION-2026-12-05.md).
+- **Next:** find the authoritative Supabase mapping for the exact old P&L Type 1–22 target IDs and confirm scope before any deletion.
+- Read-only only; no database mutation, app code change or deployment.
