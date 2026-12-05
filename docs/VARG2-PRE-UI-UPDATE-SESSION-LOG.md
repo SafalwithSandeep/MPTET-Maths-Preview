@@ -1,0 +1,96 @@
+# VARG 2 PRE UI Update — Persistent Session Log
+
+Last updated: 2026-12-05
+Repository: `SafalwithSandeep/MPTET-Maths-Preview`
+Working branch: `preview/four-section-hamburger-menu`
+Purpose: A new chat or AI assistant must be able to resume this UI work from GitHub without asking the owner to repeat settled requirements.
+
+## How future sessions must use this file
+
+1. Read this file first, then `AI-HANDOFF.md`, `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md`, and the linked audit/spec files.
+2. Treat owner decisions and preservation rules below as binding. Do not silently reinterpret or replace them.
+3. Before every scoped change, inspect the current branch and exact source files; never assume an earlier commit is still the branch head.
+4. After every meaningful discussion/decision or implementation checkpoint, append a dated entry here and update both `AI-HANDOFF.md` and the execution tracker. Record exact files, commit SHA, checks, limitations, and next action.
+5. Keep a decision history. Correct mistakes with a dated correction; do not erase earlier context.
+6. Save decision summaries and actionable requirements, not a claim that the entire chat transcript is mirrored verbatim. If the owner provides a new PDF/image/file, record its exact filename and what was verified from it.
+7. Never deploy, merge to `main`, modify the shared Worker, or change Supabase unless the owner separately and explicitly authorizes that exact action.
+
+## Current task — VARG 2 PRE UI consistency and Type names
+
+The owner wants the VARG 2 PRE UI updated while preserving the actual question sources and existing site behavior. The owner also asked that the UI-update file and the decisions from conversations continue to be saved so switching chats/AI does not require repeating instructions.
+
+### Confirmed repository baseline
+
+- Repository: `SafalwithSandeep/MPTET-Maths-Preview`
+- Working branch: `preview/four-section-hamburger-menu`
+- Current app source: `index.html`
+- PRE catalog: `varg2-pre-catalog.json`
+- Existing project handoff: `AI-HANDOFF.md`
+- Existing execution tracker: `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md`
+- Existing UI preview files include `previews/pre-mains-dashboard-preview.html` and `previews/four-section-hamburger-menu-preview.html`.
+- The branch already has a dedicated PRE dashboard and PRE topic/catalog flow. Do not assume that all requested PRE NCERT/PYQ banks are present merely because a folder or button exists.
+
+### Current read-only PRE catalog findings (2026-12-05)
+
+- Catalog reports 150 original HTML source files.
+- Advance Maths: Algebra 15; Geometry 17; Mensuration 21; Trigonometry 9; Coordinate Geometry 0; Other Advance Maths / Number System 12.
+- Arithmetic Maths: 13 topics, 76 original CBT files.
+- Total: 150 source HTML paths.
+- Existing UI currently derives Type display labels from filenames by removing `.html`, replacing underscores with spaces, and normalizing whitespace. This may not match the real Type Name embedded in the original HTML.
+- Existing Type-wise rows currently expose an `Original CBT खोलें` action. Do not assume separate Practice and Test actions are correctly implemented for every original HTML Type until the actual source/requirements are checked.
+- Existing NCERT/PYQ mappings are partial. The current code returns no verified NCERT/PYQ set for Arithmetic Maths. Do not connect empty or unrelated data to make buttons appear functional.
+- A previous source audit found existing NCERT groups and topic mapping limitations. See `docs/PRE-NCERT-BANK-MAPPING-AUDIT-2026-12-05.md`, `docs/PRE-EXISTING-QUESTION-INTEGRATION-2026-12-05.md`, and `docs/FINAL-MATHS-DASHBOARD-PLAN-STATUS-2026-12-05.md`.
+
+### Owner requirements to preserve during this UI task
+
+- Use one consistent existing dark navy/blue theme and visual language across dashboards; do not introduce unrelated themes.
+- Keep cards, typography, spacing, navigation states and action styling consistent. The prior requested direction uses orange for Practice/Open actions and teal for Test actions, subject to the supplied UI reference.
+- Keep the UI responsive on mobile and desktop.
+- Use the actual Type Names from original HTML/CBT source, not invented names or filename slugs. Verify titles from the original files before changing labels.
+- Preserve original CBT HTML files, question data, source paths, IDs and mappings. Do not delete source question files.
+- Keep NCERT, PYQ and Type-wise sources clearly separated and only show counts/actions backed by verified data.
+- Keep VARG 2 PRE separate from VARG 2 MAINS and VARG 3 MAINS.
+- Do not modify VARG 2 MAINS or unrelated dashboards as part of this PRE UI task.
+- Do not change Supabase schema, auth, policies or student data for a UI-only task.
+- Do not duplicate question records.
+- Do not merge to `main` or deploy until the owner has reviewed and separately approved the release.
+
+### Required reference files — not yet available to inspect in this session
+
+The owner previously referenced these two PDFs and they are required to finish the exact visual/functional comparison:
+
+1. `test open karne ka sahi tareekha.pdf` — expected test-opening/interaction behavior.
+2. `ye look aana chahiye.pdf` — expected UI appearance; pages 5–11 were previously identified as important.
+
+A Library search did not locate these PDFs. The owner was asked to upload both again. Do not claim their contents have been inspected. Once uploaded, inspect the actual PDFs and record page-specific requirements here.
+
+## Current status
+
+<badge>Audit in progress</badge> (status text for humans; not a live system indicator)
+
+- Repository and current PRE source have been inspected read-only.
+- A preliminary audit found filename-derived Type labels and a single Original CBT action in the current Type-wise UI.
+- NCERT/PYQ availability and route behavior still need source-by-source verification against the two PDFs.
+- No application code or question data has been changed for this UI task.
+- No Supabase change, main merge, Worker deployment or live-site change has been made for this UI task.
+- Browser/mobile QA is not complete and must not be claimed.
+
+## Required next actions
+
+1. Owner uploads the two reference PDFs again.
+2. Inspect both PDFs page by page, especially UI reference pages 5–11, and add exact page-based findings to this log.
+3. Audit all 150 original HTML files for their actual embedded Type Names/titles and confirm each path remains intact.
+4. Build a source-to-UI mapping audit for every PRE subject/topic: Type Name, original HTML path, question count if verified, Practice/Test route, NCERT mapping, PYQ mapping, and verification status.
+5. Present the audit and proposed UI changes to the owner before implementation.
+6. After owner approval, make one scoped change on this preview branch, inspect the diff, run static/syntax checks, and update this log + AI-HANDOFF + tracker.
+7. Arrange isolated preview/browser QA only through the approved preview process. Never point preview deployment at the shared Worker.
+
+## Dated conversation and decision log
+
+### 2026-12-05 — Owner requests persistent cross-chat handoff
+
+- Owner requested that the UI update file and the decisions/instructions from the ongoing conversation be saved continuously, so changing chats or AI assistants does not require repeating instructions or redoing changes.
+- Decision: this file is the focused VARG 2 PRE UI session log. `AI-HANDOFF.md` remains the overall project handoff, and `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md` remains the overall work tracker.
+- For every meaningful checkpoint, update all three documents with the same current status and exact commit reference.
+- This stores durable decision summaries and work state; it is not a verbatim archive of every chat message.
+- No application source, question data, Supabase, Cloudflare, main branch or live deployment was changed by this documentation checkpoint.
