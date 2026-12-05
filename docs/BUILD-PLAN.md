@@ -104,3 +104,24 @@
 - Root `wrangler.jsonc` was updated to `name: mptet-maths-preview` on the preview branch.
 - This is a GitHub source/configuration correction only. No deployment or `main` merge was performed.
 - Root config points at the shared/current Worker. Isolated preview deployment must use a separate config with a distinct Worker name, reviewed before any deployment.
+
+
+## UI correction workstream — owner direction (2026-12-05)
+
+This is the active workstream. It is deliberately separate from backend/security/deployment work.
+
+1. **DONE — continuity checkpoint:** permanent instructions are in [PROJECT-CONTINUITY-UI-TRACKER.md](./PROJECT-CONTINUITY-UI-TRACKER.md); see also the latest entry in `AI-HANDOFF.md` and `PROJECT-STATUS.md`.
+2. **IN PROGRESS — existing UI audit:** inspect root `index.html`, `memo-v3.html`, existing CSS tokens/classes, navigation/routes and button handlers. Compare the current application with the existing preview files and owner decisions. Do not edit app UI until this source-of-truth map is recorded.
+3. **PENDING — PRE UI:** correct the existing screen using the established theme and working test flow; save a clearly named HTML preview.
+4. **PENDING — MAINS UI:** retain Subject → Unit → Topic → existing Type and separate Practice/Test actions; save a clearly named HTML preview.
+5. **PENDING — PYQ UI:** show requested Topic-wise, FLT Teaching, FLT No Teaching and LIVE TEST sections only where their real data/routes are verified.
+6. **PENDING — MEMO UI:** preserve the complete existing `memo-v3.html` content and behavior; never replace it with a simplified mock menu.
+7. **PENDING — responsive checks:** inspect Android widths 320/360/390px and desktop; verify Hindi wrapping, overflow, touch targets and interactions.
+8. **PENDING — source integration:** after preview review, make only narrowly scoped UI changes. Do not alter backend, auth, Supabase, question records or test engine.
+9. **PENDING — release:** deployment and merge to `main` are separate actions requiring explicit owner approval.
+
+### Commit discipline
+- Work only on `preview/four-section-hamburger-menu` for this workstream.
+- Fetch latest file content and blob SHA before each edit; commit each meaningful logical step.
+- After each step update the continuity tracker, AI handoff and dated project status. Record evidence and limitations; never mark a preview as live or tested without proof.
+- No app source, database, Cloudflare or live deployment change was made in the 2026-12-05 continuity checkpoint.
