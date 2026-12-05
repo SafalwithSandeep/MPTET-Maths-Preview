@@ -175,3 +175,10 @@ The seven source folders below contain exactly 150 HTML files. This manifest rec
 - [`Type_07_Inverse_Trigonometric_Functions.html`](../Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_07_Inverse_Trigonometric_Functions.html)
 - [`Type_08_Properties_of_Triangles_Calculus_Trig.html`](../Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_08_Properties_of_Triangles_Calculus_Trig.html)
 - [`Type_09_Heights_and_Distances.html`](../Varg2_Trigonometry_9_Types_CBT_Mock_Tests/Type_09_Heights_and_Distances.html)
+
+
+## Display-name mapping rule — 2026-12-05
+
+The student-facing Type card label is read from the **actual source HTML document's `<title>` element** at runtime. The dashboard removes only the subject prefix, trailing question-count suffix, and site branding; the original Hindi/English Type or Class name is retained. This avoids guessing labels from filenames and keeps the title tied to the exact source HTML path listed above. If an HTML title cannot be fetched, the UI falls back to its filename without changing the source file.
+
+All Type entries for the selected subject/topic are rendered together in one responsive card grid; they are not split into separate pages or paginated groups. The original HTML remains unchanged and opens directly from its card.
