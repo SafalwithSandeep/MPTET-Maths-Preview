@@ -389,3 +389,8 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - PYQ preview action/back controls now have 44px minimum height; search input is 44px; category/paper/topic grids collapse to one column at 700px. Commit `e2522146606fe863ad66b64096d51413fe50eade`.
 - Static source checks verified category click handlers and app route handlers, existing MAINS Practice/Test actions, CSS brace/script tag balance and responsive CSS. This is **not** a real rendered mobile test: browser runtime could not load GitHub connector files. Still required: inspect at 320/360/390px and desktop and click/tap every route on a real browser/device.
 - MAINS HTML preview remains a static visual reference; Unit cards are not wired to app routes. Actual MAINS Practice/Test actions remain in root `index.html`. MEMO unchanged.
+
+
+## 2026-12-05 — PRE Type cards / source-title mapping
+
+Owner direction: show every Type card for the selected Varg 2 PRE Advance Maths topic together in one responsive grid (no separate screens or pagination). The existing 150-file catalog remains grouped as 74 Advance Maths HTML files across six subjects and 76 Arithmetic Maths files across 13 topics. Type/Class display labels are read from each original HTML file's `<title>`; source filenames are fallback only. Original HTML launch, NCERT/PYQ navigation, and existing source data are preserved. Static JavaScript syntax check passed; rendered mobile/desktop QA remains pending. MEMO, MAINS, PYQ, Supabase, authentication, test engine and production deployment were not changed.
