@@ -2,7 +2,7 @@
 
 **Branch:** `preview/four-section-hamburger-menu`  
 **Prepared:** 2026-12-05  
-**Status:** Source upload and inventory verified; application-code edits require owner approval of this scoped plan.
+**Status:** Owner approved the two-dashboard hierarchy and resource behavior on 2026-12-05. Implemented on the preview branch; live deployment not performed.
 
 ## 1. Verified source state
 
@@ -55,6 +55,23 @@ The owner uploaded the seven folders at repository root, not inside `VARG2-PRE-H
 - No rewriting/conversion of original HTML questions.
 - No claim that Practice and Test are different modes until separately implemented and verified.
 
-## 6. Approval gate
+## 6. Implemented preview behavior
 
-Before editing `index.html` or other application code, obtain the owner's explicit approval of this exact scoped plan. Until then, only source inventory and documentation are updated on this preview branch.
+- PRE dashboard now presents two sibling entries: **Advance Maths** and **Arithmetic Maths**.
+- Advance Maths contains Geometry (17), Algebra (15), Trigonometry (9), Mensuration 2D (11), Mensuration 3D (10), and Number System (12).
+- Arithmetic Maths contains the 13 uploaded topics (76 files total).
+- Each topic shows Type-wise Practice, NCERT Based Questions, and PYQ sections.
+- Type-wise actions open the original uploaded CBT HTML page unchanged in a new tab. The original HTML pages do not expose distinct Practice/Test modes, so the interface labels this action **Original CBT खोलें**.
+- NCERT/PYQ question banks use the app's existing verified data and have separate Practice and Test actions.
+- Where a precise matching bank is unavailable, the UI shows **अभी उपलब्ध नहीं** rather than borrowing unrelated questions.
+- Geometry's NCERT bank is specifically Coordinate Geometry (56 questions); Algebra's is Polynomials (133); Trigonometry has 78; Number System's is Real Numbers (101).
+- Topic-wise PYQ banks available: Number System (110), Algebra (219), Geometry (110), and combined Mensuration (129). No separate Trigonometry PYQ bank or topic-specific Arithmetic NCERT/PYQ banks were identified.
+- The existing 12-section PRE syllabus remains available under **पुराने PRE Sections**. Existing IDs and question data were not rewritten.
+
+## 7. Preview verification and exclusions
+
+- `varg2-pre-catalog.json` contains exactly 150 source entries: 74 Advance Maths + 76 Arithmetic Maths.
+- All 150 source paths are taken from the verified manifest.
+- The `index.html` inline JavaScript passed a syntax compilation check after integration.
+- No changes were made to Supabase schema/data/policies, authentication, Mains dashboards, original HTML source files, or hosting configuration.
+- No live deployment was performed. Desktop/mobile visual interaction testing remains to be completed against the preview website before any deployment.
