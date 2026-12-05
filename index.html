@@ -158,50 +158,54 @@ function preDashboard(){
  return '<h1>VARG 2 PRE · Dashboard</h1><div class="mu">अपना Maths अभ्यास सेक्शन चुनें। पुराने PRE sections और उनकी IDs सुरक्षित रखी गई हैं।</div>'+
  '<div class="g2"><div class="cd" style="--c:#2563eb"><b>📐 Advance Maths</b><div class="mu">Geometry, Algebra, Trigonometry, Mensuration 2D/3D और Number System · 74 Original CBT files</div><button class="p w" onclick="go(\'preAdvance\')">Advance Maths खोलें</button></div>'+
  '<div class="cd" style="--c:#0d9488"><b>➗ Arithmetic Maths</b><div class="mu">13 Topics · 76 Original CBT files</div><button class="p w" onclick="go(\'preArithmetic\')">Arithmetic Maths खोलें</button></div></div>'+
- '<div class="cd"><b>ℹ️ मौजूदा PRE सिलेबस</b><div class="mu">पुराने 12 syllabus sections भी नीचे अपने पुराने रूप में उपलब्ध रहेंगे।</div><button class="w" onclick="go(\'preLegacy\')">पुराने PRE Sections खोलें</button></div>';
+ '<div class="cd"><b>ℹ️ मौजूदा PRE सिलेबस</b><div class="mu">पहले से मौजूद 12 syllabus sections भी पुराने रूप में उपलब्ध रहेंगे।</div><button class="w" onclick="go(\'preLegacy\')">पुराने PRE Sections खोलें</button></div>';
 }
 function preAdvance(){
  if(!PRECAT.advance.length)return '<div class="cd">Advance Maths catalog लोड हो रहा है…</div>';
- return '<h1>📐 Advance Maths</h1><div class="mu">विषय चुनें, फिर Type-wise CBT, NCERT Based Questions या PYQ खोलें।</div><div class="g2">'+PRECAT.advance.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Original CBT Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'advance\',id:'+JSON.stringify(g.id)+'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
+ return '<h1>📐 Advance Maths</h1><div class="mu">विषय चुनें, फिर Type-wise CBT, NCERT Based Questions या PYQ खोलें।</div><div class="g2">'+PRECAT.advance.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Original CBT Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'advance\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
 }
 function preArithmetic(){
  if(!PRECAT.arithmetic.length)return '<div class="cd">Arithmetic catalog लोड हो रहा है…</div>';
- return '<h1>➗ Arithmetic Maths</h1><div class="mu">13 Topics · 76 Original CBT Types</div><div class="g2">'+PRECAT.arithmetic.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'arithmetic\',id:'+JSON.stringify(g.id)+'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
+ return '<h1>➗ Arithmetic Maths</h1><div class="mu">13 Topics · 76 Original CBT Types</div><div class="g2">'+PRECAT.arithmetic.map((g,i)=>'<div class="cd" style="--c:'+PAL[i%8]+'"><b>'+E(g.name)+'</b><div class="mu">'+g.files.length+' Types</div><button class="p w" onclick="go(\'preCatalogTopic\',{kind:\'arithmetic\',id:\''+g.id+'\'})">Topic खोलें</button></div>').join('')+'</div><button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';
 }
 function preCatalogGroup(){const list=X.kind==='arithmetic'?PRECAT.arithmetic:PRECAT.advance;return list.find(g=>g.id===X.id)}
 function preCatalogTopic(){
  const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला। <button onclick="go(\'preDashboard\')">वापस</button></div>';
  const files=g.files||[];
- const title=g.name==='Geometry'?'Geometry':g.name;
- return '<h1>'+E(title)+'</h1><div class="mu">'+(X.kind==='arithmetic'?'Arithmetic Maths':'Advance Maths')+' · '+files.length+' Original CBT Types</div>'+
+ return '<h1>'+E(g.name)+'</h1><div class="mu">'+(X.kind==='arithmetic'?'Arithmetic Maths':'Advance Maths')+' · '+files.length+' Original CBT Types</div>'+
  '<div class="cd" style="--c:#2563eb"><b>🧩 Type-wise Practice</b><div class="mu">Original uploaded CBT pages — हर Type अपने मूल interface में खुलेगा।</div>'+
- files.map((f,i)=>'<div class="row sp" style="margin-top:8px"><span class="mu">'+(i+1)+'. '+E(preFileTitle(f.file))+'</span><button class="p" onclick="openPreHtml('+JSON.stringify(f.path)+')">Original CBT खोलें</button></div>').join('')+'</div>'+
- '<div class="cd" style="--c:#0d9488"><b>📘 NCERT Based Questions</b><div class="mu">केवल उपलब्ध और topic से मेल खाते verified प्रश्न दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:'+JSON.stringify(X.kind)+',id:'+JSON.stringify(g.id)+',resource:\'ncert\'})">NCERT Questions देखें</button></div>'+
- '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">केवल उपलब्ध verified topic-wise PYQ दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:'+JSON.stringify(X.kind)+',id:'+JSON.stringify(g.id)+',resource:\'pyq\'})">PYQ Questions देखें</button></div>'+
+ files.map((f,i)=>'<div class="row sp" style="margin-top:8px"><span class="mu">'+(i+1)+'. '+E(preFileTitle(f.file))+'</span><button class="p" data-path="'+E(f.path)+'" onclick="openPreHtml(this.dataset.path)">Original CBT खोलें</button></div>').join('')+'</div>'+
+ '<div class="cd" style="--c:#0d9488"><b>📘 NCERT Based Questions</b><div class="mu">केवल उपलब्ध और topic से मेल खाते verified प्रश्न दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'ncert\'})">NCERT Questions देखें</button></div>'+
+ '<div class="cd" style="--c:#d97706"><b>📚 PYQ</b><div class="mu">केवल उपलब्ध verified topic-wise PYQ दिखाए जाएँगे।</div><button class="w" onclick="go(\'preResource\',{kind:\''+X.kind+'\',id:\''+g.id+'\',resource:\'pyq\'})">PYQ Questions देखें</button></div>'+
  '<button class="w" onclick="go(\''+(X.kind==='arithmetic'?'preArithmetic':'preAdvance')+'\')">← वापस</button>';
 }
 function preFileTitle(file){return String(file||'').replace(/\.html$/i,'').replace(/_/g,' ').replace(/\s+/g,' ').trim()}
 function openPreHtml(path){window.open(path,'_blank','noopener')}
 function preResourceData(g,resource){
  if(!g||X.kind==='arithmetic')return {qs:[],label:'इस Arithmetic topic के लिए अलग verified '+(resource==='ncert'?'NCERT':'PYQ')+' question set अभी उपलब्ध नहीं है।'};
- const ncert={ 'number-system':'varg2-s01','algebra':'varg2-s02','geometry':'varg2-s03','trigonometry':'varg2-s04'};
+ const ncert={'number-system':'varg2-s01','algebra':'varg2-s02','geometry':'varg2-s03','trigonometry':'varg2-s04'};
  const pyq={'number-system':'pt-s01','algebra':'pt-s02','geometry':'pt-s03','mensuration-2d':'pt-s06','mensuration-3d':'pt-s06'};
  if(resource==='ncert'){
-  const sid=ncert[g.id];const qs=sid?(NCS[sid]||[]):[];
+  const sid=ncert[g.id],qs=sid?(NCS[sid]||[]):[];
   const label={'number-system':'Real Numbers · NCERT','algebra':'Polynomials · NCERT','geometry':'Coordinate Geometry · NCERT','trigonometry':'Trigonometry · NCERT'}[g.id]||'NCERT';
   return {qs,label,detail:g.id==='geometry'?'उपलब्ध बैंक Coordinate Geometry का है; इसे पूरे Geometry syllabus का NCERT bank न समझें.':''};
  }
- const tid=pyq[g.id];const qs=tid?(BY[tid]||[]):[];
+ const tid=pyq[g.id],qs=tid?(BY[tid]||[]):[];
  return {qs,label:g.id.startsWith('mensuration')?'Mensuration 2D + 3D · Combined PYQ':g.name+' · PYQ',detail:g.id.startsWith('mensuration')?'यह संयुक्त Mensuration PYQ bank है; 2D और 3D के अलग-अलग प्रश्नों में विभाजन उपलब्ध नहीं है.':''};
 }
 function preResource(){
  const g=preCatalogGroup();if(!g)return '<div class="cd">Topic नहीं मिला।</div>';
- const kind=X.resource==='ncert'?'NCERT Based Questions':'Topic-wise PYQ';
- const data=preResourceData(g,X.resource),qs=data.qs||[];
- if(!qs.length)return '<h1>'+E(g.name)+' · '+kind+'</h1><div class="cd"><b>अभी उपलब्ध नहीं</b><div class="mu">'+E(data.label||'इस topic के लिए verified प्रश्न उपलब्ध नहीं हैं।')+'</div><button class="w" onclick="go(\'preCatalogTopic\',{kind:'+JSON.stringify(X.kind)+',id:'+JSON.stringify(g.id)+'})">← वापस</button></div>';
- return '<h1>'+E(g.name)+' · '+kind+'</h1><div class="cd"><b>'+E(data.label)+'</b><div class="mu">'+qs.length+' verified questions</div>'+(data.detail?'<div class="mu">'+E(data.detail)+'</div>':'')+'<div class="row"><button class="p" onclick="startPL(preResourceData(preCatalogGroup(),X.resource).qs,'+JSON.stringify(g.name+' · '+kind)+')">📖 Practice</button><button class="g" onclick="startTest(shuffleQ(preResourceData(preCatalogGroup(),X.resource).qs),'+JSON.stringify(g.name+' · '+kind)+','+JSON.stringify('pre-'+X.resource+'-'+g.id)+')">📝 Test</button></div></div><button class="w" onclick="go(\'preCatalogTopic\',{kind:'+JSON.stringify(X.kind)+',id:'+JSON.stringify(g.id)+'})">← वापस</button>';
+ const kind=X.resource==='ncert'?'NCERT Based Questions':'Topic-wise PYQ',data=preResourceData(g,X.resource),qs=data.qs||[];
+ if(!qs.length)return '<h1>'+E(g.name)+' · '+kind+'</h1><div class="cd"><b>अभी उपलब्ध नहीं</b><div class="mu">'+E(data.label||'इस topic के लिए verified प्रश्न उपलब्ध नहीं हैं।')+'</div><button class="w" onclick="go(\'preCatalogTopic\',{kind:\''+X.kind+'\',id:\''+g.id+'\'})">← वापस</button></div>';
+ return '<h1>'+E(g.name)+' · '+kind+'</h1><div class="cd"><b>'+E(data.label)+'</b><div class="mu">'+qs.length+' verified questions</div>'+(data.detail?'<div class="mu">'+E(data.detail)+'</div>':'')+'<div class="row"><button class="p" onclick="preStartResource(\'practice\')">📖 Practice</button><button class="g" onclick="preStartResource(\'test\')">📝 Test</button></div></div><button class="w" onclick="go(\'preCatalogTopic\',{kind:\''+X.kind+'\',id:\''+g.id+'\'})">← वापस</button>';
 }
-function preLegacy(){return '<h1>पुराने PRE Syllabus Sections</h1><div class="mu">पहले से मौजूद 12 sections और उनका प्रश्न डेटा बिना बदलाव उपलब्ध है।</div>'+vsec(2).map((c,i)=>'<div class="cd"><b>'+E(nm(c))+'</b><div class="mu">'+c.types.length+' Topics</div><button class="p w" onclick="go(\'preSection\',{id:'+JSON.stringify(c.id)+'})">Topics खोलें</button></div>').join('')+'<button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';}
+function preStartResource(mode){
+ const g=preCatalogGroup();if(!g)return;const d=preResourceData(g,X.resource),qs=d.qs||[];
+ if(!qs.length)return alert('प्रश्न उपलब्ध नहीं हैं।');
+ const title=g.name+' · '+(X.resource==='ncert'?'NCERT':'PYQ');
+ if(mode==='practice')startPL(qs,title);else startTest(shuffleQ(qs),title,'pre-'+X.resource+'-'+g.id);
+}
+function preLegacy(){return '<h1>पुराने PRE Syllabus Sections</h1><div class="mu">पहले से मौजूद 12 sections और उनका प्रश्न डेटा बिना बदलाव उपलब्ध है।</div>'+vsec(2).map(c=>'<div class="cd"><b>'+E(nm(c))+'</b><div class="mu">'+c.types.length+' Topics</div><button class="p w" onclick="go(\'preSection\',{id:\''+c.id+'\'})">Topics खोलें</button></div>').join('')+'<button class="w" onclick="go(\'preDashboard\')">← PRE Dashboard</button>';}
 function preSection(){
  const c=vsec(2).find(c=>c.id===X.id);if(!c)return '<div class="cd">Section नहीं मिला। <button onclick="go(\'preDashboard\')">वापस</button></div>';
  return '<h1>'+E(nm(c))+'</h1><div class="mu">VARG 2 PRE · '+c.types.length+' Topics</div>'+c.types.map(t=>preTopic(t)).join('')+'<button class="w" onclick="go(\'preDashboard\')">← सभी PRE Sections</button>';
