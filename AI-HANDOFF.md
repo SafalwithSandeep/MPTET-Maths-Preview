@@ -302,3 +302,14 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Preview deploy not performed: Cloudflare Worker-list authorization was declined, so no Worker mutation/retry occurred. No preview URL is confirmed.
 - Actual laptop/mobile browser QA remains pending. Once authorized Preview is deployed, test there first; do not merge/deploy Main/Live without explicit owner approval.
 - No Supabase writes, student-data mutation, Main merge or Live deployment.
+
+
+## Persistent VARG 2 PRE UI session handoff — 2026-12-05
+
+- Owner requested that the ongoing VARG 2 PRE UI work, decisions and conversation requirements be saved continuously so a new chat/AI can resume without asking the owner to repeat settled instructions.
+- Focused canonical log created: `docs/VARG2-PRE-UI-UPDATE-SESSION-LOG.md`. New sessions working on this task must read it first, then this `AI-HANDOFF.md` and `docs/WEBSITE-IMPROVEMENT-EXECUTION-TRACKER.md`.
+- The focused log records the repository/branch, confirmed catalog counts (150 original HTML paths: 74 Advance Maths + 76 Arithmetic), known UI findings (filename-derived Type labels; Type-wise row currently shows Original CBT action), partial NCERT/PYQ availability, preservation rules, current status and next actions.
+- Two required reference PDFs are still unavailable in Library and have not been inspected: `test open karne ka sahi tareekha.pdf` and `ye look aana chahiye.pdf` (previously noted important UI pages 5–11). Owner was asked to upload both again.
+- For each meaningful future discussion/decision or implementation checkpoint, append a dated decision/status entry to the focused log and update this handoff plus the execution tracker. Save actionable decision summaries; do not claim a verbatim chat transcript archive.
+- Current PRE UI task remains audit-first. No application code/question data changes, Supabase changes, main merge, Worker deployment or live-site changes were made for this documentation checkpoint.
+- Exact documentation commit for the focused log: `2ab83ce490d8620e2591d0ade12dc7c8bf958dff`.
