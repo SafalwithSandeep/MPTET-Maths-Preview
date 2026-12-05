@@ -333,3 +333,11 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Commits: initial concept `ee9dc8b19805fb7ba277e75a17e4e19f95d1206b`; verified Arithmetic labels correction `97a9a88f2dea2c749e93d07db9f8e21d351bb136`.
 - No app source/question data/Supabase/Main/Cloudflare/live deployment changes. No browser/device QA claimed.
 - Next: owner reviews concept; then verify original embedded Type names and expected test-opening behavior before app-source UI integration.
+
+
+### 2026-12-05 — VARG 2 PRE UI scope clarified by owner
+- **Decision:** retain the existing website UI/layout; no new or replacement UI is needed.
+- Use existing app components, navigation, theme and spacing as the design source of truth. Make only necessary VARG 2 PRE additions within the current layout.
+- The standalone file `previews/varg2-pre-professional-ui-preview.html` is exploratory only; do not integrate it as a redesign or replace the established site UI with it.
+- Continue the audit-first workflow: verify embedded Type Names, original CBT opening and existing Practice/Test/NCERT/PYQ source mappings; then make narrowly scoped changes only within PRE.
+- Other dashboards, original question files/data, Supabase, main branch, shared Worker and Live deployment remain protected. No deploy authorization is implied.
