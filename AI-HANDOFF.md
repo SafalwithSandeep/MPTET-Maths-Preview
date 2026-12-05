@@ -277,3 +277,11 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Detailed evidence and next identification steps: `docs/PROFIT-LOSS-SUPABASE-RECORD-IDENTIFICATION-2026-12-05.md`.
 - Next: locate the authoritative Supabase mapping for the old P&L IDs; match exact target IDs/section and confirm the count before any destructive SQL. Preserve all unrelated records and student results.
 - No database rows/schema/policies/functions/storage, app code or deployment changed.
+
+
+## 2026-12-05 — Latest PRE question integration checkpoint
+- Preview-only: Geometry PYQ 61 and Mensuration PYQ 99 existing Varg 2 PRE records are connected to the catalog's Practice/Test flow.
+- The integration uses explicit topic labels and unique question IDs; it does not reclassify NCERT, Practice Sheet, or Mains banks.
+- Full repository audit and details: `docs/PRE-EXISTING-QUESTION-INTEGRATION-2026-12-05.md`.
+- Current requested NCERT additions (Geometry 236, Mensuration 225) are not present as verified arrays in the repo. Keep unavailable rather than fabricate.
+- Inline script syntax check passed. Browser QA still pending. No Supabase/Main/Live changes.
