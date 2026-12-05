@@ -99,3 +99,73 @@ Read this document before touching the Advance Maths / Arithmetic Maths work. Tr
 - That scaffold does **not** change the correct student-facing requirement: the content belongs inside the existing Varg 2 PRE dashboard's Advance Maths / Arithmetic Maths topic-wise flow.
 - The actual ZIP contents have not yet been imported/mapped into the website. No question content has been added by that scaffold.
 - This document records the corrected owner instruction so the mistake is not repeated.
+
+
+## 8. ZIP inspection completed — 2026-12-05
+
+The exact conversation upload `Varg 2 pre  topic all type.zip` was recovered from the upload made at the start of this conversation. It was inspected read-only. The archive contains 170 entries: 150 HTML files and 20 directory entries; no separate image/asset files were found. The HTML papers are self-contained for question images (data URIs); each of the 150 HTML files contains its own `QUESTIONS` array and submit flow. The only repeated external links found were the Safal with Sandeep Telegram link. The source files were not edited.
+
+### Verified HTML inventory by group
+
+| ZIP group | HTML files | Website destination |
+|---|---:|---|
+| Number System | 12 | Varg 2 PRE → Advance Maths → Number System → Type-wise Practice |
+| Algebra | 15 | Varg 2 PRE → Advance Maths → Algebra → Type-wise Practice |
+| Geometry | 17 | Varg 2 PRE → Advance Maths → Geometry → Type-wise Practice |
+| Trigonometry | 9 | Varg 2 PRE → Advance Maths → Trigonometry → Type-wise Practice |
+| Mensuration 2D | 11 | Varg 2 PRE → Advance Maths → Mensuration → 2D |
+| Mensuration 3D | 10 | Varg 2 PRE → Advance Maths → Mensuration → 3D |
+| Arithmetic Maths | 76 | Varg 2 PRE → Arithmetic Maths → its 13 topic folders → Type-wise Practice |
+| **Total** | **150** | |
+
+### Arithmetic Maths — exact ZIP topic folders and Type counts
+
+| ZIP topic folder | Type HTML files |
+|---|---:|
+| 01 Boat and Stream | 4 |
+| 02 Compound Interest | 6 |
+| 03 Time and Work | 6 |
+| 04 Train | 6 |
+| 05 Problems on Age | 5 |
+| 06 Profit and Loss | 7 |
+| 07 Simple Interest | 6 |
+| 08 Time Speed Distance | 6 |
+| 09 Percentage | 7 |
+| 10 Ratio and Proportion | 7 |
+| 11 Average | 6 |
+| 12 Mixture and Alligation | 5 |
+| 13 Partnership | 5 |
+| **Total** | **76** |
+
+Use the ZIP's exact folder and HTML `<title>` labels for displayed topic/type names. Do not silently change the owner's existing six-topic Arithmetic Maths JSON structure or IDs; this ZIP's 13-topic Type-wise HTML collection is an additional, separate student-facing folder collection within the PRE dashboard's Arithmetic Maths area. In particular, do not merge the 13 ZIP topics into the existing six data topics or alter Profit & Loss subtype IDs.
+
+### Original HTML behavior inspection
+
+- All 150 files are complete HTML exam/test pages; they are not JSON question exports.
+- Every HTML has its own embedded question data, question images and submit/result behavior.
+- No external image assets or sibling asset files are required by the inspected HTML pages.
+- No HTML file uses `location.search` or `URLSearchParams` for a Practice/Test mode switch. Therefore do not claim that changing a URL parameter changes the original test behavior. Until a separate owner-approved mode design exists, both dashboard actions must open the original HTML unchanged and must not pretend to provide different modes.
+
+### Classification limitation found in the ZIP
+
+The ZIP supplies Type-wise HTML groups only. It does not contain separate NCERT Based Questions or PYQ HTML collections. Those two folders must remain visible as requested, but their contents must be linked only to already-existing verified website resources; otherwise show an honest empty/not-available state. Do not duplicate the Type-wise HTML papers into NCERT or PYQ.
+
+### Implementation and QA status
+
+- ZIP file recovery and read-only inspection: complete.
+- Group-level mapping and all 13 Arithmetic Maths topic/type counts: verified.
+- Full file-to-type manifest, including each original filename and HTML title: must be retained/generated as part of the implementation handover before linking files.
+- Original HTML upload into this GitHub branch: not yet done.
+- Student dashboard folders and working Practice/Test links to these original files: not yet implemented.
+- Mobile browser/device QA: not yet performed.
+- Supabase and live deployment: unchanged; no changes authorized.
+
+### Mandatory next implementation sequence
+
+1. Place the 150 original HTML files into a dedicated static directory under the existing Varg 2 PRE dashboard content path, preserving each file's bytes and relative path.
+2. Generate a manifest mapping each exact original file path to subject/topic/type and its displayed HTML title. Do not infer type labels from numeric order alone where the source title gives a more precise name.
+3. Wire the existing PRE dashboard to the new hierarchy and manifest; preserve existing question JSON, section/type IDs, theme and other dashboards.
+4. Render Type-wise Practice / NCERT Based Questions / PYQ folders for each requested topic. For NCERT/PYQ, use existing verified sources only; otherwise show unavailable.
+5. Link both Practice and Test actions to the original HTML file without rewriting it. Since the source HTML does not expose separate query-string modes, both actions currently launch the same original CBT page.
+6. Verify all 150 links resolve, the original HTML opens, and the app has no mobile horizontal overflow or obscured controls. Record desktop/mobile QA evidence.
+7. Do not modify Supabase or deploy live unless the owner separately asks.
