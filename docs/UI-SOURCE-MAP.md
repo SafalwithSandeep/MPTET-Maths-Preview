@@ -80,3 +80,9 @@ Source-level values in `index.html`:
 - UI-only integration: `index.html` now wraps the five existing PYQ destinations in `.pyq-dashboard-grid` (2 columns, collapsing to 1 column at 520px). All data filters, test cards, routes and click handlers were preserved. Commit `4264f2bd13a258a43a9d4e592db43bcd1675330a`.
 - Preview files updated: MAINS `6b2c8b5c2947330b4a5712b049a9e92f429733ef`; PYQ `b338051deba146eeff0c15febf5b1ff726c3ad67` and `d6c32b27f19c6141dec99a8a76993dc0e9712601`.
 - Owner explicitly excluded MEMO from current work; no MEMO source/data/style touched. No browser/device QA or live deployment is claimed.
+
+
+### Current app source after PYQ UI-only layout update — 2026-12-05
+- Latest `index.html` blob SHA after the responsive PYQ dashboard card-grid change: `42947dcffd28e7572f58b18a3b0925dac2dd76cf`.
+- The only app-source UI addition in this checkpoint is `.pyq-dashboard-grid` styling and a wrapper around the existing PYQ dashboard cards. It collapses from two columns to one at 520px. The existing category filters, HTML test cards, Live Test handlers, Original PYQ Exam Papers link and route functions are retained.
+- The earlier source audit blob SHA `244291d7216dd3fa7adff676bdfa27c71acdd47b` remains the pre-edit baseline, not the latest file revision.
