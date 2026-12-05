@@ -374,3 +374,11 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Matched the current app's dark charcoal/purple/orange/green palette, system/Noto Devanagari typography, compact cards/buttons, four dashboard tabs and five bottom-navigation labels.
 - Static source checks passed (CSS brace balance and section/script tag counts). No browser/device QA was run; this is still a standalone preview, not connected to the app's real routes/test engine.
 - Tracker and source map updated. Next: visually review this PRE preview against the actual site, then align MAINS, PYQ and MEMO previews one at a time using the same established app design. Do not redesign the app or change backend/data.
+
+
+## 2026-12-05 — Owner narrowed UI work to MAINS and PYQ
+- Owner explicitly instructed: fix MAINS UI and PYQ UI; **do not modify MEMO**, because its existing UI is already correct. Leave `memo-v3.html`, `memo.json`, MEMO routes and styles untouched.
+- MAINS preview `previews/pre-mains-dashboard-preview.html` aligned with app theme and responsive card styling (commit `6b2c8b5c2947330b4a5712b049a9e92f429733ef`). Source inspection confirms `mainsDashboard` → `mainsUnit` preserves 20 Units and existing Type IDs. In MAINS mode `P.varg==3`, existing `ty(t,'pr')` renders both Practice and Test buttons, using `startP` and `startT`.
+- PYQ preview `previews/pyq-dashboard-preview.html` aligned with app theme; four requested main sections are Topic-wise Questions, FLT Teaching, FLT No Teaching and LIVE TEST. Advance/Arithmetic Maths appear inside Topic-wise Questions. Existing Original PYQ Exam Papers remains available as an additional destination. Commits `b338051deba146eeff0c15febf5b1ff726c3ad67` and `d6c32b27f19c6141dec99a8a76993dc0e9712601`.
+- Actual `index.html` PYQ dashboard received a responsive card grid (two columns on wider screens, one column below 520px); original category data, test cards, handlers and navigation are preserved. Commit `4264f2bd13a258a43a9d4e592db43bcd1675330a`.
+- No browser/device rendering or interaction QA has been performed. No question data, Supabase, auth, test engine, MEMO, Cloudflare or live deployment changes. Continue with responsive and click-path QA; do not deploy or merge without owner approval.
