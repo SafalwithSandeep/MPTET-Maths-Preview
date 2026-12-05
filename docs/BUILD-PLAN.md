@@ -125,3 +125,11 @@ This is the active workstream. It is deliberately separate from backend/security
 - Fetch latest file content and blob SHA before each edit; commit each meaningful logical step.
 - After each step update the continuity tracker, AI handoff and dated project status. Record evidence and limitations; never mark a preview as live or tested without proof.
 - No app source, database, Cloudflare or live deployment change was made in the 2026-12-05 continuity checkpoint.
+
+
+### UI source audit follow-up — 2026-12-05
+- **Step 1 DONE:** current app UI/source map is committed at [UI-SOURCE-MAP.md](./UI-SOURCE-MAP.md). Inspected current `index.html` and `memo-v3.html`, existing route functions, navigation, theme tokens, and reusable Practice/Test handlers.
+- Existing PRE, MAINS and PYQ routes already exist on the working branch; MEMO is the full `memo-v3.html` page in an iframe/modal. Do not scaffold/rebuild them.
+- The four-section hamburger HTML remains a separate prototype; current app uses a four-button dashboard strip and preserves five bottom-navigation destinations.
+- **Step 2 IN PROGRESS:** compare each app screen with the existing owner-approved HTML references, record concrete mismatches, and only then edit one screen at a time.
+- No app source changes or browser/device QA in this audit. Backend, Supabase, Cloudflare and live deployment remain untouched.
