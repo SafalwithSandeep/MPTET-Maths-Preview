@@ -75,3 +75,44 @@ The owner uploaded the seven folders at repository root, not inside `VARG2-PRE-H
 - The `index.html` inline JavaScript passed a syntax compilation check after integration.
 - No changes were made to Supabase schema/data/policies, authentication, Mains dashboards, original HTML source files, or hosting configuration.
 - No live deployment was performed. Desktop/mobile visual interaction testing remains to be completed against the preview website before any deployment.
+
+
+## 8. Continuation verification update — 2026-12-05
+
+This section supersedes any earlier status wording above where it conflicts.
+
+**Working branch:** `preview/four-section-hamburger-menu`  
+**Latest verified code commit at this update:** `3189148ae407961aacbbde4e3bfe9e64515b01f9`
+
+### Code fixes made during continuation
+- Removed forced Weekly Leaderboard popup/gates from Home visits and PRE/PYQ test launch paths. The leaderboard remains accessible from the Home dashboard.
+- Made the hosted HTML test launcher an async function so its `await fetch(...)` calls are valid JavaScript.
+- Made the hosted HTML gate removal preserve the existing student-profile requirement.
+- The inline application JavaScript was recompiled with JavaScript's Function parser after the final fix: all 5 script tags were syntactically valid (4 empty script tags and the main 131,250-character application script).
+
+### Source integrity and catalog verification
+- The current catalog contains 150 unique paths: 74 Advance Maths + 76 Arithmetic Maths.
+- The manifest contains the same 150 unique paths; catalog and manifest match exactly.
+- All 150 catalog paths exist in the current Preview branch.
+- Compared with the source-upload commit `0f608058fdf683c4a83c3fa46eaa2e0d8f47391a`, all 150 original HTML files have identical Git blob SHAs: no source file is missing, modified, or extra.
+
+### Verified question-bank availability used by the new PRE dashboard
+**NCERT**
+- Number System / Real Numbers: 101 questions.
+- Algebra / Polynomials: 133 questions.
+- Geometry / Coordinate Geometry: 56 questions only; this is not a complete Geometry-syllabus bank.
+- Trigonometry: 78 questions.
+- Mensuration 2D, Mensuration 3D, and all 13 Arithmetic topics: no dedicated matching bank is wired; show unavailable.
+
+**PYQ**
+- Number System: 110 questions.
+- Algebra: 219 questions.
+- Geometry: 110 questions.
+- Mensuration 2D + 3D: one combined 129-question bank; it is not split by dimension.
+- Trigonometry and the 13 Arithmetic topics: no dedicated matching bank is wired; show unavailable. The mixed `pt-other` bank is not presented as a topic-specific Arithmetic bank.
+
+### Practice/Test behavior and remaining verification
+- Available NCERT/PYQ collections use the existing `startPL` Practice and `startTest` Test flows; both require Google login, consistent with the existing app.
+- Type-wise links open the original HTML files directly in a new tab. The source files remain unchanged and do not provide distinct Practice/Test modes.
+- Desktop/mobile browser interaction and visual QA are **not yet performed**. The Cloudflare account currently lists only the existing `mptet-maths-preview` Worker; no separate `mptet-maths-dashboard-preview` Worker/Preview URL exists. No Worker was created because hosting changes are outside this task's authorization.
+- No Supabase, authentication, admin, Mains, original question-bank, or hosting configuration changes were made in this continuation.
