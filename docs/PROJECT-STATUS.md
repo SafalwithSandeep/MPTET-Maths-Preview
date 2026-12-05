@@ -287,3 +287,12 @@ This was a read-only audit. No live Supabase permissions/policies, Auth settings
 - This checkpoint changed documentation only. No app HTML/CSS/JS, question data, Supabase, Cloudflare or live deployment was changed.
 - Existing previews remain static prototypes unless separately integrated and verified. No browser/device QA or live behavior is claimed.
 - Next: inventory the existing root `index.html` UI and full `memo-v3.html` implementation, then record the exact reference style/route/file map before editing a screen.
+
+
+### UI source audit follow-up — 2026-12-05
+- **Completed (source inspection):** [UI-SOURCE-MAP.md](./UI-SOURCE-MAP.md) records current app files, blob SHAs, shared design tokens, navigation, dashboard routes and existing Practice/Test handlers.
+- Current branch `index.html` contains PRE, MAINS and PYQ dashboard route functions and a four-button dashboard strip, while retaining the five-item bottom navigation. The hamburger preview is a separate, unconnected prototype.
+- MEMO is presented through the full `memo-v3.html` page in an iframe/modal; preserve all of it.
+- Existing PRE/MAINS/PYQ routes are already present; the next task is visual comparison/correction, not rebuilding these dashboards.
+- **Step 1 DONE; Step 2 IN PROGRESS.** Browser rendering, Android/laptop responsive QA and button-by-button interaction testing remain pending.
+- Documentation-only change. No app code, question data, Supabase, Cloudflare or live deployment changed.
