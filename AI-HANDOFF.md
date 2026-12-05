@@ -313,3 +313,13 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - For each meaningful future discussion/decision or implementation checkpoint, append a dated decision/status entry to the focused log and update this handoff plus the execution tracker. Save actionable decision summaries; do not claim a verbatim chat transcript archive.
 - Current PRE UI task remains audit-first. No application code/question data changes, Supabase changes, main merge, Worker deployment or live-site changes were made for this documentation checkpoint.
 - Exact documentation commit for the focused log: `2ab83ce490d8620e2591d0ade12dc7c8bf958dff`.
+
+
+## Professional VARG 2 PRE UI concept — 2026-12-05
+- Owner asked to continue the existing work and focus on a professional layout/UI.
+- New interactive standalone concept: `previews/varg2-pre-professional-ui-preview.html` (commits `ee9dc8b19805fb7ba277e75a17e4e19f95d1206b`, corrected catalog names/counts in `97a9a88f2dea2c749e93d07db9f8e21d351bb136`). Open it from GitHub to review the responsive PRE dashboard, Advance/Arithmetic cards, subject/topic layout, resource cards and Type action rows.
+- Uses verified catalog inventory and a consistent navy/blue visual system with orange Practice and teal Test buttons. Arithmetic topic names/counts are taken from `varg2-pre-catalog.json`.
+- It is a static interactive design concept only: Practice/Test actions are not wired; Type labels await checking original HTML titles; NCERT/PYQ buttons do not assert missing data exists. Do not describe this as integrated into the live app.
+- Two reference PDFs remain unavailable in this chat/library search; concept uses already documented requirements and verified repository data. Ask for the PDFs only if exact PDF matching is required; meanwhile continue source-title/test-flow audit.
+- No app source, question data, Supabase, main branch, Worker or live deployment changed. Browser/mobile QA not performed.
+- Next: owner visual review, then source-title and test-flow verification, followed by approved scoped app-source styling work.
