@@ -339,3 +339,12 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Read-only `index.html` inspection identified the existing design tokens: `--bg #0F1117`, `--cd #161A23`, `--tx #fff`, `--mu #9CA3AF`, `--pr #4F46E5`, `--ok #22C55E`, `--bad #EF4444`, `--wn #F59E0B`, `--bd #262c3a`, with existing light-theme overrides. Typography is system / Noto Sans Devanagari, 16px/1.55; standard buttons use inherited font, 12px radius, 10px 12px padding, 44px minimum height; `.cd` cards use existing 14px radius and padding. Reuse these existing CSS variables/classes, not duplicated hardcoded styles.
 - Existing PRE render functions already use `.cd`, `.mu`, `.g2`, `.p`, `.w`; preserve and standardize on these site components. Avoid new inline color systems or unrelated styling.
 - Next: verify PDF-defined test-opening flow and original CBT source titles/routes, then make narrowly scoped changes inside the existing PRE UI only. No app source changed in this documentation checkpoint; no Supabase, question data, other dashboards, main merge, Worker or Live deployment.
+
+
+## 2026-12-05 — PRE catalog and test-flow audit checkpoint
+- Both PDFs are now available and reopened. The folder-map reference confirms 6 Advance subjects, 13 Arithmetic topics, and separately preserved legacy PRE sections; it shows Type-wise Original CBT and NCERT subtopic organization.
+- Catalog audit: 74 Advance + 76 Arithmetic = 150 original HTML paths. Coordinate Geometry has 0 original CBT files; Geometry 17, Algebra 15, Mensuration 21, Trigonometry 9, Number System 12; Arithmetic 13 topics / 76 files.
+- Current Type-wise catalog rows expose only “Original CBT खोलें”. Type labels are filename-derived; inspect embedded HTML titles/headings before changing labels.
+- Existing handlers start question-bank Practice/Test: preStartNcertGroup, preStartResource, startPL, startTest. Timed Test requires Google login and supports resume/progress/results. Reuse the existing engine; no parallel test engine.
+- Arithmetic has no separately verified NCERT/PYQ mapping in preResourceData; Advance mappings are partial. Do not fabricate data/actions/counts. The scanned test-opening PDF OCR is partially unclear, so inspect original CBT pages and verify the exact interaction before wiring Type actions.
+- No app/source/question/Supabase/dashboard/main/Worker/Live changes; no browser/device QA claimed. Next: inspect original CBT HTML titles/interaction models, then implement only verified PRE-only additions in the existing website UI.
