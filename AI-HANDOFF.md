@@ -348,3 +348,13 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Existing handlers start question-bank Practice/Test: preStartNcertGroup, preStartResource, startPL, startTest. Timed Test requires Google login and supports resume/progress/results. Reuse the existing engine; no parallel test engine.
 - Arithmetic has no separately verified NCERT/PYQ mapping in preResourceData; Advance mappings are partial. Do not fabricate data/actions/counts. The scanned test-opening PDF OCR is partially unclear, so inspect original CBT pages and verify the exact interaction before wiring Type actions.
 - No app/source/question/Supabase/dashboard/main/Worker/Live changes; no browser/device QA claimed. Next: inspect original CBT HTML titles/interaction models, then implement only verified PRE-only additions in the existing website UI.
+
+
+## 2026-12-05 — Owner-confirmed UI-only scope and continuity checkpoint
+
+- Owner reconfirmed that the active task is **only to correct/improve the existing website UI**, preserve the same familiar website layout/theme/fonts/buttons and save each UI type as a clearly named HTML file.
+- Permanent resume instructions and step tracker created at [docs/PROJECT-CONTINUITY-UI-TRACKER.md](./docs/PROJECT-CONTINUITY-UI-TRACKER.md). Any AI resuming after a memory/chat reset must read this tracker first, then AGENTS.md, this handoff, PROJECT-STATUS.md, BUILD-PLAN.md and relevant source files.
+- Working branch remains `preview/four-section-hamburger-menu`. Commit: `852589ec4fbefd2b0d6207ec7aa19ef8902c882f` (continuity tracker only).
+- Current first active step: audit the existing app UI/source of truth in root `index.html` and full MEMO implementation `memo-v3.html`; map existing styles, routes, controls and behaviors before changing any UI. Existing files under `previews/` are prototypes and are not proof of live integration.
+- Scope boundaries: no Supabase/backend/auth/admin/test-engine/question-bank changes; no deleting or simplifying MEMO; no Cloudflare changes, merge to main or deployment. Keep all work in the preview branch and commit each meaningful step.
+- No app UI/source file was changed in this checkpoint. No browser/device QA or live deployment verification is claimed.
