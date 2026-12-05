@@ -146,3 +146,9 @@ This is the active workstream. It is deliberately separate from backend/security
 - PYQ preview theme/sections aligned: `b338051deba146eeff0c15febf5b1ff726c3ad67` and `d6c32b27f19c6141dec99a8a76993dc0e9712601`. Four requested main sections remain; Original PYQ Exam Papers remains as an additional existing destination.
 - Actual PYQ dashboard layout in `index.html` now uses a responsive grid (commit `4264f2bd13a258a43a9d4e592db43bcd1675330a`). Existing handlers and data sources were retained.
 - Owner explicitly said not to touch MEMO; no MEMO files/routes changed. No browser QA, Supabase/backend/data/test-engine or deployment changes. Next: Android/desktop visual and click-path testing.
+
+
+### Mobile QA checkpoint — 2026-12-05
+- Static responsive CSS/source checks completed for MAINS and PYQ. MAINS button targets raised to 44px (commit `fea80b903b5f7a2fe43083573dc8358ba4052dcd`); PYQ action/back targets raised to 44px and mobile lists stack at 700px (commit `e2522146606fe863ad66b64096d51413fe50eade`).
+- Existing app MAINS Practice/Test and PYQ category/test routes were found in source and retained. No actual browser screenshots or device tap tests were possible in this pass. Next: test 320/360/390px and desktop in a real browser; verify all buttons and empty/data states.
+- MAINS preview is a static reference, not a fully wired route. MEMO excluded and unchanged.
