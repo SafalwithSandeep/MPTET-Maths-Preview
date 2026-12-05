@@ -186,9 +186,15 @@ function preResourceData(g,resource){
  const ncert={'other-advance-maths':'varg2-s01','algebra':'varg2-s02','coordinate-geometry':'varg2-s03','trigonometry':'varg2-s04'};
  const pyq={'other-advance-maths':'pt-s01','algebra':'pt-s02','geometry':'pt-s03','mensuration':'pt-s06'};
  if(resource==='ncert'){
-  const sid=ncert[g.id],qs=sid?(NCS[sid]||[]):[];
-  const label={'other-advance-maths':'Number System · NCERT','algebra':'Polynomials · NCERT','coordinate-geometry':'Coordinate Geometry · NCERT','trigonometry':'Trigonometry · NCERT'}[g.id]||g.name+' · NCERT';
-  return {qs,label,detail:g.id==='coordinate-geometry'?'यह Coordinate Geometry का अलग NCERT bank है; इसे पूरे Geometry syllabus का प्रश्न बैंक न समझें.':''};
+  let qs=[];
+  if(g.id==='algebra'){
+   const seen=new Set();
+   ['varg2-s02','varg2-s07'].forEach(sid=>(NCS[sid]||[]).forEach(q=>{if(q?.id&&!seen.has(q.id)){seen.add(q.id);qs.push(q)}}));
+  }else{
+   const sid=ncert[g.id];qs=sid?(NCS[sid]||[]):[];
+  }
+  const label={'other-advance-maths':'Number System · NCERT','algebra':'Algebra · NCERT (Polynomials, Linear & Quadratic Equations)','coordinate-geometry':'Coordinate Geometry · NCERT','trigonometry':'Trigonometry · NCERT'}[g.id]||g.name+' · NCERT';
+  return {qs,label,detail:g.id==='coordinate-geometry'?'यह Coordinate Geometry का अलग NCERT bank है; इसे पूरे Geometry syllabus के प्रश्न बैंक में नहीं गिना गया.':''};
  }
  const topicGroups={
   geometry:['रेखाएँ व कोण','त्रिभुज','चतुर्भुज व बहुभुज','वृत्त'],
