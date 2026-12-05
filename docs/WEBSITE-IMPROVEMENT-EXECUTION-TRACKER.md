@@ -323,3 +323,13 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - Future work must preserve the audit-first sequence; no code change until the PDF references and source mapping are verified and the owner approves the proposed implementation.
 - Documentation commits: session log `2ab83ce490d8620e2591d0ade12dc7c8bf958dff`; AI handoff `cd8e96bd6b43e90b22a26fdec6030a1de1bc7c53`.
 - This is documentation only. No app source, question data, Supabase, main merge, Cloudflare Worker or live deployment changed.
+
+
+### 2026-12-05 — Professional VARG 2 PRE UI concept prepared
+- Created `previews/varg2-pre-professional-ui-preview.html`, a standalone responsive concept for the PRE dashboard, Advance/Arithmetic selection, subject/topic cards, resource cards and Type action rows.
+- Applied the established navy/blue theme with orange Practice and teal Test action styling. Used verified catalog counts and the exact 13 Arithmetic topic names/counts from `varg2-pre-catalog.json`.
+- Type names and Practice/Test wiring are intentionally marked as pending source verification; this file is a design concept, not an integrated app screen.
+- Reference PDFs are still unavailable in the current conversation/Library search. This concept uses saved owner requirements and repository evidence, not uninspected PDF content.
+- Commits: initial concept `ee9dc8b19805fb7ba277e75a17e4e19f95d1206b`; verified Arithmetic labels correction `97a9a88f2dea2c749e93d07db9f8e21d351bb136`.
+- No app source/question data/Supabase/Main/Cloudflare/live deployment changes. No browser/device QA claimed.
+- Next: owner reviews concept; then verify original embedded Type names and expected test-opening behavior before app-source UI integration.
