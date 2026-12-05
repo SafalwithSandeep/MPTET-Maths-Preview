@@ -323,3 +323,11 @@ Step 2 dashboard visual preview is now available at previews/pre-mains-dashboard
 - Two reference PDFs remain unavailable in this chat/library search; concept uses already documented requirements and verified repository data. Ask for the PDFs only if exact PDF matching is required; meanwhile continue source-title/test-flow audit.
 - No app source, question data, Supabase, main branch, Worker or live deployment changed. Browser/mobile QA not performed.
 - Next: owner visual review, then source-title and test-flow verification, followed by approved scoped app-source styling work.
+
+
+## 2026-12-05 — UI direction confirmed: retain the existing website layout
+- Owner explicitly confirmed that the earlier website UI/layout should remain; a new/replacement UI is unnecessary.
+- Treat the current website's existing layout, theme, menu, cards and visual language as authoritative. Do not redesign VARG 2 PRE or introduce the standalone professional concept as a replacement.
+- `previews/varg2-pre-professional-ui-preview.html` remains exploratory only and is not the target implementation. Future changes should be minimal additions to the existing PRE screens, preserving consistency with the rest of the website.
+- Do not change VARG 2 MAINS, VARG 3 MAINS, question/source data, Supabase, main branch, shared Worker or Live deployment without the required separate approval.
+- Next: continue source/title/route verification and plan only the minimum PRE additions that fit the existing UI.
