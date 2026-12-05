@@ -66,3 +66,12 @@
 
 ## Protected areas
 No Supabase write, Main merge, Cloudflare Worker deployment, Live site change, student-data mutation, or Profit & Loss deletion has been performed.
+
+
+## 2026-12-05 — Preview release and Supabase audit checkpoint
+- Read-only Supabase project audit completed for `mptet-mock` (ap-south-1). All 10 listed public tables have RLS enabled; no new table/schema change is required for the dashboard preview.
+- Supabase security/performance warnings are documented separately. No policy, RPC, Auth, Storage, schema or student-data changes were made.
+- Isolated Worker config exists as `wrangler.preview.jsonc` and targets `mptet-maths-dashboard-preview`; root config remains the shared Worker `mptet-maths-preview`.
+- Preview deployment is still pending: Cloudflare Worker-list access required additional authorization and the request was declined. No retry, deployment or Worker mutation was performed.
+- Actual laptop/mobile browser QA remains pending until an authorized preview URL/browser session exists. See [Preview Release Readiness & Supabase Audit](./PREVIEW-RELEASE-READINESS-SUPABASE-AUDIT-2026-12-05.md).
+- No Main merge, Live deployment, Supabase write or student-data mutation.
