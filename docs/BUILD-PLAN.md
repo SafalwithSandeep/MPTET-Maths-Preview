@@ -133,3 +133,9 @@ This is the active workstream. It is deliberately separate from backend/security
 - The four-section hamburger HTML remains a separate prototype; current app uses a four-button dashboard strip and preserves five bottom-navigation destinations.
 - **Step 2 IN PROGRESS:** compare each app screen with the existing owner-approved HTML references, record concrete mismatches, and only then edit one screen at a time.
 - No app source changes or browser/device QA in this audit. Backend, Supabase, Cloudflare and live deployment remain untouched.
+
+
+### PRE preview visual alignment — 2026-12-05
+- **Partially completed:** `previews/varg2-pre-professional-ui-preview.html` now follows the existing app palette, font stack, compact cards/buttons, dashboard tabs and bottom-nav labels. Commit `1920c51185e112d83f5e0c22a90f847a2b045391`.
+- Static structure checks passed; browser/device QA and real route wiring remain pending. Do not call this a live app change.
+- Next: compare/align the MAINS preview to the same source UI, then PYQ and MEMO; maintain one preview per screen/type and preserve existing app/test behavior.
