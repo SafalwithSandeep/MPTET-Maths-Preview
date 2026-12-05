@@ -1,7 +1,151 @@
 {
-  "version": 1,
-  "source": "150 verified original HTML files; paths are repository-root relative",
+  "version": 2,
+  "source": "150 verified original HTML files; grouped into six Advance Maths subjects and 13 Arithmetic topics; all source paths preserved",
   "advance": [
+    {
+      "id": "algebra",
+      "name": "Algebra",
+      "kind": "advance",
+      "items": [
+        {
+          "section": "Algebra",
+          "file": "Type_01_inv_basic.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_01_inv_basic.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_02_inv_quadratic.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_02_inv_quadratic.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_03_inv_reverse.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_03_inv_reverse.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_04_inv_bridging.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_04_inv_bridging.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_05_inv_unequal.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_05_inv_unequal.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_06_inv_special2.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_06_inv_special2.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_07_inv_misc_rat.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_07_inv_misc_rat.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_08_two_var_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_08_two_var_sq.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_09_two_var_cube.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_09_two_var_cube.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_10_perf_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_10_perf_sq.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_11_three_var_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_11_three_var_sq.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_12_three_var_cube.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_12_three_var_cube.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_13_value_put.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_13_value_put.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_14_quad_poly.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_14_quad_poly.html"
+        },
+        {
+          "section": "Algebra",
+          "file": "Type_15_lin_simp_surds.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_15_lin_simp_surds.html"
+        }
+      ],
+      "files": [
+        {
+          "file": "Type_01_inv_basic.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_01_inv_basic.html"
+        },
+        {
+          "file": "Type_02_inv_quadratic.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_02_inv_quadratic.html"
+        },
+        {
+          "file": "Type_03_inv_reverse.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_03_inv_reverse.html"
+        },
+        {
+          "file": "Type_04_inv_bridging.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_04_inv_bridging.html"
+        },
+        {
+          "file": "Type_05_inv_unequal.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_05_inv_unequal.html"
+        },
+        {
+          "file": "Type_06_inv_special2.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_06_inv_special2.html"
+        },
+        {
+          "file": "Type_07_inv_misc_rat.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_07_inv_misc_rat.html"
+        },
+        {
+          "file": "Type_08_two_var_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_08_two_var_sq.html"
+        },
+        {
+          "file": "Type_09_two_var_cube.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_09_two_var_cube.html"
+        },
+        {
+          "file": "Type_10_perf_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_10_perf_sq.html"
+        },
+        {
+          "file": "Type_11_three_var_sq.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_11_three_var_sq.html"
+        },
+        {
+          "file": "Type_12_three_var_cube.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_12_three_var_cube.html"
+        },
+        {
+          "file": "Type_13_value_put.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_13_value_put.html"
+        },
+        {
+          "file": "Type_14_quad_poly.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_14_quad_poly.html"
+        },
+        {
+          "file": "Type_15_lin_simp_surds.html",
+          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_15_lin_simp_surds.html"
+        }
+      ]
+    },
     {
       "id": "geometry",
       "name": "Geometry",
@@ -165,146 +309,200 @@
       ]
     },
     {
-      "id": "algebra",
-      "name": "Algebra",
+      "id": "mensuration",
+      "name": "Mensuration",
       "kind": "advance",
       "items": [
         {
-          "section": "Algebra",
-          "file": "Type_01_inv_basic.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_01_inv_basic.html"
+          "section": "Mensuration",
+          "file": "01_Equilateral_Triangle.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/01_Equilateral_Triangle.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_02_inv_quadratic.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_02_inv_quadratic.html"
+          "section": "Mensuration",
+          "file": "02_Right_and_Isosceles_Right_Triangle.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/02_Right_and_Isosceles_Right_Triangle.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_03_inv_reverse.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_03_inv_reverse.html"
+          "section": "Mensuration",
+          "file": "03_Scalene_Heron_Isosceles_Similarity.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/03_Scalene_Heron_Isosceles_Similarity.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_04_inv_bridging.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_04_inv_bridging.html"
+          "section": "Mensuration",
+          "file": "04_Square_Area_Perimeter_Border_Grazing.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/04_Square_Area_Perimeter_Border_Grazing.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_05_inv_unequal.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_05_inv_unequal.html"
+          "section": "Mensuration",
+          "file": "05_Rectangle_Path_Carpet_Cost.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/05_Rectangle_Path_Carpet_Cost.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_06_inv_special2.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_06_inv_special2.html"
+          "section": "Mensuration",
+          "file": "06_Rhombus_Diagonals_Height_Area.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/06_Rhombus_Diagonals_Height_Area.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_07_inv_misc_rat.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_07_inv_misc_rat.html"
+          "section": "Mensuration",
+          "file": "07_Parallelogram_and_Cyclic_Quad.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/07_Parallelogram_and_Cyclic_Quad.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_08_two_var_sq.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_08_two_var_sq.html"
+          "section": "Mensuration",
+          "file": "08_Trapezium_Area_Height_Similarity.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/08_Trapezium_Area_Height_Similarity.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_09_two_var_cube.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_09_two_var_cube.html"
+          "section": "Mensuration",
+          "file": "09_Circle_Semicircle_Quadrant_Wheel.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/09_Circle_Semicircle_Quadrant_Wheel.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_10_perf_sq.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_10_perf_sq.html"
+          "section": "Mensuration",
+          "file": "10_Sector_Segment_Ring_Touching_Circles.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/10_Sector_Segment_Ring_Touching_Circles.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_11_three_var_sq.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_11_three_var_sq.html"
+          "section": "Mensuration",
+          "file": "11_Polygon_Angles_Diagonals_Hexagon.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/11_Polygon_Angles_Diagonals_Hexagon.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_12_three_var_cube.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_12_three_var_cube.html"
+          "section": "Mensuration",
+          "file": "01_Cube_TSA_LSA_Volume_Cutting_Painting.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/01_Cube_TSA_LSA_Volume_Cutting_Painting.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_13_value_put.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_13_value_put.html"
+          "section": "Mensuration",
+          "file": "02_Cuboid_Four_Walls_Tank_Bricks_Flow.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/02_Cuboid_Four_Walls_Tank_Bricks_Flow.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_14_quad_poly.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_14_quad_poly.html"
+          "section": "Mensuration",
+          "file": "03_Prism_Base_Area_LSA_TSA_Volume.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/03_Prism_Base_Area_LSA_TSA_Volume.html"
         },
         {
-          "section": "Algebra",
-          "file": "Type_15_lin_simp_surds.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_15_lin_simp_surds.html"
+          "section": "Mensuration",
+          "file": "04_Cylinder_Hollow_Roller_Pipe_Sheet.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/04_Cylinder_Hollow_Roller_Pipe_Sheet.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "05_Cone_Slant_Height_Tent_Sector.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/05_Cone_Slant_Height_Tent_Sector.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "06_Frustum_and_Cone_Cutting.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/06_Frustum_and_Cone_Cutting.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "07_Sphere_and_Hollow_Sphere.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/07_Sphere_and_Hollow_Sphere.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "08_Hemisphere_Bowl_Tank_Hollow.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/08_Hemisphere_Bowl_Tank_Hollow.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "09_Pyramid_and_Tetrahedron.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/09_Pyramid_and_Tetrahedron.html"
+        },
+        {
+          "section": "Mensuration",
+          "file": "10_Melting_Recasting_Combination_Solids.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/10_Melting_Recasting_Combination_Solids.html"
         }
       ],
       "files": [
         {
-          "file": "Type_01_inv_basic.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_01_inv_basic.html"
+          "file": "01_Equilateral_Triangle.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/01_Equilateral_Triangle.html"
         },
         {
-          "file": "Type_02_inv_quadratic.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_02_inv_quadratic.html"
+          "file": "02_Right_and_Isosceles_Right_Triangle.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/02_Right_and_Isosceles_Right_Triangle.html"
         },
         {
-          "file": "Type_03_inv_reverse.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_03_inv_reverse.html"
+          "file": "03_Scalene_Heron_Isosceles_Similarity.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/03_Scalene_Heron_Isosceles_Similarity.html"
         },
         {
-          "file": "Type_04_inv_bridging.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_04_inv_bridging.html"
+          "file": "04_Square_Area_Perimeter_Border_Grazing.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/04_Square_Area_Perimeter_Border_Grazing.html"
         },
         {
-          "file": "Type_05_inv_unequal.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_05_inv_unequal.html"
+          "file": "05_Rectangle_Path_Carpet_Cost.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/05_Rectangle_Path_Carpet_Cost.html"
         },
         {
-          "file": "Type_06_inv_special2.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_06_inv_special2.html"
+          "file": "06_Rhombus_Diagonals_Height_Area.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/06_Rhombus_Diagonals_Height_Area.html"
         },
         {
-          "file": "Type_07_inv_misc_rat.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_07_inv_misc_rat.html"
+          "file": "07_Parallelogram_and_Cyclic_Quad.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/07_Parallelogram_and_Cyclic_Quad.html"
         },
         {
-          "file": "Type_08_two_var_sq.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_08_two_var_sq.html"
+          "file": "08_Trapezium_Area_Height_Similarity.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/08_Trapezium_Area_Height_Similarity.html"
         },
         {
-          "file": "Type_09_two_var_cube.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_09_two_var_cube.html"
+          "file": "09_Circle_Semicircle_Quadrant_Wheel.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/09_Circle_Semicircle_Quadrant_Wheel.html"
         },
         {
-          "file": "Type_10_perf_sq.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_10_perf_sq.html"
+          "file": "10_Sector_Segment_Ring_Touching_Circles.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/10_Sector_Segment_Ring_Touching_Circles.html"
         },
         {
-          "file": "Type_11_three_var_sq.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_11_three_var_sq.html"
+          "file": "11_Polygon_Angles_Diagonals_Hexagon.html",
+          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/11_Polygon_Angles_Diagonals_Hexagon.html"
         },
         {
-          "file": "Type_12_three_var_cube.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_12_three_var_cube.html"
+          "file": "01_Cube_TSA_LSA_Volume_Cutting_Painting.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/01_Cube_TSA_LSA_Volume_Cutting_Painting.html"
         },
         {
-          "file": "Type_13_value_put.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_13_value_put.html"
+          "file": "02_Cuboid_Four_Walls_Tank_Bricks_Flow.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/02_Cuboid_Four_Walls_Tank_Bricks_Flow.html"
         },
         {
-          "file": "Type_14_quad_poly.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_14_quad_poly.html"
+          "file": "03_Prism_Base_Area_LSA_TSA_Volume.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/03_Prism_Base_Area_LSA_TSA_Volume.html"
         },
         {
-          "file": "Type_15_lin_simp_surds.html",
-          "path": "Varg2_Algebra_15_Types_CBT_Mock_Tests/Type_15_lin_simp_surds.html"
+          "file": "04_Cylinder_Hollow_Roller_Pipe_Sheet.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/04_Cylinder_Hollow_Roller_Pipe_Sheet.html"
+        },
+        {
+          "file": "05_Cone_Slant_Height_Tent_Sector.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/05_Cone_Slant_Height_Tent_Sector.html"
+        },
+        {
+          "file": "06_Frustum_and_Cone_Cutting.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/06_Frustum_and_Cone_Cutting.html"
+        },
+        {
+          "file": "07_Sphere_and_Hollow_Sphere.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/07_Sphere_and_Hollow_Sphere.html"
+        },
+        {
+          "file": "08_Hemisphere_Bowl_Tank_Hollow.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/08_Hemisphere_Bowl_Tank_Hollow.html"
+        },
+        {
+          "file": "09_Pyramid_and_Tetrahedron.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/09_Pyramid_and_Tetrahedron.html"
+        },
+        {
+          "file": "10_Melting_Recasting_Combination_Solids.html",
+          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/10_Melting_Recasting_Combination_Solids.html"
         }
       ]
     },
@@ -399,274 +597,74 @@
       ]
     },
     {
-      "id": "mensuration-2d",
-      "name": "Mensuration 2D",
+      "id": "coordinate-geometry",
+      "name": "Coordinate Geometry",
       "kind": "advance",
-      "items": [
-        {
-          "section": "Mensuration 2D",
-          "file": "01_Equilateral_Triangle.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/01_Equilateral_Triangle.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "02_Right_and_Isosceles_Right_Triangle.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/02_Right_and_Isosceles_Right_Triangle.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "03_Scalene_Heron_Isosceles_Similarity.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/03_Scalene_Heron_Isosceles_Similarity.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "04_Square_Area_Perimeter_Border_Grazing.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/04_Square_Area_Perimeter_Border_Grazing.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "05_Rectangle_Path_Carpet_Cost.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/05_Rectangle_Path_Carpet_Cost.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "06_Rhombus_Diagonals_Height_Area.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/06_Rhombus_Diagonals_Height_Area.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "07_Parallelogram_and_Cyclic_Quad.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/07_Parallelogram_and_Cyclic_Quad.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "08_Trapezium_Area_Height_Similarity.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/08_Trapezium_Area_Height_Similarity.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "09_Circle_Semicircle_Quadrant_Wheel.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/09_Circle_Semicircle_Quadrant_Wheel.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "10_Sector_Segment_Ring_Touching_Circles.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/10_Sector_Segment_Ring_Touching_Circles.html"
-        },
-        {
-          "section": "Mensuration 2D",
-          "file": "11_Polygon_Angles_Diagonals_Hexagon.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/11_Polygon_Angles_Diagonals_Hexagon.html"
-        }
-      ],
-      "files": [
-        {
-          "file": "01_Equilateral_Triangle.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/01_Equilateral_Triangle.html"
-        },
-        {
-          "file": "02_Right_and_Isosceles_Right_Triangle.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/02_Right_and_Isosceles_Right_Triangle.html"
-        },
-        {
-          "file": "03_Scalene_Heron_Isosceles_Similarity.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/03_Scalene_Heron_Isosceles_Similarity.html"
-        },
-        {
-          "file": "04_Square_Area_Perimeter_Border_Grazing.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/04_Square_Area_Perimeter_Border_Grazing.html"
-        },
-        {
-          "file": "05_Rectangle_Path_Carpet_Cost.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/05_Rectangle_Path_Carpet_Cost.html"
-        },
-        {
-          "file": "06_Rhombus_Diagonals_Height_Area.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/06_Rhombus_Diagonals_Height_Area.html"
-        },
-        {
-          "file": "07_Parallelogram_and_Cyclic_Quad.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/07_Parallelogram_and_Cyclic_Quad.html"
-        },
-        {
-          "file": "08_Trapezium_Area_Height_Similarity.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/08_Trapezium_Area_Height_Similarity.html"
-        },
-        {
-          "file": "09_Circle_Semicircle_Quadrant_Wheel.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/09_Circle_Semicircle_Quadrant_Wheel.html"
-        },
-        {
-          "file": "10_Sector_Segment_Ring_Touching_Circles.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/10_Sector_Segment_Ring_Touching_Circles.html"
-        },
-        {
-          "file": "11_Polygon_Angles_Diagonals_Hexagon.html",
-          "path": "MPTET_Varg2_Mensuration_2D_11_Types_Mock_Tests/11_Polygon_Angles_Diagonals_Hexagon.html"
-        }
-      ]
+      "items": [],
+      "files": []
     },
     {
-      "id": "mensuration-3d",
-      "name": "Mensuration 3D",
+      "id": "other-advance-maths",
+      "name": "Other Advance Maths · Number System",
       "kind": "advance",
       "items": [
         {
-          "section": "Mensuration 3D",
-          "file": "01_Cube_TSA_LSA_Volume_Cutting_Painting.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/01_Cube_TSA_LSA_Volume_Cutting_Painting.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "02_Cuboid_Four_Walls_Tank_Bricks_Flow.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/02_Cuboid_Four_Walls_Tank_Bricks_Flow.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "03_Prism_Base_Area_LSA_TSA_Volume.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/03_Prism_Base_Area_LSA_TSA_Volume.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "04_Cylinder_Hollow_Roller_Pipe_Sheet.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/04_Cylinder_Hollow_Roller_Pipe_Sheet.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "05_Cone_Slant_Height_Tent_Sector.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/05_Cone_Slant_Height_Tent_Sector.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "06_Frustum_and_Cone_Cutting.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/06_Frustum_and_Cone_Cutting.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "07_Sphere_and_Hollow_Sphere.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/07_Sphere_and_Hollow_Sphere.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "08_Hemisphere_Bowl_Tank_Hollow.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/08_Hemisphere_Bowl_Tank_Hollow.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "09_Pyramid_and_Tetrahedron.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/09_Pyramid_and_Tetrahedron.html"
-        },
-        {
-          "section": "Mensuration 3D",
-          "file": "10_Melting_Recasting_Combination_Solids.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/10_Melting_Recasting_Combination_Solids.html"
-        }
-      ],
-      "files": [
-        {
-          "file": "01_Cube_TSA_LSA_Volume_Cutting_Painting.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/01_Cube_TSA_LSA_Volume_Cutting_Painting.html"
-        },
-        {
-          "file": "02_Cuboid_Four_Walls_Tank_Bricks_Flow.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/02_Cuboid_Four_Walls_Tank_Bricks_Flow.html"
-        },
-        {
-          "file": "03_Prism_Base_Area_LSA_TSA_Volume.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/03_Prism_Base_Area_LSA_TSA_Volume.html"
-        },
-        {
-          "file": "04_Cylinder_Hollow_Roller_Pipe_Sheet.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/04_Cylinder_Hollow_Roller_Pipe_Sheet.html"
-        },
-        {
-          "file": "05_Cone_Slant_Height_Tent_Sector.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/05_Cone_Slant_Height_Tent_Sector.html"
-        },
-        {
-          "file": "06_Frustum_and_Cone_Cutting.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/06_Frustum_and_Cone_Cutting.html"
-        },
-        {
-          "file": "07_Sphere_and_Hollow_Sphere.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/07_Sphere_and_Hollow_Sphere.html"
-        },
-        {
-          "file": "08_Hemisphere_Bowl_Tank_Hollow.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/08_Hemisphere_Bowl_Tank_Hollow.html"
-        },
-        {
-          "file": "09_Pyramid_and_Tetrahedron.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/09_Pyramid_and_Tetrahedron.html"
-        },
-        {
-          "file": "10_Melting_Recasting_Combination_Solids.html",
-          "path": "MPTET_Varg2_Mensuration_3D_10_Types_Mock_Tests/10_Melting_Recasting_Combination_Solids.html"
-        }
-      ]
-    },
-    {
-      "id": "number-system",
-      "name": "Number System",
-      "kind": "advance",
-      "items": [
-        {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "01_Classification_of_Numbers.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/01_Classification_of_Numbers.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "02_Prime_Even_Odd_Perfect_Cyclic_and_Other_Types_of_Numbers.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/02_Prime_Even_Odd_Perfect_Cyclic_and_Other_Types_of_Numbers.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "03_Recurring_Decimal_Numbers.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/03_Recurring_Decimal_Numbers.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "04_Divisibility_Rules_Part_1.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/04_Divisibility_Rules_Part_1.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "05_Divisibility_Rules_Part_2.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/05_Divisibility_Rules_Part_2.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "06_Divisibility_Rules_Part_3_Combined_Rules.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/06_Divisibility_Rules_Part_3_Combined_Rules.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "07_Remainder_Concept_Part_1.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/07_Remainder_Concept_Part_1.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "08_Remainder_Concept_Part_2_Totient_Wilson_and_Modulus.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/08_Remainder_Concept_Part_2_Totient_Wilson_and_Modulus.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "09_Successive_Remainder.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/09_Successive_Remainder.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "10_Unit_Digit_Last_2_Digits_and_Last_3_Digits.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/10_Unit_Digit_Last_2_Digits_and_Last_3_Digits.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "11_Trailing_Zeroes.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/11_Trailing_Zeroes.html"
         },
         {
-          "section": "Number System",
+          "section": "Other Advance Maths · Number System",
           "file": "12_Factors_of_a_Number.html",
           "path": "Varg2_Number_System_12_Classes_TypeWise_CBT_Mock_Tests/12_Factors_of_a_Number.html"
         }
