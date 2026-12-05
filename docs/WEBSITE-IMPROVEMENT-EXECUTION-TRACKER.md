@@ -305,3 +305,12 @@ Do not restart unrelated question extraction, PRE/Mains Type classification, bit
 - All inline JavaScript in `index.html` parses successfully. No actual desktop/mobile browser QA was available; do not claim runtime QA complete.
 - Remaining work is four phases: verified missing bank acquisition + remaining PYQ mapping; desktop/mobile browser QA; read-only Supabase audit and safe P&L record identification; owner approval then Main merge/Live deployment.
 - No Supabase write, Main merge, Worker deploy, Live change, student data mutation, or P&L deletion.
+
+
+### 2026-12-05 — Release readiness / Supabase read-only checkpoint
+- Identified active Supabase project `mptet-mock` in ap-south-1 and inspected public table/RLS inventory plus current security/performance warnings. All 10 listed public tables have RLS enabled; no dashboard-driven schema change is currently needed.
+- Recorded the findings and deployment gates in `docs/PREVIEW-RELEASE-READINESS-SUPABASE-AUDIT-2026-12-05.md`.
+- The isolated preview config targets `mptet-maths-dashboard-preview`; the shared root config targets `mptet-maths-preview`.
+- Deployment is blocked pending Cloudflare account authorization. A read-only Worker listing request required approval/login and was declined; no retry or deployment was attempted.
+- No Supabase writes, Main merge, shared Worker change, Live deployment or student data mutation.
+- Next: enable the intended Cloudflare account connection, deploy the isolated Preview Worker, then complete actual laptop/mobile QA.
